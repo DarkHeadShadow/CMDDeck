@@ -1,0 +1,2066 @@
+{
+  "schema_version": 1,
+  "note": "Windows CMD önálló kategória (M8). Mérve: Windows 11, 2026-12-12.",
+  "tools": [
+    {
+      "id": "cd",
+      "name": "cd",
+      "aliases": [
+        "chdir"
+      ],
+      "summary_hu": "Aktuális mappa kiírása vagy váltás.",
+      "summary_en": "Show or change the current folder.",
+      "categories": [
+        "windows-cmd-shell"
+      ],
+      "variants": [
+        {
+          "id": "cd@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "cd [/d] [meghajtó:][út]",
+          "syntax_en": "cd [/d] [drive:][path]",
+          "key_options": [
+            {
+              "flag": "/d",
+              "hu": "Meghajtót is vált",
+              "en": "Also change drive"
+            },
+            {
+              "flag": "..",
+              "hu": "Szülőmappa",
+              "en": "Parent folder"
+            }
+          ],
+          "examples": [
+            {
+              "command": "cd /d D:\\Munka",
+              "hu": "Váltás másik meghajtó mappájára",
+              "en": "Change to a folder on another drive",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "cd",
+              "hu": "Aktuális mappa kiírása",
+              "en": "Print the current folder",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md",
+      "name": "md",
+      "aliases": [
+        "mkdir"
+      ],
+      "summary_hu": "Mappa létrehozása (a köztes mappákkal együtt).",
+      "summary_en": "Create a folder (with intermediate folders).",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "md@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "md [meghajtó:]út",
+          "syntax_en": "md [drive:]path",
+          "key_options": [
+            {
+              "flag": "út",
+              "hu": "Létrehozandó mappa",
+              "en": "Folder to create"
+            }
+          ],
+          "examples": [
+            {
+              "command": "md D:\\Mentes\\2026\\12",
+              "hu": "Mappaszerkezet egy lépésben",
+              "en": "Folder tree in one step",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rd",
+      "name": "rd",
+      "aliases": [
+        "rmdir"
+      ],
+      "summary_hu": "Mappa törlése.",
+      "summary_en": "Remove a folder.",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "rd@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "rd [/s] [/q] út",
+          "syntax_en": "rd [/s] [/q] path",
+          "key_options": [
+            {
+              "flag": "/s",
+              "hu": "Tartalmával együtt",
+              "en": "Including contents"
+            },
+            {
+              "flag": "/q",
+              "hu": "Kérdés nélkül",
+              "en": "Without asking"
+            }
+          ],
+          "examples": [
+            {
+              "command": "rd /s D:\\Ideiglenes",
+              "hu": "Mappa törlése tartalmával, megerősítéssel",
+              "en": "Delete a folder with contents, with confirmation",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy",
+      "name": "copy",
+      "aliases": [],
+      "summary_hu": "Fájlok másolása, összefűzése.",
+      "summary_en": "Copy or concatenate files.",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "copy@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "copy [/v] [/y] forrás cél",
+          "syntax_en": "copy [/v] [/y] source destination",
+          "key_options": [
+            {
+              "flag": "/v",
+              "hu": "Másolás ellenőrzése",
+              "en": "Verify the copy"
+            },
+            {
+              "flag": "/y",
+              "hu": "Felülírás kérdés nélkül",
+              "en": "Overwrite without asking"
+            },
+            {
+              "flag": "/b",
+              "hu": "Bináris mód",
+              "en": "Binary mode"
+            }
+          ],
+          "examples": [
+            {
+              "command": "copy /v jelentes.txt D:\\Mentes\\",
+              "hu": "Fájl másolása ellenőrzéssel",
+              "en": "Copy a file with verification",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xcopy",
+      "name": "xcopy",
+      "aliases": [],
+      "summary_hu": "Mappák és fájlok másolása (a robocopy elődje).",
+      "summary_en": "Copy folders and files (robocopy's predecessor).",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "xcopy@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "xcopy forrás [cél] [kapcsolók]",
+          "syntax_en": "xcopy source [destination] [options]",
+          "key_options": [
+            {
+              "flag": "/s /e",
+              "hu": "Almappákkal, üresekkel is",
+              "en": "With subfolders, empty ones too"
+            },
+            {
+              "flag": "/h",
+              "hu": "Rejtett és rendszerfájlok",
+              "en": "Hidden and system files"
+            },
+            {
+              "flag": "/k",
+              "hu": "Attribútumok megtartása",
+              "en": "Keep attributes"
+            },
+            {
+              "flag": "/d",
+              "hu": "Csak az újabbak",
+              "en": "Only newer files"
+            },
+            {
+              "flag": "/l",
+              "hu": "Csak lista, nem másol",
+              "en": "List only, no copy"
+            }
+          ],
+          "examples": [
+            {
+              "command": "xcopy C:\\Adat D:\\Mentes\\Adat /s /e /h /k /l",
+              "hu": "Mit másolna – csak lista",
+              "en": "What it would copy – list only",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "xcopy C:\\Adat D:\\Mentes\\Adat /s /e /h /k /d",
+              "hu": "Újabb fájlok másolása",
+              "en": "Copy newer files",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "name": "move",
+      "aliases": [],
+      "summary_hu": "Fájlok áthelyezése, mappák átnevezése.",
+      "summary_en": "Move files, rename folders.",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "move@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "move [/y] forrás cél",
+          "syntax_en": "move [/y] source destination",
+          "key_options": [
+            {
+              "flag": "/y",
+              "hu": "Felülírás kérdés nélkül",
+              "en": "Overwrite without asking"
+            },
+            {
+              "flag": "/-y",
+              "hu": "Felülírás előtt kérdez",
+              "en": "Ask before overwriting"
+            }
+          ],
+          "examples": [
+            {
+              "command": "move *.log D:\\Naplok\\",
+              "hu": "Naplófájlok áthelyezése",
+              "en": "Move log files",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "del",
+      "name": "del",
+      "aliases": [
+        "erase"
+      ],
+      "summary_hu": "Fájlok törlése.",
+      "summary_en": "Delete files.",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "del@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "del [kapcsolók] fájl…",
+          "syntax_en": "del [options] file…",
+          "key_options": [
+            {
+              "flag": "/p",
+              "hu": "Minden fájl előtt kérdez",
+              "en": "Ask before each file"
+            },
+            {
+              "flag": "/s",
+              "hu": "Almappákban is",
+              "en": "In subfolders too"
+            },
+            {
+              "flag": "/q",
+              "hu": "Kérdés nélkül",
+              "en": "Without asking"
+            },
+            {
+              "flag": "/f",
+              "hu": "Csak olvasható fájlok is",
+              "en": "Read-only files too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "del /p *.tmp",
+              "hu": "Ideiglenes fájlok törlése egyenként megerősítve",
+              "en": "Delete temporary files, confirming each",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ren",
+      "name": "ren",
+      "aliases": [
+        "rename"
+      ],
+      "summary_hu": "Fájl vagy mappa átnevezése.",
+      "summary_en": "Rename a file or folder.",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "ren@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "ren régi új",
+          "syntax_en": "ren old new",
+          "key_options": [
+            {
+              "flag": "régi új",
+              "hu": "Eredeti és új név (helyettesítő karakter is)",
+              "en": "Old and new name (wildcards allowed)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ren *.jpeg *.jpg",
+              "hu": "Kiterjesztés cseréje",
+              "en": "Change the extension",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "name": "type",
+      "aliases": [],
+      "summary_hu": "Szövegfájl kiírása.",
+      "summary_en": "Print a text file.",
+      "categories": [
+        "windows-cmd-text"
+      ],
+      "variants": [
+        {
+          "id": "type@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "type fájl…",
+          "syntax_en": "type file…",
+          "key_options": [
+            {
+              "flag": "fájl",
+              "hu": "Kiírandó fájl(ok)",
+              "en": "File(s) to print"
+            }
+          ],
+          "examples": [
+            {
+              "command": "type C:\\Windows\\System32\\drivers\\etc\\hosts",
+              "hu": "A hosts fájl tartalma",
+              "en": "Contents of the hosts file",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "name": "more",
+      "aliases": [],
+      "summary_hu": "Kimenet oldalanként.",
+      "summary_en": "Page through output.",
+      "categories": [
+        "windows-cmd-text"
+      ],
+      "variants": [
+        {
+          "id": "more@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "parancs | more",
+          "syntax_en": "command | more",
+          "key_options": [
+            {
+              "flag": "/e",
+              "hu": "Bővített funkciók",
+              "en": "Extended features"
+            },
+            {
+              "flag": "+n",
+              "hu": "Az n. sortól",
+              "en": "From line n"
+            }
+          ],
+          "examples": [
+            {
+              "command": "systeminfo | more",
+              "hu": "Hosszú kimenet lapozva",
+              "en": "Long output, paged",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sort",
+      "name": "sort",
+      "aliases": [],
+      "summary_hu": "Sorok rendezése.",
+      "summary_en": "Sort lines.",
+      "categories": [
+        "windows-cmd-text"
+      ],
+      "variants": [
+        {
+          "id": "sort@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "sort [kapcsolók] [fájl]",
+          "syntax_en": "sort [options] [file]",
+          "key_options": [
+            {
+              "flag": "/r",
+              "hu": "Fordított sorrend",
+              "en": "Reverse order"
+            },
+            {
+              "flag": "/o <fájl>",
+              "hu": "Kimenet fájlba",
+              "en": "Output to a file"
+            },
+            {
+              "flag": "/+n",
+              "hu": "Az n. oszloptól",
+              "en": "From column n"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sort /r nevek.txt",
+              "hu": "Fordított ábécérend",
+              "en": "Reverse alphabetical",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comp",
+      "name": "comp",
+      "aliases": [],
+      "summary_hu": "Két fájl bájtonkénti összehasonlítása.",
+      "summary_en": "Compare two files byte by byte.",
+      "categories": [
+        "windows-cmd-text"
+      ],
+      "variants": [
+        {
+          "id": "comp@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "comp fájl1 fájl2 [kapcsolók]",
+          "syntax_en": "comp file1 file2 [options]",
+          "key_options": [
+            {
+              "flag": "/m",
+              "hu": "Nem kérdez újabb összevetést",
+              "en": "Don't prompt for more"
+            },
+            {
+              "flag": "/a",
+              "hu": "Eltérések karakterként",
+              "en": "Differences as characters"
+            }
+          ],
+          "examples": [
+            {
+              "command": "comp /m eredeti.bin masolat.bin",
+              "hu": "Azonos-e a két fájl",
+              "en": "Are the two files identical",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "attrib",
+      "name": "attrib",
+      "aliases": [],
+      "summary_hu": "Fájlattribútumok (rejtett, csak olvasható, rendszer) kiírása, módosítása.",
+      "summary_en": "Show or change file attributes (hidden, read-only, system).",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "attrib@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "attrib [+|-r +|-h +|-s] [fájl] [/s /d]",
+          "syntax_en": "attrib [+|-r +|-h +|-s] [file] [/s /d]",
+          "key_options": [
+            {
+              "flag": "+r / -r",
+              "hu": "Csak olvasható be/ki",
+              "en": "Read-only on/off"
+            },
+            {
+              "flag": "+h / -h",
+              "hu": "Rejtett be/ki",
+              "en": "Hidden on/off"
+            },
+            {
+              "flag": "/s /d",
+              "hu": "Almappákkal, mappákra is",
+              "en": "Recursive, folders too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "attrib /s /d D:\\Pendrive\\*",
+              "hu": "Attribútumok listája (rejtett fájlok felderítése)",
+              "en": "List attributes (find hidden files)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "attrib -h -s /s /d E:\\*",
+              "hu": "Rejtett és rendszer jelzés levétele",
+              "en": "Clear hidden and system flags",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "name": "tree",
+      "aliases": [],
+      "summary_hu": "Mappaszerkezet fa nézetben.",
+      "summary_en": "Folder structure as a tree.",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "tree@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "tree [út] [/f] [/a]",
+          "syntax_en": "tree [path] [/f] [/a]",
+          "key_options": [
+            {
+              "flag": "/f",
+              "hu": "Fájlokkal együtt",
+              "en": "Including files"
+            },
+            {
+              "flag": "/a",
+              "hu": "ASCII-karakterekkel",
+              "en": "With ASCII characters"
+            }
+          ],
+          "examples": [
+            {
+              "command": "tree D:\\Projekt /f /a > fa.txt",
+              "hu": "Teljes szerkezet fájlba",
+              "en": "Full tree to a file",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icacls",
+      "name": "icacls",
+      "aliases": [],
+      "summary_hu": "NTFS-jogosultságok kiírása, mentése, módosítása.",
+      "summary_en": "Show, save and change NTFS permissions.",
+      "categories": [
+        "windows-cmd-security"
+      ],
+      "variants": [
+        {
+          "id": "icacls@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "icacls fájl [kapcsolók]",
+          "syntax_en": "icacls file [options]",
+          "key_options": [
+            {
+              "flag": "/grant <ki>:<jog>",
+              "hu": "Jog adása",
+              "en": "Grant a right"
+            },
+            {
+              "flag": "/remove <ki>",
+              "hu": "Jog elvétele",
+              "en": "Remove a right"
+            },
+            {
+              "flag": "/save <fájl> /t",
+              "hu": "Jogok mentése",
+              "en": "Save permissions"
+            },
+            {
+              "flag": "/restore <fájl>",
+              "hu": "Visszaállítás mentésből",
+              "en": "Restore from a save"
+            },
+            {
+              "flag": "/t",
+              "hu": "Almappákra is",
+              "en": "Recursive"
+            }
+          ],
+          "examples": [
+            {
+              "command": "icacls D:\\Megosztas",
+              "hu": "Mappa jogosultságai",
+              "en": "Folder permissions",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "icacls D:\\Megosztas /save jogok.txt /t",
+              "hu": "Jogok mentése módosítás előtt",
+              "en": "Save permissions before changing",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "icacls D:\\Megosztas /grant Felhasznalok:(OI)(CI)RX",
+              "hu": "Olvasási jog a Felhasználók csoportnak",
+              "en": "Read access for the Users group",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "takeown",
+      "name": "takeown",
+      "aliases": [],
+      "summary_hu": "Fájl vagy mappa tulajdonjogának átvétele.",
+      "summary_en": "Take ownership of a file or folder.",
+      "categories": [
+        "windows-cmd-security"
+      ],
+      "variants": [
+        {
+          "id": "takeown@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "takeown /f út [/r] [/a]",
+          "syntax_en": "takeown /f path [/r] [/a]",
+          "key_options": [
+            {
+              "flag": "/f <út>",
+              "hu": "Cél",
+              "en": "Target"
+            },
+            {
+              "flag": "/r",
+              "hu": "Rekurzív",
+              "en": "Recursive"
+            },
+            {
+              "flag": "/a",
+              "hu": "Az Administrators csoport kapja",
+              "en": "Give it to Administrators"
+            }
+          ],
+          "examples": [
+            {
+              "command": "takeown /f D:\\Regi\\Profil /r /a",
+              "hu": "Tulajdon átvétele rendszergazdaként",
+              "en": "Take ownership as administrators",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whoami",
+      "name": "whoami",
+      "aliases": [],
+      "summary_hu": "Bejelentkezett felhasználó, csoportjai és jogai.",
+      "summary_en": "Logged-on user, groups and privileges.",
+      "categories": [
+        "windows-cmd-security"
+      ],
+      "variants": [
+        {
+          "id": "whoami@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "whoami [kapcsolók]",
+          "syntax_en": "whoami [options]",
+          "key_options": [
+            {
+              "flag": "/groups",
+              "hu": "Csoporttagságok",
+              "en": "Group memberships"
+            },
+            {
+              "flag": "/priv",
+              "hu": "Jogosultságok",
+              "en": "Privileges"
+            },
+            {
+              "flag": "/all",
+              "hu": "Minden adat",
+              "en": "Everything"
+            },
+            {
+              "flag": "/fo csv",
+              "hu": "CSV formátum",
+              "en": "CSV format"
+            }
+          ],
+          "examples": [
+            {
+              "command": "whoami /groups",
+              "hu": "Csoportok (emelt-e a parancssor)",
+              "en": "Groups (is the prompt elevated)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "whoami /priv",
+              "hu": "Jogosultságok listája",
+              "en": "List of privileges",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hostname",
+      "name": "hostname",
+      "aliases": [],
+      "summary_hu": "A gép neve.",
+      "summary_en": "The computer name.",
+      "categories": [
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "hostname@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "hostname",
+          "syntax_en": "hostname",
+          "key_options": [
+            {
+              "flag": "—",
+              "hu": "Nincs kapcsoló",
+              "en": "No options"
+            }
+          ],
+          "examples": [
+            {
+              "command": "hostname",
+              "hu": "Gépnév kiírása",
+              "en": "Print the computer name",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ver",
+      "name": "ver",
+      "aliases": [],
+      "summary_hu": "Windows-verzió.",
+      "summary_en": "Windows version.",
+      "categories": [
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "ver@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "ver",
+          "syntax_en": "ver",
+          "key_options": [
+            {
+              "flag": "—",
+              "hu": "Nincs kapcsoló",
+              "en": "No options"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ver",
+              "hu": "Verziószám (build)",
+              "en": "Version number (build)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set",
+      "name": "set",
+      "aliases": [],
+      "summary_hu": "Környezeti változók listája, beállítása, számolás.",
+      "summary_en": "List or set environment variables, arithmetic.",
+      "categories": [
+        "windows-cmd-shell"
+      ],
+      "variants": [
+        {
+          "id": "set@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "set [változó=[érték]] | set /a kifejezés | set /p változó=kérdés",
+          "syntax_en": "set [var=[value]] | set /a expr | set /p var=prompt",
+          "key_options": [
+            {
+              "flag": "set <előtag>",
+              "hu": "Az előtaggal kezdődő változók",
+              "en": "Variables with this prefix"
+            },
+            {
+              "flag": "/a",
+              "hu": "Számkifejezés",
+              "en": "Arithmetic expression"
+            },
+            {
+              "flag": "/p",
+              "hu": "Bekérés",
+              "en": "Prompt for input"
+            }
+          ],
+          "examples": [
+            {
+              "command": "set PATH",
+              "hu": "A PATH változó(k) értéke",
+              "en": "Value of PATH variable(s)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "set /a 1024*1024",
+              "hu": "Számolás a parancssorban",
+              "en": "Arithmetic at the prompt",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "echo",
+      "name": "echo",
+      "aliases": [],
+      "summary_hu": "Szöveg kiírása, parancsvisszhang ki/be.",
+      "summary_en": "Print text, toggle command echo.",
+      "categories": [
+        "windows-cmd-shell"
+      ],
+      "variants": [
+        {
+          "id": "echo@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "echo [on|off] [szöveg]",
+          "syntax_en": "echo [on|off] [text]",
+          "key_options": [
+            {
+              "flag": "off",
+              "hu": "Batch-fájlban a parancsok elrejtése",
+              "en": "Hide commands in a batch file"
+            },
+            {
+              "flag": "echo.",
+              "hu": "Üres sor",
+              "en": "Empty line"
+            }
+          ],
+          "examples": [
+            {
+              "command": "echo %USERNAME% %COMPUTERNAME%",
+              "hu": "Felhasználó és gépnév",
+              "en": "User and computer name",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "echo teszt > ki.txt",
+              "hu": "Szöveg fájlba (felülír)",
+              "en": "Text to a file (overwrites)",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "path",
+      "name": "path",
+      "aliases": [],
+      "summary_hu": "A keresési útvonal (PATH) kiírása vagy beállítása az aktuális ablakban.",
+      "summary_en": "Show or set the search path (PATH) for the current window.",
+      "categories": [
+        "windows-cmd-shell"
+      ],
+      "variants": [
+        {
+          "id": "path@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "path [[meghajtó:]út[;…]]",
+          "syntax_en": "path [[drive:]path[;…]]",
+          "key_options": [
+            {
+              "flag": "%PATH%",
+              "hu": "A meglévő érték megtartása",
+              "en": "Keep the existing value"
+            }
+          ],
+          "examples": [
+            {
+              "command": "path",
+              "hu": "Aktuális PATH",
+              "en": "Current PATH",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "path C:\\Eszkozok;%PATH%",
+              "hu": "Mappa elé fűzése (csak ebben az ablakban)",
+              "en": "Prepend a folder (this window only)",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chcp",
+      "name": "chcp",
+      "aliases": [],
+      "summary_hu": "A konzol kódlapja (ékezetek helyes megjelenítéséhez).",
+      "summary_en": "The console code page (for correct accented characters).",
+      "categories": [
+        "windows-cmd-shell"
+      ],
+      "variants": [
+        {
+          "id": "chcp@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "chcp [kódlap]",
+          "syntax_en": "chcp [codepage]",
+          "key_options": [
+            {
+              "flag": "852",
+              "hu": "Közép-európai OEM",
+              "en": "Central European OEM"
+            },
+            {
+              "flag": "65001",
+              "hu": "UTF-8",
+              "en": "UTF-8"
+            }
+          ],
+          "examples": [
+            {
+              "command": "chcp",
+              "hu": "Aktuális kódlap",
+              "en": "Current code page",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "chcp 65001",
+              "hu": "UTF-8 az ablakban",
+              "en": "UTF-8 in this window",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "name": "start",
+      "aliases": [],
+      "summary_hu": "Program vagy fájl indítása új ablakban.",
+      "summary_en": "Start a program or file in a new window.",
+      "categories": [
+        "windows-cmd-shell"
+      ],
+      "variants": [
+        {
+          "id": "start@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "start [\"cím\"] [kapcsolók] program [argumentumok]",
+          "syntax_en": "start [\"title\"] [options] program [args]",
+          "key_options": [
+            {
+              "flag": "\"\"",
+              "hu": "Üres cím (kötelező, ha az útvonal idézőjeles)",
+              "en": "Empty title (needed if the path is quoted)"
+            },
+            {
+              "flag": "/wait",
+              "hu": "Megvárja a befejezést",
+              "en": "Wait for it to finish"
+            },
+            {
+              "flag": "/min",
+              "hu": "Kis méretben",
+              "en": "Minimised"
+            },
+            {
+              "flag": "/d <mappa>",
+              "hu": "Munkamappa",
+              "en": "Working folder"
+            }
+          ],
+          "examples": [
+            {
+              "command": "start \"\" notepad.exe C:\\Temp\\jegyzet.txt",
+              "hu": "Fájl megnyitása Jegyzettömbben",
+              "en": "Open a file in Notepad",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shutdown",
+      "name": "shutdown",
+      "aliases": [],
+      "summary_hu": "Leállítás, újraindítás, kijelentkezés (időzítve is).",
+      "summary_en": "Shut down, restart, log off (also scheduled).",
+      "categories": [
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "shutdown@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "shutdown [/s | /r | /l | /a] [/t mp] [/f]",
+          "syntax_en": "shutdown [/s | /r | /l | /a] [/t sec] [/f]",
+          "key_options": [
+            {
+              "flag": "/s",
+              "hu": "Leállítás",
+              "en": "Shut down"
+            },
+            {
+              "flag": "/r",
+              "hu": "Újraindítás",
+              "en": "Restart"
+            },
+            {
+              "flag": "/t <mp>",
+              "hu": "Késleltetés",
+              "en": "Delay"
+            },
+            {
+              "flag": "/a",
+              "hu": "Időzített leállítás visszavonása",
+              "en": "Abort a scheduled shutdown"
+            },
+            {
+              "flag": "/f",
+              "hu": "Programok kényszerített bezárása",
+              "en": "Force-close programs"
+            }
+          ],
+          "examples": [
+            {
+              "command": "shutdown /r /t 300",
+              "hu": "Újraindítás 5 perc múlva",
+              "en": "Restart in 5 minutes",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "shutdown /a",
+              "hu": "Visszavonás",
+              "en": "Abort",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schtasks",
+      "name": "schtasks",
+      "aliases": [],
+      "summary_hu": "Ütemezett feladatok listázása, létrehozása, futtatása.",
+      "summary_en": "List, create and run scheduled tasks.",
+      "categories": [
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "schtasks@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "schtasks /query | /create | /run | /delete [kapcsolók]",
+          "syntax_en": "schtasks /query | /create | /run | /delete [options]",
+          "key_options": [
+            {
+              "flag": "/query /fo list /v",
+              "hu": "Részletes lista",
+              "en": "Detailed list"
+            },
+            {
+              "flag": "/create /tn <név> /tr <parancs> /sc <ütem>",
+              "hu": "Új feladat",
+              "en": "New task"
+            },
+            {
+              "flag": "/run /tn <név>",
+              "hu": "Azonnali futtatás",
+              "en": "Run now"
+            },
+            {
+              "flag": "/delete /tn <név>",
+              "hu": "Törlés",
+              "en": "Delete"
+            }
+          ],
+          "examples": [
+            {
+              "command": "schtasks /query /fo csv /v > feladatok.csv",
+              "hu": "Minden feladat CSV-be (perzisztencia-vizsgálat)",
+              "en": "All tasks to CSV (persistence review)",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "schtasks /create /tn \"Mentes\" /tr \"C:\\Eszkozok\\mentes.cmd\" /sc daily /st 22:00",
+              "hu": "Napi feladat 22 órakor",
+              "en": "Daily task at 22:00",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "driverquery",
+      "name": "driverquery",
+      "aliases": [],
+      "summary_hu": "Telepített illesztőprogramok listája.",
+      "summary_en": "List installed drivers.",
+      "categories": [
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "driverquery@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "driverquery [/v] [/si] [/fo formátum]",
+          "syntax_en": "driverquery [/v] [/si] [/fo format]",
+          "key_options": [
+            {
+              "flag": "/v",
+              "hu": "Részletes",
+              "en": "Verbose"
+            },
+            {
+              "flag": "/si",
+              "hu": "Aláírás-információ",
+              "en": "Signature info"
+            },
+            {
+              "flag": "/fo csv",
+              "hu": "CSV kimenet",
+              "en": "CSV output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "driverquery /si /fo csv > drivers.csv",
+              "hu": "Illesztők aláírásai CSV-ben",
+              "en": "Driver signatures as CSV",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpresult",
+      "name": "gpresult",
+      "aliases": [],
+      "summary_hu": "Érvényes csoportházirend-eredmények.",
+      "summary_en": "Resultant group policy.",
+      "categories": [
+        "windows-cmd-security"
+      ],
+      "variants": [
+        {
+          "id": "gpresult@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "gpresult [/r | /h fájl | /z]",
+          "syntax_en": "gpresult [/r | /h file | /z]",
+          "key_options": [
+            {
+              "flag": "/r",
+              "hu": "Összefoglaló",
+              "en": "Summary"
+            },
+            {
+              "flag": "/h <fájl>",
+              "hu": "HTML jelentés",
+              "en": "HTML report"
+            },
+            {
+              "flag": "/scope computer",
+              "hu": "Csak a gép",
+              "en": "Computer only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "gpresult /r",
+              "hu": "Alkalmazott házirendek összefoglalója",
+              "en": "Summary of applied policies",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "gpresult /h gpo.html",
+              "hu": "HTML jelentés",
+              "en": "HTML report",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powercfg",
+      "name": "powercfg",
+      "aliases": [],
+      "summary_hu": "Energiagazdálkodás: sémák, akkumulátor- és energiajelentés.",
+      "summary_en": "Power management: schemes, battery and energy reports.",
+      "categories": [
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "powercfg@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "powercfg [kapcsolók]",
+          "syntax_en": "powercfg [options]",
+          "key_options": [
+            {
+              "flag": "/list",
+              "hu": "Energiasémák",
+              "en": "Power schemes"
+            },
+            {
+              "flag": "/batteryreport",
+              "hu": "Akkumulátorjelentés",
+              "en": "Battery report"
+            },
+            {
+              "flag": "/energy",
+              "hu": "Energiahatékonysági jelentés (admin)",
+              "en": "Energy efficiency report (admin)"
+            },
+            {
+              "flag": "/requests",
+              "hu": "Mi akadályozza az alvást",
+              "en": "What prevents sleep"
+            }
+          ],
+          "examples": [
+            {
+              "command": "powercfg /batteryreport /output akku.html",
+              "hu": "Akkumulátor állapota HTML-ben",
+              "en": "Battery health as HTML",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "powercfg /requests",
+              "hu": "Alvást gátló programok (admin)",
+              "en": "Programs blocking sleep (admin)",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bcdedit",
+      "name": "bcdedit",
+      "aliases": [],
+      "summary_hu": "Rendszerindítási beállítások (BCD) kiírása és módosítása.",
+      "summary_en": "Show and change boot configuration (BCD).",
+      "categories": [
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "bcdedit@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "bcdedit [/enum] [/set …] [/export fájl]",
+          "syntax_en": "bcdedit [/enum] [/set …] [/export file]",
+          "key_options": [
+            {
+              "flag": "/enum",
+              "hu": "Bejegyzések listája",
+              "en": "List entries"
+            },
+            {
+              "flag": "/export <fájl>",
+              "hu": "Mentés módosítás előtt",
+              "en": "Back up before changing"
+            },
+            {
+              "flag": "/set",
+              "hu": "Érték módosítása",
+              "en": "Change a value"
+            }
+          ],
+          "examples": [
+            {
+              "command": "bcdedit /enum",
+              "hu": "Indítási bejegyzések (admin)",
+              "en": "Boot entries (admin)",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "bcdedit /export C:\\bcd-mentes",
+              "hu": "BCD mentése",
+              "en": "Back up the BCD",
+              "effects": [
+                "read",
+                "file_write",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vol-cmd",
+      "name": "vol",
+      "aliases": [],
+      "summary_hu": "Kötet címkéje és sorozatszáma.",
+      "summary_en": "Volume label and serial number.",
+      "categories": [
+        "windows-cmd-disks"
+      ],
+      "variants": [
+        {
+          "id": "vol-cmd@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "vol [meghajtó:]",
+          "syntax_en": "vol [drive:]",
+          "key_options": [
+            {
+              "flag": "meghajtó:",
+              "hu": "Vizsgált kötet",
+              "en": "Volume to show"
+            }
+          ],
+          "examples": [
+            {
+              "command": "vol E:",
+              "hu": "Pendrive címkéje és sorozatszáma",
+              "en": "USB drive label and serial",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "label",
+      "name": "label",
+      "aliases": [],
+      "summary_hu": "Kötetcímke módosítása.",
+      "summary_en": "Change a volume label.",
+      "categories": [
+        "windows-cmd-disks"
+      ],
+      "variants": [
+        {
+          "id": "label@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "label [meghajtó:][címke]",
+          "syntax_en": "label [drive:][label]",
+          "key_options": [
+            {
+              "flag": "címke",
+              "hu": "Új címke",
+              "en": "New label"
+            }
+          ],
+          "examples": [
+            {
+              "command": "label E: MENTES",
+              "hu": "Címke beállítása",
+              "en": "Set the label",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "format",
+      "name": "format",
+      "aliases": [],
+      "summary_hu": "Kötet formázása – minden adat elvész.",
+      "summary_en": "Format a volume – all data is lost.",
+      "categories": [
+        "windows-cmd-disks"
+      ],
+      "variants": [
+        {
+          "id": "format@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "format meghajtó: [/fs:típus] [/v:címke] [/q]",
+          "syntax_en": "format drive: [/fs:type] [/v:label] [/q]",
+          "key_options": [
+            {
+              "flag": "/fs:<típus>",
+              "hu": "NTFS, exFAT, FAT32",
+              "en": "NTFS, exFAT, FAT32"
+            },
+            {
+              "flag": "/v:<címke>",
+              "hu": "Kötetcímke",
+              "en": "Volume label"
+            },
+            {
+              "flag": "/q",
+              "hu": "Gyorsformázás",
+              "en": "Quick format"
+            }
+          ],
+          "examples": [
+            {
+              "command": "format E: /fs:exFAT /v:MENTES /q",
+              "hu": "Pendrive gyorsformázása exFAT-ra (előbb ellenőrizd a betűjelet!)",
+              "en": "Quick-format a USB drive as exFAT (check the letter first!)",
+              "effects": [
+                "data_loss",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cipher",
+      "name": "cipher",
+      "aliases": [],
+      "summary_hu": "EFS-titkosítás állapota; szabad terület biztonságos felülírása.",
+      "summary_en": "EFS encryption status; securely wipe free space.",
+      "categories": [
+        "windows-cmd-disks"
+      ],
+      "variants": [
+        {
+          "id": "cipher@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "cipher [/e | /d | /w:mappa] [út]",
+          "syntax_en": "cipher [/e | /d | /w:folder] [path]",
+          "key_options": [
+            {
+              "flag": "(nincs)",
+              "hu": "Titkosítási állapot",
+              "en": "Encryption status"
+            },
+            {
+              "flag": "/e, /d",
+              "hu": "Titkosítás, visszafejtés",
+              "en": "Encrypt, decrypt"
+            },
+            {
+              "flag": "/w:<mappa>",
+              "hu": "A kötet szabad területének felülírása",
+              "en": "Wipe the volume's free space"
+            }
+          ],
+          "examples": [
+            {
+              "command": "cipher D:\\Bizalmas",
+              "hu": "Mely fájlok titkosítottak",
+              "en": "Which files are encrypted",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "cipher /w:D:\\",
+              "hu": "Szabad terület felülírása (törölt adatok végleg elvesznek)",
+              "en": "Wipe free space (deleted data is gone for good)",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compact",
+      "name": "compact",
+      "aliases": [],
+      "summary_hu": "NTFS-tömörítés állapota és beállítása.",
+      "summary_en": "NTFS compression status and settings.",
+      "categories": [
+        "windows-cmd-disks"
+      ],
+      "variants": [
+        {
+          "id": "compact@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "compact [/c | /u] [/s] [fájl]",
+          "syntax_en": "compact [/c | /u] [/s] [file]",
+          "key_options": [
+            {
+              "flag": "/c, /u",
+              "hu": "Tömörítés, kibontás",
+              "en": "Compress, uncompress"
+            },
+            {
+              "flag": "/s",
+              "hu": "Almappákkal",
+              "en": "Recursive"
+            },
+            {
+              "flag": "/compactos:query",
+              "hu": "Rendszertömörítés állapota",
+              "en": "OS compression status"
+            }
+          ],
+          "examples": [
+            {
+              "command": "compact /s:D:\\Archiv",
+              "hu": "Tömörítési arány mappánként",
+              "en": "Compression ratio per folder",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expand",
+      "name": "expand",
+      "aliases": [],
+      "summary_hu": "Fájlok kibontása .cab csomagból.",
+      "summary_en": "Extract files from a .cab archive.",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "expand@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "expand forrás.cab -f:fájlok cél",
+          "syntax_en": "expand source.cab -f:files destination",
+          "key_options": [
+            {
+              "flag": "-f:<minta>",
+              "hu": "Kibontandó fájlok",
+              "en": "Files to extract"
+            },
+            {
+              "flag": "-d",
+              "hu": "Csak lista",
+              "en": "List only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "expand -d frissites.cab",
+              "hu": "A csomag tartalma",
+              "en": "Contents of the archive",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "expand frissites.cab -f:* D:\\Kibontott",
+              "hu": "Teljes kibontás",
+              "en": "Extract everything",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mklink",
+      "name": "mklink",
+      "aliases": [],
+      "summary_hu": "Szimbolikus link, hard link, junction létrehozása.",
+      "summary_en": "Create symbolic links, hard links, junctions.",
+      "categories": [
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "mklink@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "mklink [/d | /h | /j] link cél",
+          "syntax_en": "mklink [/d | /h | /j] link target",
+          "key_options": [
+            {
+              "flag": "/d",
+              "hu": "Mappára mutató szimlink",
+              "en": "Directory symlink"
+            },
+            {
+              "flag": "/h",
+              "hu": "Hard link",
+              "en": "Hard link"
+            },
+            {
+              "flag": "/j",
+              "hu": "Junction",
+              "en": "Junction"
+            }
+          ],
+          "examples": [
+            {
+              "command": "mklink /j C:\\Adat D:\\Adat",
+              "hu": "Junction másik meghajtóra",
+              "en": "Junction to another drive",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assoc",
+      "name": "assoc",
+      "aliases": [],
+      "summary_hu": "Fájlkiterjesztés–fájltípus társítások.",
+      "summary_en": "File extension to file type associations.",
+      "categories": [
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "assoc@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "assoc [.kiterjesztés[=típus]]",
+          "syntax_en": "assoc [.ext[=type]]",
+          "key_options": [
+            {
+              "flag": ".ext",
+              "hu": "Egy kiterjesztés társítása",
+              "en": "One extension's association"
+            }
+          ],
+          "examples": [
+            {
+              "command": "assoc .ps1",
+              "hu": "Mihez társított a .ps1",
+              "en": "What .ps1 is associated with",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arp",
+      "name": "arp",
+      "aliases": [],
+      "summary_hu": "ARP-gyorstár (IP ↔ MAC) a helyi hálózaton.",
+      "summary_en": "ARP cache (IP ↔ MAC) on the local network.",
+      "categories": [
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "arp@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "arp -a [-n csatoló]",
+          "syntax_en": "arp -a [-n interface]",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Gyorstár kiírása",
+              "en": "Show the cache"
+            },
+            {
+              "flag": "-d",
+              "hu": "Bejegyzés törlése (admin)",
+              "en": "Delete an entry (admin)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "arp -a",
+              "hu": "Szomszédos gépek MAC-címei",
+              "en": "Neighbours' MAC addresses",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "name": "route",
+      "aliases": [],
+      "summary_hu": "Útválasztási tábla kiírása és módosítása.",
+      "summary_en": "Show and change the routing table.",
+      "categories": [
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "route@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "route print | add | delete …",
+          "syntax_en": "route print | add | delete …",
+          "key_options": [
+            {
+              "flag": "print",
+              "hu": "Tábla kiírása",
+              "en": "Print the table"
+            },
+            {
+              "flag": "add <cél> mask <maszk> <átjáró>",
+              "hu": "Útvonal felvétele (admin)",
+              "en": "Add a route (admin)"
+            },
+            {
+              "flag": "-p",
+              "hu": "Tartós útvonal",
+              "en": "Persistent route"
+            }
+          ],
+          "examples": [
+            {
+              "command": "route print -4",
+              "hu": "IPv4 útvonalak",
+              "en": "IPv4 routes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pathping",
+      "name": "pathping",
+      "aliases": [],
+      "summary_hu": "Útvonal ugrásonkénti csomagvesztéssel (tracert + ping).",
+      "summary_en": "Route with per-hop packet loss (tracert + ping).",
+      "categories": [
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "pathping@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "pathping [-n] [-q db] cél",
+          "syntax_en": "pathping [-n] [-q count] target",
+          "key_options": [
+            {
+              "flag": "-n",
+              "hu": "Nincs névfeloldás",
+              "en": "No name resolution"
+            },
+            {
+              "flag": "-q <db>",
+              "hu": "Lekérdezés ugrásonként",
+              "en": "Queries per hop"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pathping -n -q 20 example.com",
+              "hu": "Hol vész el a csomag",
+              "en": "Where packets are lost",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "getmac",
+      "name": "getmac",
+      "aliases": [],
+      "summary_hu": "Hálózati csatolók MAC-címei.",
+      "summary_en": "MAC addresses of network adapters.",
+      "categories": [
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "getmac@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "getmac [/v] [/fo formátum]",
+          "syntax_en": "getmac [/v] [/fo format]",
+          "key_options": [
+            {
+              "flag": "/v",
+              "hu": "Részletes (csatolónév)",
+              "en": "Verbose (adapter name)"
+            },
+            {
+              "flag": "/fo csv",
+              "hu": "CSV kimenet",
+              "en": "CSV output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "getmac /v /fo list",
+              "hu": "Csatolók és MAC-címek",
+              "en": "Adapters and MAC addresses",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

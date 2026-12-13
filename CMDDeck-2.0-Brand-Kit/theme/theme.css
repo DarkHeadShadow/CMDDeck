@@ -1,0 +1,24 @@
+/* CMDDeck 2.0 – arculati változók, sötét téma */
+:root {
+  color-scheme: dark;
+  --cmd-bg: #0B0F14;
+  --cmd-surface: #131B24;
+  --cmd-border: #34414F;
+  --cmd-green: #39FF14;
+  --cmd-yellow: #FFE600;
+  --cmd-cyan: #00D9FF;
+  --cmd-violet: #A855F7;
+  --cmd-red: #FF1744;
+  --cmd-white: #FFFFFF;
+  --cmd-muted: #A8B6C5;
+  --cmd-primary: var(--cmd-green);
+  --cmd-highlight: var(--cmd-yellow);
+  --cmd-info: var(--cmd-cyan);
+  --cmd-docs: var(--cmd-violet);
+  --cmd-danger: var(--cmd-red);
+  --cmd-success: var(--cmd-green);
+  --cmd-warning: var(--cmd-yellow);
+  --cmd-on-accent: var(--cmd-bg);
+  --cmd-focus: var(--cmd-cyan);
+  --cmd-radius: 12px;
+}

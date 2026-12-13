@@ -1,0 +1,2797 @@
+{
+  "schema_version": 1,
+  "note": "Git (M8). Mérve: Git for Windows és WSL (Ubuntu 24.04, Kali 2026.2), 2026-12-12.",
+  "tools": [
+    {
+      "id": "git-config",
+      "name": "git config",
+      "aliases": [],
+      "summary_hu": "Beállítások (név, e-mail, alapértelmezések).",
+      "summary_en": "Settings (name, email, defaults).",
+      "categories": [
+        "git-basics"
+      ],
+      "variants": [
+        {
+          "id": "git-config@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git config [--global | --local] kulcs [érték]",
+          "syntax_en": "git config [--global | --local] key [value]",
+          "key_options": [
+            {
+              "flag": "--global",
+              "hu": "Felhasználói szint",
+              "en": "User level"
+            },
+            {
+              "flag": "--list --show-origin",
+              "hu": "Minden beállítás és forrása",
+              "en": "All settings and their source"
+            },
+            {
+              "flag": "--unset <kulcs>",
+              "hu": "Törlés",
+              "en": "Remove"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git config --list --show-origin",
+              "hu": "Honnan jön melyik beállítás",
+              "en": "Where each setting comes from",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git config --global init.defaultBranch main",
+              "hu": "Alapértelmezett ágnév",
+              "en": "Default branch name",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-config@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git config [--global | --local] kulcs [érték]",
+          "syntax_en": "git config [--global | --local] key [value]",
+          "key_options": [
+            {
+              "flag": "--global",
+              "hu": "Felhasználói szint",
+              "en": "User level"
+            },
+            {
+              "flag": "--list --show-origin",
+              "hu": "Minden beállítás és forrása",
+              "en": "All settings and their source"
+            },
+            {
+              "flag": "--unset <kulcs>",
+              "hu": "Törlés",
+              "en": "Remove"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git config --list --show-origin",
+              "hu": "Honnan jön melyik beállítás",
+              "en": "Where each setting comes from",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git config --global init.defaultBranch main",
+              "hu": "Alapértelmezett ágnév",
+              "en": "Default branch name",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-init",
+      "name": "git init",
+      "aliases": [],
+      "summary_hu": "Új tároló létrehozása.",
+      "summary_en": "Create a new repository.",
+      "categories": [
+        "git-basics"
+      ],
+      "variants": [
+        {
+          "id": "git-init@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git init [-b ág] [mappa]",
+          "syntax_en": "git init [-b branch] [folder]",
+          "key_options": [
+            {
+              "flag": "-b <ág>",
+              "hu": "Kezdő ág neve",
+              "en": "Initial branch name"
+            },
+            {
+              "flag": "--bare",
+              "hu": "Munkakönyvtár nélküli tároló",
+              "en": "Repository without a working tree"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git init -b main projekt",
+              "hu": "Új tároló main ággal",
+              "en": "New repository with a main branch",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-init@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git init [-b ág] [mappa]",
+          "syntax_en": "git init [-b branch] [folder]",
+          "key_options": [
+            {
+              "flag": "-b <ág>",
+              "hu": "Kezdő ág neve",
+              "en": "Initial branch name"
+            },
+            {
+              "flag": "--bare",
+              "hu": "Munkakönyvtár nélküli tároló",
+              "en": "Repository without a working tree"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git init -b main projekt",
+              "hu": "Új tároló main ággal",
+              "en": "New repository with a main branch",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-clone",
+      "name": "git clone",
+      "aliases": [],
+      "summary_hu": "Távoli tároló letöltése.",
+      "summary_en": "Download a remote repository.",
+      "categories": [
+        "git-remote"
+      ],
+      "variants": [
+        {
+          "id": "git-clone@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git clone [kapcsolók] URL [mappa]",
+          "syntax_en": "git clone [options] URL [folder]",
+          "key_options": [
+            {
+              "flag": "--depth <n>",
+              "hu": "Csak az utolsó n commit",
+              "en": "Only the last n commits"
+            },
+            {
+              "flag": "-b <ág>",
+              "hu": "Adott ág",
+              "en": "Specific branch"
+            },
+            {
+              "flag": "--recurse-submodules",
+              "hu": "Almodulokkal",
+              "en": "With submodules"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git clone --depth 1 https://github.com/git/git.git",
+              "hu": "Sekély másolat",
+              "en": "Shallow clone",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-clone@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git clone [kapcsolók] URL [mappa]",
+          "syntax_en": "git clone [options] URL [folder]",
+          "key_options": [
+            {
+              "flag": "--depth <n>",
+              "hu": "Csak az utolsó n commit",
+              "en": "Only the last n commits"
+            },
+            {
+              "flag": "-b <ág>",
+              "hu": "Adott ág",
+              "en": "Specific branch"
+            },
+            {
+              "flag": "--recurse-submodules",
+              "hu": "Almodulokkal",
+              "en": "With submodules"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git clone --depth 1 https://github.com/git/git.git",
+              "hu": "Sekély másolat",
+              "en": "Shallow clone",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-status",
+      "name": "git status",
+      "aliases": [],
+      "summary_hu": "A munkakönyvtár és az előkészítési terület állapota.",
+      "summary_en": "State of the working tree and the staging area.",
+      "categories": [
+        "git-basics"
+      ],
+      "variants": [
+        {
+          "id": "git-status@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git status [kapcsolók]",
+          "syntax_en": "git status [options]",
+          "key_options": [
+            {
+              "flag": "-s",
+              "hu": "Rövid formátum",
+              "en": "Short format"
+            },
+            {
+              "flag": "-b",
+              "hu": "Ág és követés",
+              "en": "Branch and tracking"
+            },
+            {
+              "flag": "--ignored",
+              "hu": "Kihagyott fájlok is",
+              "en": "Ignored files too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git status -sb",
+              "hu": "Rövid állapot ágadattal",
+              "en": "Short status with branch info",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-status@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git status [kapcsolók]",
+          "syntax_en": "git status [options]",
+          "key_options": [
+            {
+              "flag": "-s",
+              "hu": "Rövid formátum",
+              "en": "Short format"
+            },
+            {
+              "flag": "-b",
+              "hu": "Ág és követés",
+              "en": "Branch and tracking"
+            },
+            {
+              "flag": "--ignored",
+              "hu": "Kihagyott fájlok is",
+              "en": "Ignored files too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git status -sb",
+              "hu": "Rövid állapot ágadattal",
+              "en": "Short status with branch info",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-add",
+      "name": "git add",
+      "aliases": [],
+      "summary_hu": "Változások előkészítése a commithoz.",
+      "summary_en": "Stage changes for the commit.",
+      "categories": [
+        "git-basics"
+      ],
+      "variants": [
+        {
+          "id": "git-add@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git add [kapcsolók] útvonal…",
+          "syntax_en": "git add [options] path…",
+          "key_options": [
+            {
+              "flag": "-p",
+              "hu": "Darabonként, kérdezve",
+              "en": "Interactively by hunk"
+            },
+            {
+              "flag": "-u",
+              "hu": "Csak a követett fájlok",
+              "en": "Tracked files only"
+            },
+            {
+              "flag": "-A",
+              "hu": "Minden változás",
+              "en": "All changes"
+            },
+            {
+              "flag": "-n",
+              "hu": "Csak próba",
+              "en": "Dry run"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git add -n .",
+              "hu": "Mit adna hozzá",
+              "en": "What it would add",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git add -p",
+              "hu": "Változások darabonkénti kiválasztása",
+              "en": "Pick changes hunk by hunk",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-add@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git add [kapcsolók] útvonal…",
+          "syntax_en": "git add [options] path…",
+          "key_options": [
+            {
+              "flag": "-p",
+              "hu": "Darabonként, kérdezve",
+              "en": "Interactively by hunk"
+            },
+            {
+              "flag": "-u",
+              "hu": "Csak a követett fájlok",
+              "en": "Tracked files only"
+            },
+            {
+              "flag": "-A",
+              "hu": "Minden változás",
+              "en": "All changes"
+            },
+            {
+              "flag": "-n",
+              "hu": "Csak próba",
+              "en": "Dry run"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git add -n .",
+              "hu": "Mit adna hozzá",
+              "en": "What it would add",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git add -p",
+              "hu": "Változások darabonkénti kiválasztása",
+              "en": "Pick changes hunk by hunk",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-commit",
+      "name": "git commit",
+      "aliases": [],
+      "summary_hu": "Előkészített változások rögzítése.",
+      "summary_en": "Record staged changes.",
+      "categories": [
+        "git-basics"
+      ],
+      "variants": [
+        {
+          "id": "git-commit@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git commit [kapcsolók]",
+          "syntax_en": "git commit [options]",
+          "key_options": [
+            {
+              "flag": "-m <üzenet>",
+              "hu": "Üzenet",
+              "en": "Message"
+            },
+            {
+              "flag": "--amend",
+              "hu": "Az utolsó commit javítása (még push előtt)",
+              "en": "Amend the last commit (before pushing)"
+            },
+            {
+              "flag": "-a",
+              "hu": "Követett változások előkészítéssel",
+              "en": "Stage tracked changes too"
+            },
+            {
+              "flag": "-S",
+              "hu": "Aláírt commit",
+              "en": "Signed commit"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git commit -m \"Javítás: üres lista kezelése\"",
+              "hu": "Commit üzenettel",
+              "en": "Commit with a message",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-commit@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git commit [kapcsolók]",
+          "syntax_en": "git commit [options]",
+          "key_options": [
+            {
+              "flag": "-m <üzenet>",
+              "hu": "Üzenet",
+              "en": "Message"
+            },
+            {
+              "flag": "--amend",
+              "hu": "Az utolsó commit javítása (még push előtt)",
+              "en": "Amend the last commit (before pushing)"
+            },
+            {
+              "flag": "-a",
+              "hu": "Követett változások előkészítéssel",
+              "en": "Stage tracked changes too"
+            },
+            {
+              "flag": "-S",
+              "hu": "Aláírt commit",
+              "en": "Signed commit"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git commit -m \"Javítás: üres lista kezelése\"",
+              "hu": "Commit üzenettel",
+              "en": "Commit with a message",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-diff",
+      "name": "git diff",
+      "aliases": [],
+      "summary_hu": "Különbségek: munkakönyvtár, előkészítés, commitok között.",
+      "summary_en": "Differences: working tree, staging, between commits.",
+      "categories": [
+        "git-basics"
+      ],
+      "variants": [
+        {
+          "id": "git-diff@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git diff [kapcsolók] [commit [commit]] [-- út]",
+          "syntax_en": "git diff [options] [commit [commit]] [-- path]",
+          "key_options": [
+            {
+              "flag": "--staged",
+              "hu": "Előkészített változások",
+              "en": "Staged changes"
+            },
+            {
+              "flag": "--stat",
+              "hu": "Összesítés fájlonként",
+              "en": "Per-file summary"
+            },
+            {
+              "flag": "<a>..<b>",
+              "hu": "Két commit között",
+              "en": "Between two commits"
+            },
+            {
+              "flag": "--word-diff",
+              "hu": "Szavas különbség",
+              "en": "Word diff"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git diff --staged",
+              "hu": "Ami a commitba kerül",
+              "en": "What goes into the commit",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git diff --stat main..HEAD",
+              "hu": "Eltérés a main-hez képest",
+              "en": "Difference from main",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-diff@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git diff [kapcsolók] [commit [commit]] [-- út]",
+          "syntax_en": "git diff [options] [commit [commit]] [-- path]",
+          "key_options": [
+            {
+              "flag": "--staged",
+              "hu": "Előkészített változások",
+              "en": "Staged changes"
+            },
+            {
+              "flag": "--stat",
+              "hu": "Összesítés fájlonként",
+              "en": "Per-file summary"
+            },
+            {
+              "flag": "<a>..<b>",
+              "hu": "Két commit között",
+              "en": "Between two commits"
+            },
+            {
+              "flag": "--word-diff",
+              "hu": "Szavas különbség",
+              "en": "Word diff"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git diff --staged",
+              "hu": "Ami a commitba kerül",
+              "en": "What goes into the commit",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git diff --stat main..HEAD",
+              "hu": "Eltérés a main-hez képest",
+              "en": "Difference from main",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-log",
+      "name": "git log",
+      "aliases": [],
+      "summary_hu": "Commitelőzmények.",
+      "summary_en": "Commit history.",
+      "categories": [
+        "git-history"
+      ],
+      "variants": [
+        {
+          "id": "git-log@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git log [kapcsolók] [tartomány] [-- út]",
+          "syntax_en": "git log [options] [range] [-- path]",
+          "key_options": [
+            {
+              "flag": "--oneline --graph --all",
+              "hu": "Tömör ágrajz",
+              "en": "Compact branch graph"
+            },
+            {
+              "flag": "-p",
+              "hu": "Változásokkal",
+              "en": "With patches"
+            },
+            {
+              "flag": "--author <név>",
+              "hu": "Szerző szerint",
+              "en": "By author"
+            },
+            {
+              "flag": "--since <idő>",
+              "hu": "Időponttól",
+              "en": "Since a time"
+            },
+            {
+              "flag": "-S <szöveg>",
+              "hu": "Ahol a szöveg megjelent/eltűnt",
+              "en": "Where the text appeared/disappeared"
+            },
+            {
+              "flag": "--follow <fájl>",
+              "hu": "Átnevezéseken át",
+              "en": "Across renames"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git log --oneline --graph --all -20",
+              "hu": "Utolsó 20 commit ágrajzzal",
+              "en": "Last 20 commits with a graph",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git log -S \"jelszo\" --oneline",
+              "hu": "Mikor került be egy szöveg",
+              "en": "When a string was introduced",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-log@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git log [kapcsolók] [tartomány] [-- út]",
+          "syntax_en": "git log [options] [range] [-- path]",
+          "key_options": [
+            {
+              "flag": "--oneline --graph --all",
+              "hu": "Tömör ágrajz",
+              "en": "Compact branch graph"
+            },
+            {
+              "flag": "-p",
+              "hu": "Változásokkal",
+              "en": "With patches"
+            },
+            {
+              "flag": "--author <név>",
+              "hu": "Szerző szerint",
+              "en": "By author"
+            },
+            {
+              "flag": "--since <idő>",
+              "hu": "Időponttól",
+              "en": "Since a time"
+            },
+            {
+              "flag": "-S <szöveg>",
+              "hu": "Ahol a szöveg megjelent/eltűnt",
+              "en": "Where the text appeared/disappeared"
+            },
+            {
+              "flag": "--follow <fájl>",
+              "hu": "Átnevezéseken át",
+              "en": "Across renames"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git log --oneline --graph --all -20",
+              "hu": "Utolsó 20 commit ágrajzzal",
+              "en": "Last 20 commits with a graph",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git log -S \"jelszo\" --oneline",
+              "hu": "Mikor került be egy szöveg",
+              "en": "When a string was introduced",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-show",
+      "name": "git show",
+      "aliases": [],
+      "summary_hu": "Egy commit (vagy objektum) tartalma.",
+      "summary_en": "Contents of a commit (or object).",
+      "categories": [
+        "git-history"
+      ],
+      "variants": [
+        {
+          "id": "git-show@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git show [kapcsolók] [objektum]",
+          "syntax_en": "git show [options] [object]",
+          "key_options": [
+            {
+              "flag": "--stat",
+              "hu": "Csak fájllista",
+              "en": "File list only"
+            },
+            {
+              "flag": "<commit>:<fájl>",
+              "hu": "Fájl egy korábbi állapotban",
+              "en": "A file at an earlier state"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git show --stat HEAD",
+              "hu": "Az utolsó commit fájljai",
+              "en": "Files of the last commit",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git show HEAD~3:README.md",
+              "hu": "Fájl 3 committal korábban",
+              "en": "A file three commits ago",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-show@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git show [kapcsolók] [objektum]",
+          "syntax_en": "git show [options] [object]",
+          "key_options": [
+            {
+              "flag": "--stat",
+              "hu": "Csak fájllista",
+              "en": "File list only"
+            },
+            {
+              "flag": "<commit>:<fájl>",
+              "hu": "Fájl egy korábbi állapotban",
+              "en": "A file at an earlier state"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git show --stat HEAD",
+              "hu": "Az utolsó commit fájljai",
+              "en": "Files of the last commit",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git show HEAD~3:README.md",
+              "hu": "Fájl 3 committal korábban",
+              "en": "A file three commits ago",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-blame",
+      "name": "git blame",
+      "aliases": [],
+      "summary_hu": "Soronként ki és mikor módosított.",
+      "summary_en": "Who changed each line and when.",
+      "categories": [
+        "git-history"
+      ],
+      "variants": [
+        {
+          "id": "git-blame@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git blame [kapcsolók] fájl",
+          "syntax_en": "git blame [options] file",
+          "key_options": [
+            {
+              "flag": "-L <tól>,<ig>",
+              "hu": "Sortartomány",
+              "en": "Line range"
+            },
+            {
+              "flag": "-w",
+              "hu": "Szóközváltás figyelmen kívül",
+              "en": "Ignore whitespace"
+            },
+            {
+              "flag": "-C",
+              "hu": "Áthelyezett kód követése",
+              "en": "Track moved code"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git blame -L 10,30 app.py",
+              "hu": "Kié a 10–30. sor",
+              "en": "Who wrote lines 10–30",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-blame@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git blame [kapcsolók] fájl",
+          "syntax_en": "git blame [options] file",
+          "key_options": [
+            {
+              "flag": "-L <tól>,<ig>",
+              "hu": "Sortartomány",
+              "en": "Line range"
+            },
+            {
+              "flag": "-w",
+              "hu": "Szóközváltás figyelmen kívül",
+              "en": "Ignore whitespace"
+            },
+            {
+              "flag": "-C",
+              "hu": "Áthelyezett kód követése",
+              "en": "Track moved code"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git blame -L 10,30 app.py",
+              "hu": "Kié a 10–30. sor",
+              "en": "Who wrote lines 10–30",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-branch",
+      "name": "git branch",
+      "aliases": [],
+      "summary_hu": "Ágak listája, létrehozása, törlése.",
+      "summary_en": "List, create and delete branches.",
+      "categories": [
+        "git-branches"
+      ],
+      "variants": [
+        {
+          "id": "git-branch@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git branch [kapcsolók] [név]",
+          "syntax_en": "git branch [options] [name]",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Távoliak is",
+              "en": "Remote ones too"
+            },
+            {
+              "flag": "-vv",
+              "hu": "Követés és utolsó commit",
+              "en": "Tracking and last commit"
+            },
+            {
+              "flag": "-d / -D",
+              "hu": "Törlés / kényszerített törlés",
+              "en": "Delete / force delete"
+            },
+            {
+              "flag": "--merged",
+              "hu": "Már beolvasztottak",
+              "en": "Already merged"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git branch -vv",
+              "hu": "Ágak és követésük",
+              "en": "Branches and their tracking",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git branch --merged main",
+              "hu": "A main-be már beolvasztott ágak",
+              "en": "Branches already merged into main",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-branch@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git branch [kapcsolók] [név]",
+          "syntax_en": "git branch [options] [name]",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Távoliak is",
+              "en": "Remote ones too"
+            },
+            {
+              "flag": "-vv",
+              "hu": "Követés és utolsó commit",
+              "en": "Tracking and last commit"
+            },
+            {
+              "flag": "-d / -D",
+              "hu": "Törlés / kényszerített törlés",
+              "en": "Delete / force delete"
+            },
+            {
+              "flag": "--merged",
+              "hu": "Már beolvasztottak",
+              "en": "Already merged"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git branch -vv",
+              "hu": "Ágak és követésük",
+              "en": "Branches and their tracking",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git branch --merged main",
+              "hu": "A main-be már beolvasztott ágak",
+              "en": "Branches already merged into main",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-switch",
+      "name": "git switch",
+      "aliases": [],
+      "summary_hu": "Ágváltás (a checkout ágkezelő része).",
+      "summary_en": "Switch branches (the branch part of checkout).",
+      "categories": [
+        "git-branches"
+      ],
+      "variants": [
+        {
+          "id": "git-switch@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git switch [-c] ág",
+          "syntax_en": "git switch [-c] branch",
+          "key_options": [
+            {
+              "flag": "-c <ág>",
+              "hu": "Új ág és váltás",
+              "en": "Create and switch"
+            },
+            {
+              "flag": "-",
+              "hu": "Előző ág",
+              "en": "Previous branch"
+            },
+            {
+              "flag": "--detach <commit>",
+              "hu": "Leválasztott HEAD",
+              "en": "Detached HEAD"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git switch -c javitas/lista",
+              "hu": "Új ág létrehozása",
+              "en": "Create a new branch",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git switch -",
+              "hu": "Vissza az előző ágra",
+              "en": "Back to the previous branch",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-switch@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git switch [-c] ág",
+          "syntax_en": "git switch [-c] branch",
+          "key_options": [
+            {
+              "flag": "-c <ág>",
+              "hu": "Új ág és váltás",
+              "en": "Create and switch"
+            },
+            {
+              "flag": "-",
+              "hu": "Előző ág",
+              "en": "Previous branch"
+            },
+            {
+              "flag": "--detach <commit>",
+              "hu": "Leválasztott HEAD",
+              "en": "Detached HEAD"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git switch -c javitas/lista",
+              "hu": "Új ág létrehozása",
+              "en": "Create a new branch",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git switch -",
+              "hu": "Vissza az előző ágra",
+              "en": "Back to the previous branch",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-merge",
+      "name": "git merge",
+      "aliases": [],
+      "summary_hu": "Ág beolvasztása az aktuálisba.",
+      "summary_en": "Merge a branch into the current one.",
+      "categories": [
+        "git-branches"
+      ],
+      "variants": [
+        {
+          "id": "git-merge@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git merge [kapcsolók] ág",
+          "syntax_en": "git merge [options] branch",
+          "key_options": [
+            {
+              "flag": "--no-ff",
+              "hu": "Mindig merge-commit",
+              "en": "Always a merge commit"
+            },
+            {
+              "flag": "--ff-only",
+              "hu": "Csak előretekerés",
+              "en": "Fast-forward only"
+            },
+            {
+              "flag": "--abort",
+              "hu": "Ütközéskor visszavonás",
+              "en": "Abort on conflict"
+            },
+            {
+              "flag": "--squash",
+              "hu": "Egy commitba összevonva",
+              "en": "Squash into one"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git merge --no-ff javitas/lista",
+              "hu": "Beolvasztás merge-committal",
+              "en": "Merge with a merge commit",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git merge --abort",
+              "hu": "Ütközéses merge visszavonása",
+              "en": "Abort a conflicted merge",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-merge@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git merge [kapcsolók] ág",
+          "syntax_en": "git merge [options] branch",
+          "key_options": [
+            {
+              "flag": "--no-ff",
+              "hu": "Mindig merge-commit",
+              "en": "Always a merge commit"
+            },
+            {
+              "flag": "--ff-only",
+              "hu": "Csak előretekerés",
+              "en": "Fast-forward only"
+            },
+            {
+              "flag": "--abort",
+              "hu": "Ütközéskor visszavonás",
+              "en": "Abort on conflict"
+            },
+            {
+              "flag": "--squash",
+              "hu": "Egy commitba összevonva",
+              "en": "Squash into one"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git merge --no-ff javitas/lista",
+              "hu": "Beolvasztás merge-committal",
+              "en": "Merge with a merge commit",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git merge --abort",
+              "hu": "Ütközéses merge visszavonása",
+              "en": "Abort a conflicted merge",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-rebase",
+      "name": "git rebase",
+      "aliases": [],
+      "summary_hu": "Commitok átültetése másik alapra.",
+      "summary_en": "Replay commits onto another base.",
+      "categories": [
+        "git-branches"
+      ],
+      "variants": [
+        {
+          "id": "git-rebase@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git rebase [kapcsolók] [alap]",
+          "syntax_en": "git rebase [options] [base]",
+          "key_options": [
+            {
+              "flag": "--continue / --abort",
+              "hu": "Folytatás / visszavonás",
+              "en": "Continue / abort"
+            },
+            {
+              "flag": "--onto <új> <régi>",
+              "hu": "Áthelyezés más alapra",
+              "en": "Move onto another base"
+            },
+            {
+              "flag": "--autostash",
+              "hu": "Helyi változások félretétele",
+              "en": "Stash local changes"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git rebase main",
+              "hu": "Az ág frissítése a main-re (csak nem megosztott ágon)",
+              "en": "Update the branch onto main (unshared branches only)",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git rebase --abort",
+              "hu": "Visszavonás",
+              "en": "Abort",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-rebase@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git rebase [kapcsolók] [alap]",
+          "syntax_en": "git rebase [options] [base]",
+          "key_options": [
+            {
+              "flag": "--continue / --abort",
+              "hu": "Folytatás / visszavonás",
+              "en": "Continue / abort"
+            },
+            {
+              "flag": "--onto <új> <régi>",
+              "hu": "Áthelyezés más alapra",
+              "en": "Move onto another base"
+            },
+            {
+              "flag": "--autostash",
+              "hu": "Helyi változások félretétele",
+              "en": "Stash local changes"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git rebase main",
+              "hu": "Az ág frissítése a main-re (csak nem megosztott ágon)",
+              "en": "Update the branch onto main (unshared branches only)",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git rebase --abort",
+              "hu": "Visszavonás",
+              "en": "Abort",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-cherry-pick",
+      "name": "git cherry-pick",
+      "aliases": [],
+      "summary_hu": "Egy adott commit átvétele az aktuális ágra.",
+      "summary_en": "Apply a given commit onto the current branch.",
+      "categories": [
+        "git-branches"
+      ],
+      "variants": [
+        {
+          "id": "git-cherry-pick@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git cherry-pick [kapcsolók] commit…",
+          "syntax_en": "git cherry-pick [options] commit…",
+          "key_options": [
+            {
+              "flag": "-x",
+              "hu": "Forrás megjelölése az üzenetben",
+              "en": "Note the source in the message"
+            },
+            {
+              "flag": "-n",
+              "hu": "Commit nélkül",
+              "en": "Without committing"
+            },
+            {
+              "flag": "--abort",
+              "hu": "Visszavonás",
+              "en": "Abort"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git cherry-pick -x 4f2a9c1",
+              "hu": "Javítás átvétele forrásjelöléssel",
+              "en": "Pick a fix noting its source",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-cherry-pick@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git cherry-pick [kapcsolók] commit…",
+          "syntax_en": "git cherry-pick [options] commit…",
+          "key_options": [
+            {
+              "flag": "-x",
+              "hu": "Forrás megjelölése az üzenetben",
+              "en": "Note the source in the message"
+            },
+            {
+              "flag": "-n",
+              "hu": "Commit nélkül",
+              "en": "Without committing"
+            },
+            {
+              "flag": "--abort",
+              "hu": "Visszavonás",
+              "en": "Abort"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git cherry-pick -x 4f2a9c1",
+              "hu": "Javítás átvétele forrásjelöléssel",
+              "en": "Pick a fix noting its source",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-tag",
+      "name": "git tag",
+      "aliases": [],
+      "summary_hu": "Címkék (kiadásjelölők).",
+      "summary_en": "Tags (release markers).",
+      "categories": [
+        "git-branches"
+      ],
+      "variants": [
+        {
+          "id": "git-tag@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git tag [kapcsolók] [név] [commit]",
+          "syntax_en": "git tag [options] [name] [commit]",
+          "key_options": [
+            {
+              "flag": "-a -m <üzenet>",
+              "hu": "Annotált címke",
+              "en": "Annotated tag"
+            },
+            {
+              "flag": "-l <minta>",
+              "hu": "Lista",
+              "en": "List"
+            },
+            {
+              "flag": "-d <név>",
+              "hu": "Törlés",
+              "en": "Delete"
+            },
+            {
+              "flag": "-s",
+              "hu": "Aláírt címke",
+              "en": "Signed tag"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git tag -a v2.0.0b2 -m \"2.0.0b2\"",
+              "hu": "Kiadás címkézése",
+              "en": "Tag a release",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git tag -l \"v2.*\"",
+              "hu": "Címkék listája",
+              "en": "List tags",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-tag@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git tag [kapcsolók] [név] [commit]",
+          "syntax_en": "git tag [options] [name] [commit]",
+          "key_options": [
+            {
+              "flag": "-a -m <üzenet>",
+              "hu": "Annotált címke",
+              "en": "Annotated tag"
+            },
+            {
+              "flag": "-l <minta>",
+              "hu": "Lista",
+              "en": "List"
+            },
+            {
+              "flag": "-d <név>",
+              "hu": "Törlés",
+              "en": "Delete"
+            },
+            {
+              "flag": "-s",
+              "hu": "Aláírt címke",
+              "en": "Signed tag"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git tag -a v2.0.0b2 -m \"2.0.0b2\"",
+              "hu": "Kiadás címkézése",
+              "en": "Tag a release",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git tag -l \"v2.*\"",
+              "hu": "Címkék listája",
+              "en": "List tags",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-stash",
+      "name": "git stash",
+      "aliases": [],
+      "summary_hu": "Félkész változások félretétele.",
+      "summary_en": "Set aside unfinished changes.",
+      "categories": [
+        "git-branches"
+      ],
+      "variants": [
+        {
+          "id": "git-stash@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git stash [push | list | pop | apply | drop]",
+          "syntax_en": "git stash [push | list | pop | apply | drop]",
+          "key_options": [
+            {
+              "flag": "push -m <üzenet>",
+              "hu": "Félretétel névvel",
+              "en": "Stash with a name"
+            },
+            {
+              "flag": "-u",
+              "hu": "Követetlen fájlok is",
+              "en": "Untracked files too"
+            },
+            {
+              "flag": "list",
+              "hu": "Félretettek listája",
+              "en": "List stashes"
+            },
+            {
+              "flag": "pop",
+              "hu": "Visszavétel és törlés",
+              "en": "Apply and drop"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git stash push -u -m \"félkész\"",
+              "hu": "Minden változás félretétele",
+              "en": "Stash everything",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git stash list",
+              "hu": "Félretett változások",
+              "en": "Stashed changes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-stash@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git stash [push | list | pop | apply | drop]",
+          "syntax_en": "git stash [push | list | pop | apply | drop]",
+          "key_options": [
+            {
+              "flag": "push -m <üzenet>",
+              "hu": "Félretétel névvel",
+              "en": "Stash with a name"
+            },
+            {
+              "flag": "-u",
+              "hu": "Követetlen fájlok is",
+              "en": "Untracked files too"
+            },
+            {
+              "flag": "list",
+              "hu": "Félretettek listája",
+              "en": "List stashes"
+            },
+            {
+              "flag": "pop",
+              "hu": "Visszavétel és törlés",
+              "en": "Apply and drop"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git stash push -u -m \"félkész\"",
+              "hu": "Minden változás félretétele",
+              "en": "Stash everything",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git stash list",
+              "hu": "Félretett változások",
+              "en": "Stashed changes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-remote",
+      "name": "git remote",
+      "aliases": [],
+      "summary_hu": "Távoli tárolók listája és kezelése.",
+      "summary_en": "List and manage remotes.",
+      "categories": [
+        "git-remote"
+      ],
+      "variants": [
+        {
+          "id": "git-remote@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git remote [-v] | add név URL | remove név",
+          "syntax_en": "git remote [-v] | add name URL | remove name",
+          "key_options": [
+            {
+              "flag": "-v",
+              "hu": "URL-ekkel",
+              "en": "With URLs"
+            },
+            {
+              "flag": "add <név> <URL>",
+              "hu": "Felvétel",
+              "en": "Add"
+            },
+            {
+              "flag": "set-url <név> <URL>",
+              "hu": "URL módosítása",
+              "en": "Change URL"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git remote -v",
+              "hu": "Távoli tárolók és URL-jeik",
+              "en": "Remotes and their URLs",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-remote@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git remote [-v] | add név URL | remove név",
+          "syntax_en": "git remote [-v] | add name URL | remove name",
+          "key_options": [
+            {
+              "flag": "-v",
+              "hu": "URL-ekkel",
+              "en": "With URLs"
+            },
+            {
+              "flag": "add <név> <URL>",
+              "hu": "Felvétel",
+              "en": "Add"
+            },
+            {
+              "flag": "set-url <név> <URL>",
+              "hu": "URL módosítása",
+              "en": "Change URL"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git remote -v",
+              "hu": "Távoli tárolók és URL-jeik",
+              "en": "Remotes and their URLs",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-fetch",
+      "name": "git fetch",
+      "aliases": [],
+      "summary_hu": "Távoli változások letöltése egyesítés nélkül.",
+      "summary_en": "Download remote changes without merging.",
+      "categories": [
+        "git-remote"
+      ],
+      "variants": [
+        {
+          "id": "git-fetch@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git fetch [kapcsolók] [távoli]",
+          "syntax_en": "git fetch [options] [remote]",
+          "key_options": [
+            {
+              "flag": "--all",
+              "hu": "Minden távoli",
+              "en": "All remotes"
+            },
+            {
+              "flag": "--prune",
+              "hu": "Törölt távoli ágak eltávolítása",
+              "en": "Prune deleted remote branches"
+            },
+            {
+              "flag": "--tags",
+              "hu": "Címkék",
+              "en": "Tags"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git fetch --all --prune",
+              "hu": "Frissítés, elavult ágak takarítása",
+              "en": "Update and prune stale branches",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-fetch@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git fetch [kapcsolók] [távoli]",
+          "syntax_en": "git fetch [options] [remote]",
+          "key_options": [
+            {
+              "flag": "--all",
+              "hu": "Minden távoli",
+              "en": "All remotes"
+            },
+            {
+              "flag": "--prune",
+              "hu": "Törölt távoli ágak eltávolítása",
+              "en": "Prune deleted remote branches"
+            },
+            {
+              "flag": "--tags",
+              "hu": "Címkék",
+              "en": "Tags"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git fetch --all --prune",
+              "hu": "Frissítés, elavult ágak takarítása",
+              "en": "Update and prune stale branches",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-pull",
+      "name": "git pull",
+      "aliases": [],
+      "summary_hu": "Letöltés és egyesítés az aktuális ágba.",
+      "summary_en": "Fetch and integrate into the current branch.",
+      "categories": [
+        "git-remote"
+      ],
+      "variants": [
+        {
+          "id": "git-pull@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git pull [kapcsolók] [távoli [ág]]",
+          "syntax_en": "git pull [options] [remote [branch]]",
+          "key_options": [
+            {
+              "flag": "--ff-only",
+              "hu": "Csak előretekerés",
+              "en": "Fast-forward only"
+            },
+            {
+              "flag": "--rebase",
+              "hu": "Rebase merge helyett",
+              "en": "Rebase instead of merge"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git pull --ff-only",
+              "hu": "Biztonságos frissítés",
+              "en": "Safe update",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-pull@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git pull [kapcsolók] [távoli [ág]]",
+          "syntax_en": "git pull [options] [remote [branch]]",
+          "key_options": [
+            {
+              "flag": "--ff-only",
+              "hu": "Csak előretekerés",
+              "en": "Fast-forward only"
+            },
+            {
+              "flag": "--rebase",
+              "hu": "Rebase merge helyett",
+              "en": "Rebase instead of merge"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git pull --ff-only",
+              "hu": "Biztonságos frissítés",
+              "en": "Safe update",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-push",
+      "name": "git push",
+      "aliases": [],
+      "summary_hu": "Helyi commitok feltöltése.",
+      "summary_en": "Upload local commits.",
+      "categories": [
+        "git-remote"
+      ],
+      "variants": [
+        {
+          "id": "git-push@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git push [kapcsolók] [távoli [ág]]",
+          "syntax_en": "git push [options] [remote [branch]]",
+          "key_options": [
+            {
+              "flag": "-u <távoli> <ág>",
+              "hu": "Követés beállítása",
+              "en": "Set upstream"
+            },
+            {
+              "flag": "--tags",
+              "hu": "Címkék is",
+              "en": "Tags too"
+            },
+            {
+              "flag": "--force-with-lease",
+              "hu": "Óvatos felülírás",
+              "en": "Careful force push"
+            },
+            {
+              "flag": "--dry-run",
+              "hu": "Csak próba",
+              "en": "Dry run"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git push -u origin javitas/lista",
+              "hu": "Új ág feltöltése",
+              "en": "Push a new branch",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git push --dry-run",
+              "hu": "Mit töltene fel",
+              "en": "What it would push",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-push@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git push [kapcsolók] [távoli [ág]]",
+          "syntax_en": "git push [options] [remote [branch]]",
+          "key_options": [
+            {
+              "flag": "-u <távoli> <ág>",
+              "hu": "Követés beállítása",
+              "en": "Set upstream"
+            },
+            {
+              "flag": "--tags",
+              "hu": "Címkék is",
+              "en": "Tags too"
+            },
+            {
+              "flag": "--force-with-lease",
+              "hu": "Óvatos felülírás",
+              "en": "Careful force push"
+            },
+            {
+              "flag": "--dry-run",
+              "hu": "Csak próba",
+              "en": "Dry run"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git push -u origin javitas/lista",
+              "hu": "Új ág feltöltése",
+              "en": "Push a new branch",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git push --dry-run",
+              "hu": "Mit töltene fel",
+              "en": "What it would push",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-restore",
+      "name": "git restore",
+      "aliases": [],
+      "summary_hu": "Fájlok visszaállítása (munkakönyvtár vagy előkészítés).",
+      "summary_en": "Restore files (working tree or staging).",
+      "categories": [
+        "git-history"
+      ],
+      "variants": [
+        {
+          "id": "git-restore@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git restore [--staged] [--source=commit] út…",
+          "syntax_en": "git restore [--staged] [--source=commit] path…",
+          "key_options": [
+            {
+              "flag": "--staged",
+              "hu": "Előkészítés visszavonása",
+              "en": "Unstage"
+            },
+            {
+              "flag": "--source=<commit>",
+              "hu": "Adott állapotból",
+              "en": "From a given state"
+            },
+            {
+              "flag": ".",
+              "hu": "Minden helyi módosítás eldobása",
+              "en": "Discard all local edits"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git restore --staged app.py",
+              "hu": "Fájl kivétele az előkészítésből",
+              "en": "Unstage a file",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git restore app.py",
+              "hu": "Helyi módosítás eldobása (nem visszavonható)",
+              "en": "Discard local edits (irreversible)",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-restore@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git restore [--staged] [--source=commit] út…",
+          "syntax_en": "git restore [--staged] [--source=commit] path…",
+          "key_options": [
+            {
+              "flag": "--staged",
+              "hu": "Előkészítés visszavonása",
+              "en": "Unstage"
+            },
+            {
+              "flag": "--source=<commit>",
+              "hu": "Adott állapotból",
+              "en": "From a given state"
+            },
+            {
+              "flag": ".",
+              "hu": "Minden helyi módosítás eldobása",
+              "en": "Discard all local edits"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git restore --staged app.py",
+              "hu": "Fájl kivétele az előkészítésből",
+              "en": "Unstage a file",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git restore app.py",
+              "hu": "Helyi módosítás eldobása (nem visszavonható)",
+              "en": "Discard local edits (irreversible)",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-reset",
+      "name": "git reset",
+      "aliases": [],
+      "summary_hu": "Az ág mutatójának áthelyezése (soft, mixed, hard).",
+      "summary_en": "Move the branch pointer (soft, mixed, hard).",
+      "categories": [
+        "git-history"
+      ],
+      "variants": [
+        {
+          "id": "git-reset@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git reset [--soft | --mixed | --hard] [commit]",
+          "syntax_en": "git reset [--soft | --mixed | --hard] [commit]",
+          "key_options": [
+            {
+              "flag": "--soft",
+              "hu": "Változások előkészítve maradnak",
+              "en": "Changes stay staged"
+            },
+            {
+              "flag": "--mixed",
+              "hu": "Változások a munkakönyvtárban maradnak",
+              "en": "Changes stay in the working tree"
+            },
+            {
+              "flag": "--hard",
+              "hu": "Minden változás elvész",
+              "en": "All changes are lost"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git reset --soft HEAD~1",
+              "hu": "Utolsó commit visszavonása, változások megmaradnak",
+              "en": "Undo the last commit, keep changes",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git reset --hard origin/main",
+              "hu": "Helyi ág a távolira (helyi munka elvész)",
+              "en": "Local branch to remote (local work lost)",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-reset@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git reset [--soft | --mixed | --hard] [commit]",
+          "syntax_en": "git reset [--soft | --mixed | --hard] [commit]",
+          "key_options": [
+            {
+              "flag": "--soft",
+              "hu": "Változások előkészítve maradnak",
+              "en": "Changes stay staged"
+            },
+            {
+              "flag": "--mixed",
+              "hu": "Változások a munkakönyvtárban maradnak",
+              "en": "Changes stay in the working tree"
+            },
+            {
+              "flag": "--hard",
+              "hu": "Minden változás elvész",
+              "en": "All changes are lost"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git reset --soft HEAD~1",
+              "hu": "Utolsó commit visszavonása, változások megmaradnak",
+              "en": "Undo the last commit, keep changes",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git reset --hard origin/main",
+              "hu": "Helyi ág a távolira (helyi munka elvész)",
+              "en": "Local branch to remote (local work lost)",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-revert",
+      "name": "git revert",
+      "aliases": [],
+      "summary_hu": "Commit hatásának visszavonása új committal (megosztott ágon is biztonságos).",
+      "summary_en": "Undo a commit with a new commit (safe on shared branches).",
+      "categories": [
+        "git-history"
+      ],
+      "variants": [
+        {
+          "id": "git-revert@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git revert [kapcsolók] commit…",
+          "syntax_en": "git revert [options] commit…",
+          "key_options": [
+            {
+              "flag": "--no-edit",
+              "hu": "Alapértelmezett üzenet",
+              "en": "Default message"
+            },
+            {
+              "flag": "-m 1",
+              "hu": "Merge-commit visszavonása",
+              "en": "Revert a merge commit"
+            },
+            {
+              "flag": "-n",
+              "hu": "Commit nélkül",
+              "en": "Without committing"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git revert --no-edit 4f2a9c1",
+              "hu": "Hibás commit visszavonása",
+              "en": "Revert a bad commit",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-revert@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git revert [kapcsolók] commit…",
+          "syntax_en": "git revert [options] commit…",
+          "key_options": [
+            {
+              "flag": "--no-edit",
+              "hu": "Alapértelmezett üzenet",
+              "en": "Default message"
+            },
+            {
+              "flag": "-m 1",
+              "hu": "Merge-commit visszavonása",
+              "en": "Revert a merge commit"
+            },
+            {
+              "flag": "-n",
+              "hu": "Commit nélkül",
+              "en": "Without committing"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git revert --no-edit 4f2a9c1",
+              "hu": "Hibás commit visszavonása",
+              "en": "Revert a bad commit",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-reflog",
+      "name": "git reflog",
+      "aliases": [],
+      "summary_hu": "A HEAD mozgásainak naplója – „elveszett” commitok visszakeresése.",
+      "summary_en": "Log of HEAD movements – find “lost” commits.",
+      "categories": [
+        "git-history"
+      ],
+      "variants": [
+        {
+          "id": "git-reflog@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git reflog [show] [ág]",
+          "syntax_en": "git reflog [show] [branch]",
+          "key_options": [
+            {
+              "flag": "-n <db>",
+              "hu": "Bejegyzések száma",
+              "en": "Number of entries"
+            },
+            {
+              "flag": "--date=iso",
+              "hu": "Dátummal",
+              "en": "With dates"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git reflog -n 20 --date=iso",
+              "hu": "Utolsó 20 HEAD-mozgás",
+              "en": "Last 20 HEAD movements",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-reflog@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git reflog [show] [ág]",
+          "syntax_en": "git reflog [show] [branch]",
+          "key_options": [
+            {
+              "flag": "-n <db>",
+              "hu": "Bejegyzések száma",
+              "en": "Number of entries"
+            },
+            {
+              "flag": "--date=iso",
+              "hu": "Dátummal",
+              "en": "With dates"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git reflog -n 20 --date=iso",
+              "hu": "Utolsó 20 HEAD-mozgás",
+              "en": "Last 20 HEAD movements",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-bisect",
+      "name": "git bisect",
+      "aliases": [],
+      "summary_hu": "Hibát okozó commit megkeresése felezéssel.",
+      "summary_en": "Find the commit that introduced a bug by bisection.",
+      "categories": [
+        "git-history"
+      ],
+      "variants": [
+        {
+          "id": "git-bisect@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git bisect start | good | bad | reset | run",
+          "syntax_en": "git bisect start | good | bad | reset | run",
+          "key_options": [
+            {
+              "flag": "start <rossz> <jó>",
+              "hu": "Indítás",
+              "en": "Start"
+            },
+            {
+              "flag": "good / bad",
+              "hu": "Jelölés",
+              "en": "Mark"
+            },
+            {
+              "flag": "run <parancs>",
+              "hu": "Automatikus teszttel",
+              "en": "With an automatic test"
+            },
+            {
+              "flag": "reset",
+              "hu": "Befejezés",
+              "en": "Finish"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git bisect start HEAD v2.0.0b1",
+              "hu": "Felezés indítása",
+              "en": "Start bisecting",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git bisect reset",
+              "hu": "Vissza a kiinduló állapotba",
+              "en": "Back to the starting state",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-bisect@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git bisect start | good | bad | reset | run",
+          "syntax_en": "git bisect start | good | bad | reset | run",
+          "key_options": [
+            {
+              "flag": "start <rossz> <jó>",
+              "hu": "Indítás",
+              "en": "Start"
+            },
+            {
+              "flag": "good / bad",
+              "hu": "Jelölés",
+              "en": "Mark"
+            },
+            {
+              "flag": "run <parancs>",
+              "hu": "Automatikus teszttel",
+              "en": "With an automatic test"
+            },
+            {
+              "flag": "reset",
+              "hu": "Befejezés",
+              "en": "Finish"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git bisect start HEAD v2.0.0b1",
+              "hu": "Felezés indítása",
+              "en": "Start bisecting",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "git bisect reset",
+              "hu": "Vissza a kiinduló állapotba",
+              "en": "Back to the starting state",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-clean",
+      "name": "git clean",
+      "aliases": [],
+      "summary_hu": "Követetlen fájlok törlése.",
+      "summary_en": "Delete untracked files.",
+      "categories": [
+        "git-history"
+      ],
+      "variants": [
+        {
+          "id": "git-clean@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git clean [-n | -f] [-d] [-x]",
+          "syntax_en": "git clean [-n | -f] [-d] [-x]",
+          "key_options": [
+            {
+              "flag": "-n",
+              "hu": "Csak lista (mindig ezzel kezdj)",
+              "en": "List only (always start here)"
+            },
+            {
+              "flag": "-f",
+              "hu": "Törlés",
+              "en": "Delete"
+            },
+            {
+              "flag": "-d",
+              "hu": "Mappák is",
+              "en": "Folders too"
+            },
+            {
+              "flag": "-x",
+              "hu": "Kihagyottak (.gitignore) is",
+              "en": "Ignored files too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git clean -nd",
+              "hu": "Mit törölne",
+              "en": "What it would delete",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git clean -fd",
+              "hu": "Követetlen fájlok és mappák törlése",
+              "en": "Delete untracked files and folders",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-clean@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git clean [-n | -f] [-d] [-x]",
+          "syntax_en": "git clean [-n | -f] [-d] [-x]",
+          "key_options": [
+            {
+              "flag": "-n",
+              "hu": "Csak lista (mindig ezzel kezdj)",
+              "en": "List only (always start here)"
+            },
+            {
+              "flag": "-f",
+              "hu": "Törlés",
+              "en": "Delete"
+            },
+            {
+              "flag": "-d",
+              "hu": "Mappák is",
+              "en": "Folders too"
+            },
+            {
+              "flag": "-x",
+              "hu": "Kihagyottak (.gitignore) is",
+              "en": "Ignored files too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git clean -nd",
+              "hu": "Mit törölne",
+              "en": "What it would delete",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "git clean -fd",
+              "hu": "Követetlen fájlok és mappák törlése",
+              "en": "Delete untracked files and folders",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-grep",
+      "name": "git grep",
+      "aliases": [],
+      "summary_hu": "Keresés a követett fájlokban (vagy egy korábbi állapotban).",
+      "summary_en": "Search tracked files (or an earlier state).",
+      "categories": [
+        "git-basics"
+      ],
+      "variants": [
+        {
+          "id": "git-grep@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git grep [kapcsolók] minta [commit] [-- út]",
+          "syntax_en": "git grep [options] pattern [commit] [-- path]",
+          "key_options": [
+            {
+              "flag": "-n",
+              "hu": "Sorszámmal",
+              "en": "Line numbers"
+            },
+            {
+              "flag": "-i",
+              "hu": "Kis-/nagybetű egyenrangú",
+              "en": "Case-insensitive"
+            },
+            {
+              "flag": "-l",
+              "hu": "Csak fájlnevek",
+              "en": "File names only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git grep -n \"TODO\"",
+              "hu": "TODO-k a kódban",
+              "en": "TODOs in the code",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-grep@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git grep [kapcsolók] minta [commit] [-- út]",
+          "syntax_en": "git grep [options] pattern [commit] [-- path]",
+          "key_options": [
+            {
+              "flag": "-n",
+              "hu": "Sorszámmal",
+              "en": "Line numbers"
+            },
+            {
+              "flag": "-i",
+              "hu": "Kis-/nagybetű egyenrangú",
+              "en": "Case-insensitive"
+            },
+            {
+              "flag": "-l",
+              "hu": "Csak fájlnevek",
+              "en": "File names only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git grep -n \"TODO\"",
+              "hu": "TODO-k a kódban",
+              "en": "TODOs in the code",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git-worktree",
+      "name": "git worktree",
+      "aliases": [],
+      "summary_hu": "Több munkakönyvtár ugyanabból a tárolóból.",
+      "summary_en": "Several working trees from one repository.",
+      "categories": [
+        "git-branches"
+      ],
+      "variants": [
+        {
+          "id": "git-worktree@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "git",
+          "syntax": "git worktree add|list|remove",
+          "syntax_en": "git worktree add|list|remove",
+          "key_options": [
+            {
+              "flag": "add <mappa> <ág>",
+              "hu": "Új munkakönyvtár",
+              "en": "New working tree"
+            },
+            {
+              "flag": "list",
+              "hu": "Lista",
+              "en": "List"
+            },
+            {
+              "flag": "remove <mappa>",
+              "hu": "Eltávolítás",
+              "en": "Remove"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git worktree add ../projekt-javitas javitas/lista",
+              "hu": "Másik ág külön mappában",
+              "en": "Another branch in its own folder",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "git-worktree@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "git worktree add|list|remove",
+          "syntax_en": "git worktree add|list|remove",
+          "key_options": [
+            {
+              "flag": "add <mappa> <ág>",
+              "hu": "Új munkakönyvtár",
+              "en": "New working tree"
+            },
+            {
+              "flag": "list",
+              "hu": "Lista",
+              "en": "List"
+            },
+            {
+              "flag": "remove <mappa>",
+              "hu": "Eltávolítás",
+              "en": "Remove"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git worktree add ../projekt-javitas javitas/lista",
+              "hu": "Másik ág külön mappában",
+              "en": "Another branch in its own folder",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

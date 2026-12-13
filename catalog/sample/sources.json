@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "note": "Próbaadat ('sample' adathalmaz). Saját írású, rövidített minták az eredeti súgók szerkezetében; nem gépi gyűjtésből származnak, és sosem kapnak 'helyben ellenőrzött' jelzést.",
+  "sources": [
+    { "variant_id": "lsblk@linux", "kind": "man", "command": "LC_ALL=C MANPAGER=cat man 8 lsblk",
+      "status": "ok", "lang": "en", "encoding": "utf-8", "license": "own",
+      "collected_at_utc": "2026-12-12T00:00:00+00:00", "file": "texts/lsblk-man.txt" },
+    { "variant_id": "lsblk@linux", "kind": "program_help", "command": "LC_ALL=C lsblk --help",
+      "status": "ok", "lang": "en", "encoding": "utf-8", "license": "own",
+      "collected_at_utc": "2026-12-12T00:00:00+00:00", "file": "texts/lsblk-help.txt" },
+    { "variant_id": "get-disk@windows", "kind": "ps_get_help", "command": "Get-Help Get-Disk -Full",
+      "status": "help_not_updated", "runtime": "PowerShell (minta)", "lang": "en", "encoding": "utf-8",
+      "license": "own", "collected_at_utc": "2026-12-12T00:00:00+00:00", "file": "texts/get-disk-help.txt" }
+  ]
+}

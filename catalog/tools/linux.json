@@ -1,0 +1,2588 @@
+{
+  "schema_version": 1,
+  "note": "Linux sheet, első kör. Minden szöveg piszkozat, minden példa 'untested' – ellenőrzés a T ütemben.",
+  "tools": [
+    {
+      "id": "ls",
+      "name": "ls",
+      "aliases": [
+        "listázás",
+        "könyvtártartalom",
+        "list"
+      ],
+      "summary_hu": "Könyvtár tartalmának listázása.",
+      "summary_en": "List directory contents.",
+      "categories": [
+        "linux-files"
+      ],
+      "variants": [
+        {
+          "id": "ls@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "ls [kapcsolók] [fájl…]",
+          "syntax_en": "ls [options] [file…]",
+          "key_options": [
+            {
+              "flag": "-l",
+              "hu": "Hosszú formátum: jogok, tulajdonos, méret, dátum",
+              "en": "Long format: permissions, owner, size, date"
+            },
+            {
+              "flag": "-a, --all",
+              "hu": "A ponttal kezdődő rejtett fájlokat is mutatja",
+              "en": "Also shows hidden files starting with a dot"
+            },
+            {
+              "flag": "-h, --human-readable",
+              "hu": "Méret olvasható egységben (K, M, G) – -l mellett",
+              "en": "Human-readable sizes (K, M, G) – with -l"
+            },
+            {
+              "flag": "-t",
+              "hu": "Módosítási idő szerint rendez, legújabb elöl",
+              "en": "Sort by modification time, newest first"
+            },
+            {
+              "flag": "-R, --recursive",
+              "hu": "Alkönyvtárakat is listáz",
+              "en": "List subdirectories too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ls -lah",
+              "hu": "Minden fájl részletesen, olvasható mérettel",
+              "en": "All files in detail, with readable sizes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "ls -lt /var/log",
+              "hu": "Naplófájlok a legutóbb módosítottal kezdve",
+              "en": "Log files, most recently modified first",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cp",
+      "name": "cp",
+      "aliases": [
+        "másolás",
+        "copy"
+      ],
+      "summary_hu": "Fájlok és könyvtárak másolása.",
+      "summary_en": "Copy files and directories.",
+      "categories": [
+        "linux-files"
+      ],
+      "variants": [
+        {
+          "id": "cp@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "cp [kapcsolók] forrás… cél",
+          "syntax_en": "cp [options] source… target",
+          "key_options": [
+            {
+              "flag": "-r, -R, --recursive",
+              "hu": "Könyvtárak másolása tartalommal együtt",
+              "en": "Copy directories with their contents"
+            },
+            {
+              "flag": "-a, --archive",
+              "hu": "Archív mód: jogok, idők, linkek megtartása, rekurzívan",
+              "en": "Archive mode: keep permissions, times and links, recursively"
+            },
+            {
+              "flag": "-i, --interactive",
+              "hu": "Felülírás előtt rákérdez",
+              "en": "Ask before overwriting"
+            },
+            {
+              "flag": "-n, --no-clobber",
+              "hu": "Meglévő fájlt nem ír felül",
+              "en": "Never overwrite an existing file"
+            },
+            {
+              "flag": "-v, --verbose",
+              "hu": "Kiírja, mit másol",
+              "en": "Print what is being copied"
+            }
+          ],
+          "examples": [
+            {
+              "command": "cp -a projekt/ projekt-mentes/",
+              "hu": "Könyvtár másolása minden jellemzővel",
+              "en": "Copy a directory with all attributes",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "cp -i jelentes.txt /tmp/",
+              "hu": "Másolás, felülírás előtt kérdéssel",
+              "en": "Copy, asking before overwriting",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv",
+      "name": "mv",
+      "aliases": [
+        "áthelyezés",
+        "átnevezés",
+        "move",
+        "rename"
+      ],
+      "summary_hu": "Fájlok áthelyezése vagy átnevezése.",
+      "summary_en": "Move or rename files.",
+      "categories": [
+        "linux-files"
+      ],
+      "variants": [
+        {
+          "id": "mv@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "mv [kapcsolók] forrás… cél",
+          "syntax_en": "mv [options] source… target",
+          "key_options": [
+            {
+              "flag": "-i, --interactive",
+              "hu": "Felülírás előtt rákérdez",
+              "en": "Ask before overwriting"
+            },
+            {
+              "flag": "-n, --no-clobber",
+              "hu": "Meglévő fájlt nem ír felül",
+              "en": "Never overwrite an existing file"
+            },
+            {
+              "flag": "-v, --verbose",
+              "hu": "Kiírja, mit helyez át",
+              "en": "Print what is being moved"
+            }
+          ],
+          "examples": [
+            {
+              "command": "mv -i regi.txt uj.txt",
+              "hu": "Átnevezés, felülírás előtt kérdéssel",
+              "en": "Rename, asking before overwriting",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rm",
+      "name": "rm",
+      "aliases": [
+        "törlés",
+        "delete",
+        "remove"
+      ],
+      "summary_hu": "Fájlok és könyvtárak végleges törlése (nincs lomtár).",
+      "summary_en": "Remove files or directories.",
+      "categories": [
+        "linux-files"
+      ],
+      "variants": [
+        {
+          "id": "rm@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "rm [kapcsolók] fájl…",
+          "syntax_en": "rm [options] file…",
+          "key_options": [
+            {
+              "flag": "-r, -R, --recursive",
+              "hu": "Könyvtár törlése teljes tartalmával",
+              "en": "Delete a directory with all its contents"
+            },
+            {
+              "flag": "-i",
+              "hu": "Minden törlés előtt rákérdez",
+              "en": "Ask before every removal"
+            },
+            {
+              "flag": "-I",
+              "hu": "Egyszer kérdez, ha háromnál több fájlt vagy rekurzívan töröl",
+              "en": "Ask once when removing more than three files or recursively"
+            },
+            {
+              "flag": "-f, --force",
+              "hu": "Nem kérdez, a nem létező fájlt figyelmen kívül hagyja",
+              "en": "Never ask, ignore files that do not exist"
+            }
+          ],
+          "examples": [
+            {
+              "command": "rm -i regi-*.log",
+              "hu": "Régi naplók törlése egyenkénti megerősítéssel",
+              "en": "Delete old logs, confirming each one",
+              "effects": [
+                "file_write",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "rm -rI ideiglenes/",
+              "hu": "Könyvtár törlése egyszeri megerősítéssel",
+              "en": "Delete a directory with a single confirmation",
+              "effects": [
+                "file_write",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mkdir",
+      "name": "mkdir",
+      "aliases": [
+        "könyvtár létrehozása",
+        "mappa"
+      ],
+      "summary_hu": "Könyvtár létrehozása.",
+      "summary_en": "Make directories.",
+      "categories": [
+        "linux-files"
+      ],
+      "variants": [
+        {
+          "id": "mkdir@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "mkdir [kapcsolók] könyvtár…",
+          "syntax_en": "mkdir [options] directory…",
+          "key_options": [
+            {
+              "flag": "-p, --parents",
+              "hu": "Hiányzó szülőkönyvtárakat is létrehozza, meglévőnél nem hibázik",
+              "en": "Create missing parent directories, no error if it exists"
+            },
+            {
+              "flag": "-m, --mode",
+              "hu": "Jogosultság megadása, pl. -m 700",
+              "en": "Set the permissions, e.g. -m 700"
+            }
+          ],
+          "examples": [
+            {
+              "command": "mkdir -p mentes/2026/12",
+              "hu": "Teljes könyvtárlánc létrehozása",
+              "en": "Create a whole directory chain",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "name": "find",
+      "aliases": [
+        "keresés fájlra",
+        "fájlkeresés",
+        "search files"
+      ],
+      "summary_hu": "Fájlok keresése név, típus, méret, idő és egyéb feltétel szerint.",
+      "summary_en": "Search for files in a directory hierarchy.",
+      "categories": [
+        "linux-files",
+        "windows-cmd-text"
+      ],
+      "variants": [
+        {
+          "id": "find@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "findutils",
+          "syntax": "find [kiindulópont…] [kifejezés]",
+          "syntax_en": "find [start_point…] [expression]",
+          "key_options": [
+            {
+              "flag": "-name",
+              "hu": "Fájlnév mintára, kis-/nagybetű-érzékenyen (pl. '*.log')",
+              "en": "File name pattern, case-sensitive (e.g. '*.log')"
+            },
+            {
+              "flag": "-iname",
+              "hu": "Fájlnév mintára, kis-/nagybetűtől függetlenül",
+              "en": "File name pattern, case-insensitive"
+            },
+            {
+              "flag": "-type",
+              "hu": "Típus: f fájl, d könyvtár, l szimbolikus link",
+              "en": "Type: f file, d directory, l symbolic link"
+            },
+            {
+              "flag": "-mtime",
+              "hu": "Módosítás ideje napokban (-7: az elmúlt 7 napban)",
+              "en": "Modification time in days (-7: within the last 7 days)"
+            },
+            {
+              "flag": "-size",
+              "hu": "Méret, pl. +100M: 100 MiB-nál nagyobb",
+              "en": "Size, e.g. +100M: larger than 100 MiB"
+            },
+            {
+              "flag": "-delete",
+              "hu": "A találatokat törli – csak ellenőrzött kifejezéssel!",
+              "en": "Deletes the matches – only with a tested expression!"
+            }
+          ],
+          "examples": [
+            {
+              "command": "find /var/log -type f -name '*.log' -mtime -7",
+              "hu": "Az elmúlt 7 napban módosult naplófájlok",
+              "en": "Log files modified in the last 7 days",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "find ~ -type f -size +100M",
+              "hu": "100 MiB-nál nagyobb fájlok a saját könyvtárban",
+              "en": "Files larger than 100 MiB in your home directory",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "find@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "find [kapcsolók] \"szöveg\" [fájl…]",
+          "syntax_en": "find [options] \"text\" [file…]",
+          "key_options": [
+            {
+              "flag": "/i",
+              "hu": "Kis- és nagybetű egyenrangú",
+              "en": "Case-insensitive"
+            },
+            {
+              "flag": "/c",
+              "hu": "Csak a találatok száma",
+              "en": "Count only"
+            },
+            {
+              "flag": "/v",
+              "hu": "A nem illeszkedő sorok",
+              "en": "Non-matching lines"
+            },
+            {
+              "flag": "/n",
+              "hu": "Sorszámmal",
+              "en": "With line numbers"
+            }
+          ],
+          "examples": [
+            {
+              "command": "netstat -an | find \"LISTENING\"",
+              "hu": "Figyelő portok",
+              "en": "Listening ports",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "find /c /i \"error\" app.log",
+              "hu": "Hibasorok száma",
+              "en": "Number of error lines",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tar",
+      "name": "tar",
+      "aliases": [
+        "archívum",
+        "tömörítés",
+        "kicsomagolás",
+        "archive"
+      ],
+      "summary_hu": "Archívum létrehozása és kibontása (gzip, xz, zstd tömörítéssel is).",
+      "summary_en": "Create and extract archives.",
+      "categories": [
+        "linux-files"
+      ],
+      "variants": [
+        {
+          "id": "tar@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "tar",
+          "syntax": "tar [mód][kapcsolók] [-f archívum] [fájl…]",
+          "syntax_en": "tar [mode][options] [-f archive] [file…]",
+          "key_options": [
+            {
+              "flag": "-c, --create",
+              "hu": "Új archívum létrehozása",
+              "en": "Create a new archive"
+            },
+            {
+              "flag": "-x, --extract",
+              "hu": "Kibontás",
+              "en": "Extract"
+            },
+            {
+              "flag": "-t, --list",
+              "hu": "Tartalom listázása kibontás nélkül",
+              "en": "List the contents without extracting"
+            },
+            {
+              "flag": "-z, --gzip",
+              "hu": "gzip-tömörítés (.tar.gz)",
+              "en": "gzip compression (.tar.gz)"
+            },
+            {
+              "flag": "-f, --file",
+              "hu": "Az archívum fájlneve",
+              "en": "Archive file name"
+            },
+            {
+              "flag": "-C, --directory",
+              "hu": "Kibontás ebbe a könyvtárba",
+              "en": "Extract into this directory"
+            }
+          ],
+          "examples": [
+            {
+              "command": "tar -czf mentes.tar.gz projekt/",
+              "hu": "Könyvtár becsomagolása gzip-pel",
+              "en": "Pack a directory with gzip",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "tar -tzf mentes.tar.gz",
+              "hu": "Archívum tartalmának megtekintése",
+              "en": "View the contents of an archive",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "tar -xzf mentes.tar.gz -C /tmp/kibontva",
+              "hu": "Kibontás megadott könyvtárba",
+              "en": "Extract into a given directory",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chmod",
+      "name": "chmod",
+      "aliases": [
+        "jogosultság",
+        "jogok",
+        "permissions"
+      ],
+      "summary_hu": "Fájl- és könyvtárjogosultságok módosítása.",
+      "summary_en": "Change file mode bits.",
+      "categories": [
+        "linux-files",
+        "linux-users"
+      ],
+      "variants": [
+        {
+          "id": "chmod@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "chmod [kapcsolók] mód fájl…",
+          "syntax_en": "chmod [options] mode file…",
+          "key_options": [
+            {
+              "flag": "-R, --recursive",
+              "hu": "Alkönyvtárakra is",
+              "en": "Subdirectories too"
+            },
+            {
+              "flag": "-v, --verbose",
+              "hu": "Minden módosítást kiír",
+              "en": "Report every change"
+            },
+            {
+              "flag": "--reference",
+              "hu": "Jogok átvétele egy másik fájlról",
+              "en": "Copy the permissions of another file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "chmod 600 ~/.ssh/id_ed25519",
+              "hu": "Privát kulcs csak a tulajdonosnak olvasható és írható",
+              "en": "Private key readable and writable by the owner only",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "chmod u+x szkript.sh",
+              "hu": "Futtathatóvá tétel a tulajdonosnak",
+              "en": "Make executable for the owner",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "cat",
+      "aliases": [
+        "fájl kiírása",
+        "concatenate"
+      ],
+      "summary_hu": "Fájlok tartalmának kiírása és összefűzése.",
+      "summary_en": "Concatenate files and print on the standard output.",
+      "categories": [
+        "linux-text"
+      ],
+      "variants": [
+        {
+          "id": "cat@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "cat [kapcsolók] [fájl…]",
+          "syntax_en": "cat [options] [file…]",
+          "key_options": [
+            {
+              "flag": "-n, --number",
+              "hu": "Minden sort beszámoz",
+              "en": "Number every line"
+            },
+            {
+              "flag": "-A, --show-all",
+              "hu": "Láthatóvá teszi a vezérlőkaraktereket és sorvégeket",
+              "en": "Show control characters and line ends"
+            }
+          ],
+          "examples": [
+            {
+              "command": "cat -n /etc/os-release",
+              "hu": "Rendszerazonosító fájl számozott sorokkal",
+              "en": "OS identification file with numbered lines",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grep",
+      "name": "grep",
+      "aliases": [
+        "szövegkeresés",
+        "minta",
+        "search text"
+      ],
+      "summary_hu": "Sorok keresése mintára (reguláris kifejezésre) fájlokban vagy bemeneten.",
+      "summary_en": "Print lines that match patterns.",
+      "categories": [
+        "linux-text"
+      ],
+      "variants": [
+        {
+          "id": "grep@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "grep",
+          "syntax": "grep [kapcsolók] minta [fájl…]",
+          "syntax_en": "grep [options] pattern [file…]",
+          "key_options": [
+            {
+              "flag": "-i, --ignore-case",
+              "hu": "Kis- és nagybetű nem számít",
+              "en": "Ignore case"
+            },
+            {
+              "flag": "-r, --recursive",
+              "hu": "Könyvtárakban rekurzívan keres",
+              "en": "Search directories recursively"
+            },
+            {
+              "flag": "-n, --line-number",
+              "hu": "Sorszámot is kiír",
+              "en": "Print line numbers too"
+            },
+            {
+              "flag": "-v, --invert-match",
+              "hu": "A mintára NEM illeszkedő sorok",
+              "en": "Lines NOT matching the pattern"
+            },
+            {
+              "flag": "-E, --extended-regexp",
+              "hu": "Bővített reguláris kifejezés",
+              "en": "Extended regular expression"
+            },
+            {
+              "flag": "-c, --count",
+              "hu": "Csak a találatok számát írja ki",
+              "en": "Print only the number of matches"
+            }
+          ],
+          "examples": [
+            {
+              "command": "grep -rin 'error' /var/log/syslog",
+              "hu": "Hibasorok keresése sorszámmal, kis-/nagybetűtől függetlenül",
+              "en": "Find error lines with line numbers, ignoring case",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "grep -v '^#' /etc/ssh/sshd_config",
+              "hu": "Konfiguráció megjegyzéssorok nélkül",
+              "en": "Configuration without comment lines",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sed",
+      "name": "sed",
+      "aliases": [
+        "szövegcsere",
+        "stream editor",
+        "csere"
+      ],
+      "summary_hu": "Folyamszerkesztő: szövegcsere és sorszerkesztés szkriptből.",
+      "summary_en": "Stream editor for filtering and transforming text.",
+      "categories": [
+        "linux-text"
+      ],
+      "variants": [
+        {
+          "id": "sed@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sed",
+          "syntax": "sed [kapcsolók] 'szkript' [fájl…]",
+          "syntax_en": "sed [options] 'script' [file…]",
+          "key_options": [
+            {
+              "flag": "-n, --quiet",
+              "hu": "Csak a kifejezetten kiírt (p) sorokat írja ki",
+              "en": "Print only explicitly printed (p) lines"
+            },
+            {
+              "flag": "-i, --in-place",
+              "hu": "A fájlt helyben módosítja – előbb próbáld ki nélküle!",
+              "en": "Edits the file in place – try it without this first!"
+            },
+            {
+              "flag": "-E, -r",
+              "hu": "Bővített reguláris kifejezés",
+              "en": "Extended regular expression"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sed 's/regi/uj/g' bemenet.txt",
+              "hu": "Csere minden előfordulásra, az eredmény a képernyőre megy",
+              "en": "Replace every occurrence, output goes to the screen",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sed -n '10,20p' nagy.log",
+              "hu": "A 10–20. sor kiírása",
+              "en": "Print lines 10–20",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "head",
+      "name": "head",
+      "aliases": [
+        "fájl eleje",
+        "első sorok"
+      ],
+      "summary_hu": "Fájl első sorainak kiírása.",
+      "summary_en": "Output the first part of files.",
+      "categories": [
+        "linux-text"
+      ],
+      "variants": [
+        {
+          "id": "head@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "head [kapcsolók] [fájl…]",
+          "syntax_en": "head [options] [file…]",
+          "key_options": [
+            {
+              "flag": "-n, --lines",
+              "hu": "Ennyi sort ír ki (alapból 10)",
+              "en": "Print this many lines (default 10)"
+            },
+            {
+              "flag": "-c, --bytes",
+              "hu": "Ennyi bájtot ír ki",
+              "en": "Print this many bytes"
+            }
+          ],
+          "examples": [
+            {
+              "command": "head -n 20 /var/log/syslog",
+              "hu": "A napló első 20 sora",
+              "en": "The first 20 lines of the log",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "name": "tail",
+      "aliases": [
+        "fájl vége",
+        "utolsó sorok",
+        "napló követése"
+      ],
+      "summary_hu": "Fájl utolsó sorainak kiírása, igény szerint folyamatos követéssel.",
+      "summary_en": "Output the last part of files.",
+      "categories": [
+        "linux-text"
+      ],
+      "variants": [
+        {
+          "id": "tail@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "tail [kapcsolók] [fájl…]",
+          "syntax_en": "tail [options] [file…]",
+          "key_options": [
+            {
+              "flag": "-n, --lines",
+              "hu": "Ennyi sort ír ki (alapból 10)",
+              "en": "Print this many lines (default 10)"
+            },
+            {
+              "flag": "-f, --follow",
+              "hu": "Követi a fájl bővülését (kilépés: Ctrl+C)",
+              "en": "Follow the file as it grows (exit: Ctrl+C)"
+            },
+            {
+              "flag": "-F",
+              "hu": "Mint -f, de a naplóforgatás után az új fájlt is követi",
+              "en": "Like -f, but keeps following the new file after log rotation"
+            }
+          ],
+          "examples": [
+            {
+              "command": "tail -n 50 -F /var/log/syslog",
+              "hu": "Utolsó 50 sor, majd folyamatos követés",
+              "en": "Last 50 lines, then keep following",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lsblk",
+      "name": "lsblk",
+      "aliases": [
+        "lemezek",
+        "blokkeszközök",
+        "partíciók",
+        "meghajtók",
+        "disks"
+      ],
+      "summary_hu": "Blokkeszközök (lemezek, partíciók, USB-meghajtók) listázása fa szerkezetben.",
+      "summary_en": "List block devices.",
+      "categories": [
+        "linux-disks"
+      ],
+      "variants": [
+        {
+          "id": "lsblk@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "util-linux",
+          "program_version": "util-linux 2.38",
+          "syntax": "lsblk [kapcsolók] [eszköz…]",
+          "syntax_en": "lsblk [options] [device…]",
+          "key_options": [
+            {
+              "flag": "-f, --fs",
+              "hu": "Fájlrendszer-adatok: típus, címke, UUID, csatolási pont",
+              "en": "File system data: type, label, UUID, mount point"
+            },
+            {
+              "flag": "-o, --output",
+              "hu": "A kiírt oszlopok megadása, pl. -o NAME,SIZE,MODEL",
+              "en": "Columns to print, e.g. -o NAME,SIZE,MODEL"
+            },
+            {
+              "flag": "-d, --nodeps",
+              "hu": "Csak a lemezek, partíciók nélkül",
+              "en": "Disks only, without partitions"
+            },
+            {
+              "flag": "-J, --json",
+              "hu": "JSON-kimenet (szkriptekhez)",
+              "en": "JSON output (for scripts)"
+            },
+            {
+              "flag": "-p, --paths",
+              "hu": "Teljes eszközútvonal (/dev/sda)",
+              "en": "Full device path (/dev/sda)"
+            },
+            {
+              "flag": "-b, --bytes",
+              "hu": "Méret bájtban",
+              "en": "Size in bytes"
+            },
+            {
+              "flag": "-a, --all",
+              "hu": "Az üres eszközöket is listázza",
+              "en": "List empty devices too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "lsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE",
+              "hu": "Lemezek fő adatai: név, méret, modell, sorozatszám, fájlrendszer",
+              "en": "Main disk data: name, size, model, serial number, file system",
+              "expected_hu": "Táblázat a megadott öt oszloppal; a SERIAL root jog nélkül üres lehet.",
+              "expected_en": "A table with the five given columns; SERIAL may be empty without root.",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "lsblk -f",
+              "hu": "Fájlrendszerek, UUID-k és csatolási pontok",
+              "en": "File systems, UUIDs and mount points",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "lsblk -dpJ",
+              "hu": "Csak a lemezek, teljes útvonallal, JSON-ban",
+              "en": "Disks only, with full paths, as JSON",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "overview": "Az lsblk a rendszer blokkeszközeit mutatja: lemezeket, partíciókat, LVM-köteteket, USB-meghajtókat, fa szerkezetben. A sysfs-ből és az udev adatbázisából olvas, semmit nem módosít, normál felhasználóként is fut. Egyes oszlopok (pl. SERIAL, MODEL bizonyos eszközöknél) root jog nélkül üresek maradhatnak. Windows-megfelelője a Get-Disk (lemezek) és a Get-Volume (kötetek).",
+            "outputs": "Alapkimenet oszlopai: NAME (eszköznév), MAJ:MIN (eszközszám), RM (cserélhető: 1), SIZE (méret), RO (írásvédett: 1), TYPE (disk, part, lvm, rom), MOUNTPOINTS (csatolási pont). A fa ágai (├─, └─) mutatják, melyik partíció melyik lemezhez tartozik. A -l lista nézetben nincs fa, a -J JSON-t ad.",
+            "errors": "Kilépési kódok: 0 siker; 1 hiba; 32 egyik megadott eszköz sem található; 64 a megadott eszközök közül csak néhány található. Üres SERIAL oszlop: futtasd sudo-val, vagy az eszköz nem ad sorozatszámot. 'unknown column': az adott util-linux verzióban nincs ilyen oszlop – nézd meg: lsblk --list-columns (újabb verziókban) vagy lsblk --help."
+          }
+        }
+      ]
+    },
+    {
+      "id": "df",
+      "name": "df",
+      "aliases": [
+        "szabad hely",
+        "lemezhasználat",
+        "disk free"
+      ],
+      "summary_hu": "Fájlrendszerek foglalt és szabad helye.",
+      "summary_en": "Report file system space usage.",
+      "categories": [
+        "linux-disks"
+      ],
+      "variants": [
+        {
+          "id": "df@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "df [kapcsolók] [fájl…]",
+          "syntax_en": "df [options] [file…]",
+          "key_options": [
+            {
+              "flag": "-h, --human-readable",
+              "hu": "Olvasható egységek (1024 alapú)",
+              "en": "Human-readable units (base 1024)"
+            },
+            {
+              "flag": "-T, --print-type",
+              "hu": "A fájlrendszer típusát is kiírja",
+              "en": "Print the file system type too"
+            },
+            {
+              "flag": "-i, --inodes",
+              "hu": "Inode-használat a blokkok helyett",
+              "en": "Inode usage instead of blocks"
+            },
+            {
+              "flag": "-x, --exclude-type",
+              "hu": "Adott típus kihagyása, pl. -x tmpfs",
+              "en": "Exclude a type, e.g. -x tmpfs"
+            }
+          ],
+          "examples": [
+            {
+              "command": "df -hT",
+              "hu": "Szabad hely típussal, olvasható egységben",
+              "en": "Free space with type, in readable units",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "df -h -x tmpfs -x devtmpfs",
+              "hu": "Csak a valódi lemezek, memóriafájlrendszerek nélkül",
+              "en": "Real disks only, without memory file systems",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "du",
+      "name": "du",
+      "aliases": [
+        "könyvtárméret",
+        "helyfoglalás",
+        "disk usage"
+      ],
+      "summary_hu": "Fájlok és könyvtárak által foglalt hely.",
+      "summary_en": "Estimate file space usage.",
+      "categories": [
+        "linux-disks"
+      ],
+      "variants": [
+        {
+          "id": "du@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "du [kapcsolók] [fájl…]",
+          "syntax_en": "du [options] [file…]",
+          "key_options": [
+            {
+              "flag": "-h, --human-readable",
+              "hu": "Olvasható egységek",
+              "en": "Human-readable units"
+            },
+            {
+              "flag": "-s, --summarize",
+              "hu": "Argumentumonként csak az összeg",
+              "en": "Only the total for each argument"
+            },
+            {
+              "flag": "-d, --max-depth",
+              "hu": "Legfeljebb ennyi szint mélységig részletez",
+              "en": "Go at most this many levels deep"
+            },
+            {
+              "flag": "-x, --one-file-system",
+              "hu": "Nem lép át más fájlrendszerre",
+              "en": "Do not cross into other file systems"
+            }
+          ],
+          "examples": [
+            {
+              "command": "du -h -d 1 /var | sort -h",
+              "hu": "A /var alkönyvtárai méret szerint rendezve",
+              "en": "Subdirectories of /var sorted by size",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mount",
+      "name": "mount",
+      "aliases": [
+        "csatolás",
+        "felcsatolás"
+      ],
+      "summary_hu": "Fájlrendszer csatolása, illetve a csatolások listázása.",
+      "summary_en": "Mount a filesystem.",
+      "categories": [
+        "linux-disks"
+      ],
+      "variants": [
+        {
+          "id": "mount@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "mount",
+          "syntax": "mount [kapcsolók] [eszköz] [könyvtár]",
+          "syntax_en": "mount [options] [device] [directory]",
+          "key_options": [
+            {
+              "flag": "-t, --types",
+              "hu": "Fájlrendszer típusa, pl. -t ext4",
+              "en": "File system type, e.g. -t ext4"
+            },
+            {
+              "flag": "-o, --options",
+              "hu": "Csatolási beállítások, pl. ro (írásvédett), noexec",
+              "en": "Mount options, e.g. ro (read-only), noexec"
+            },
+            {
+              "flag": "-r, --read-only",
+              "hu": "Írásvédett csatolás (forenzikus vizsgálathoz)",
+              "en": "Read-only mount (for forensic examination)"
+            },
+            {
+              "flag": "-a, --all",
+              "hu": "Az /etc/fstab összes bejegyzésének csatolása",
+              "en": "Mount every entry in /etc/fstab"
+            }
+          ],
+          "examples": [
+            {
+              "command": "mount | grep '^/dev'",
+              "hu": "A valódi eszközök csatolásai",
+              "en": "Mounts of real devices",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo mount -o ro /dev/sdb1 /mnt/vizsgalat",
+              "hu": "USB-partíció írásvédett csatolása",
+              "en": "Mount a USB partition read-only",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify",
+              "expected_hu": "ext3/ext4 esetén a ro mellett is lejátszódhat a napló (journal); ext-nél bizonyítékhoz: -o ro,noload, vagy inkább képfájlról dolgozz.",
+              "expected_en": "On ext3/ext4 the journal may still be replayed despite ro; for evidence on ext use -o ro,noload, or better, work from an image."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blkid",
+      "name": "blkid",
+      "aliases": [
+        "uuid",
+        "fájlrendszer típusa",
+        "partíció azonosító"
+      ],
+      "summary_hu": "Blokkeszközök azonosítói: UUID, címke, fájlrendszer-típus.",
+      "summary_en": "Locate/print block device attributes.",
+      "categories": [
+        "linux-disks"
+      ],
+      "variants": [
+        {
+          "id": "blkid@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "util-linux",
+          "syntax": "blkid [kapcsolók] [eszköz…]",
+          "syntax_en": "blkid [options] [device…]",
+          "key_options": [
+            {
+              "flag": "-o, --output",
+              "hu": "Kimeneti forma: value, device, export, full",
+              "en": "Output format: value, device, export, full"
+            },
+            {
+              "flag": "-s, --match-tag",
+              "hu": "Csak az adott címke, pl. -s UUID",
+              "en": "Only the given tag, e.g. -s UUID"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo blkid",
+              "hu": "Minden eszköz UUID-je és típusa (root joggal teljes)",
+              "en": "UUID and type of every device (complete with root)",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "blkid -s UUID -o value /dev/sda1",
+              "hu": "Egy partíció UUID-je önmagában (fstab-hoz)",
+              "en": "UUID of one partition on its own (for fstab)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ps",
+      "name": "ps",
+      "aliases": [
+        "folyamatok",
+        "processes"
+      ],
+      "summary_hu": "Futó folyamatok pillanatképe.",
+      "summary_en": "Report a snapshot of the current processes.",
+      "categories": [
+        "linux-processes"
+      ],
+      "variants": [
+        {
+          "id": "ps@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "procps",
+          "syntax": "ps [kapcsolók]",
+          "syntax_en": "ps [options]",
+          "key_options": [
+            {
+              "flag": "aux",
+              "hu": "BSD-stílus: minden folyamat, felhasználóval, CPU- és memóriahasználattal",
+              "en": "BSD style: every process, with user, CPU and memory usage"
+            },
+            {
+              "flag": "-e",
+              "hu": "Minden folyamat",
+              "en": "Every process"
+            },
+            {
+              "flag": "-f",
+              "hu": "Teljes formátum (szülőfolyamat, indítási parancs)",
+              "en": "Full format (parent process, start command)"
+            },
+            {
+              "flag": "-o",
+              "hu": "Oszlopok megadása, pl. -o pid,user,cmd",
+              "en": "Choose columns, e.g. -o pid,user,cmd"
+            },
+            {
+              "flag": "--sort",
+              "hu": "Rendezés, pl. --sort=-%mem",
+              "en": "Sorting, e.g. --sort=-%mem"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ps aux --sort=-%mem | head",
+              "hu": "A legtöbb memóriát használó folyamatok",
+              "en": "Processes using the most memory",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "ps -ef --forest",
+              "hu": "Folyamatfa szülő–gyermek kapcsolattal",
+              "en": "Process tree with parent–child relations",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "name": "top",
+      "aliases": [
+        "terhelés",
+        "erőforrás figyelés"
+      ],
+      "summary_hu": "Folyamatok és rendszerterhelés valós idejű figyelése.",
+      "summary_en": "Display Linux processes.",
+      "categories": [
+        "linux-processes"
+      ],
+      "variants": [
+        {
+          "id": "top@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "procps",
+          "syntax": "top [kapcsolók]",
+          "syntax_en": "top [options]",
+          "key_options": [
+            {
+              "flag": "-b",
+              "hu": "Kötegelt mód: nem interaktív, fájlba írható",
+              "en": "Batch mode: non-interactive, can be written to a file"
+            },
+            {
+              "flag": "-n",
+              "hu": "Ennyi frissítés után kilép",
+              "en": "Exit after this many updates"
+            },
+            {
+              "flag": "-u",
+              "hu": "Csak az adott felhasználó folyamatai",
+              "en": "Only the given user's processes"
+            },
+            {
+              "flag": "-o",
+              "hu": "Rendezési mező, pl. -o %MEM",
+              "en": "Sort field, e.g. -o %MEM"
+            }
+          ],
+          "examples": [
+            {
+              "command": "top -b -n 1 | head -20",
+              "hu": "Egyszeri pillanatkép, az első 20 sor",
+              "en": "One-time snapshot, first 20 lines",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kill",
+      "name": "kill",
+      "aliases": [
+        "folyamat leállítása",
+        "jelzés",
+        "signal"
+      ],
+      "summary_hu": "Jelzés küldése folyamatnak (alapból leállítás, TERM).",
+      "summary_en": "Send a signal to a process.",
+      "categories": [
+        "linux-processes"
+      ],
+      "variants": [
+        {
+          "id": "kill@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "procps",
+          "syntax": "kill [-jelzés] PID…",
+          "syntax_en": "kill [-signal] PID…",
+          "key_options": [
+            {
+              "flag": "-l",
+              "hu": "A jelzések listája",
+              "en": "List of signals"
+            },
+            {
+              "flag": "-s",
+              "hu": "Jelzés név szerint, pl. -s TERM",
+              "en": "Signal by name, e.g. -s TERM"
+            },
+            {
+              "flag": "-9",
+              "hu": "KILL: azonnali, nem elkapható leállítás – utolsó lehetőség",
+              "en": "KILL: immediate stop that cannot be caught – last resort"
+            }
+          ],
+          "examples": [
+            {
+              "command": "kill 12345",
+              "hu": "Szabályos leállítás kérése (TERM)",
+              "en": "Request a clean shutdown (TERM)",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "kill -9 12345",
+              "hu": "Kényszerített leállítás; mentetlen adat elveszhet",
+              "en": "Forced stop; unsaved data may be lost",
+              "effects": [
+                "state_change",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systemctl",
+      "name": "systemctl",
+      "aliases": [
+        "szolgáltatás",
+        "service",
+        "systemd"
+      ],
+      "summary_hu": "systemd szolgáltatások lekérdezése, indítása, leállítása, engedélyezése.",
+      "summary_en": "Control the systemd system and service manager.",
+      "categories": [
+        "linux-processes",
+        "debian-maint"
+      ],
+      "variants": [
+        {
+          "id": "systemctl@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "systemd",
+          "syntax": "systemctl [kapcsolók] parancs [egység…]",
+          "syntax_en": "systemctl [options] command [unit…]",
+          "key_options": [
+            {
+              "flag": "status",
+              "hu": "Egység állapota és utolsó naplósorai",
+              "en": "Unit status and its latest log lines"
+            },
+            {
+              "flag": "start, stop, restart",
+              "hu": "Indítás, leállítás, újraindítás (root)",
+              "en": "Start, stop, restart (root)"
+            },
+            {
+              "flag": "enable, disable",
+              "hu": "Automatikus indítás be- és kikapcsolása (root)",
+              "en": "Enable or disable automatic start (root)"
+            },
+            {
+              "flag": "--failed",
+              "hu": "Csak a hibás egységek",
+              "en": "Failed units only"
+            },
+            {
+              "flag": "--type",
+              "hu": "Egységtípus szűrése, pl. --type=service",
+              "en": "Filter by unit type, e.g. --type=service"
+            }
+          ],
+          "examples": [
+            {
+              "command": "systemctl status ssh",
+              "hu": "Az SSH-szolgáltatás állapota",
+              "en": "Status of the SSH service",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "systemctl --failed",
+              "hu": "Hibás egységek listája",
+              "en": "List of failed units",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo systemctl restart ssh",
+              "hu": "SSH-szolgáltatás újraindítása",
+              "en": "Restart the SSH service",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journalctl",
+      "name": "journalctl",
+      "aliases": [
+        "napló",
+        "rendszernapló",
+        "log"
+      ],
+      "summary_hu": "A systemd napló (journal) lekérdezése.",
+      "summary_en": "Query the systemd journal.",
+      "categories": [
+        "linux-processes",
+        "debian-maint"
+      ],
+      "variants": [
+        {
+          "id": "journalctl@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "systemd",
+          "syntax": "journalctl [kapcsolók] [egyezés…]",
+          "syntax_en": "journalctl [options] [match…]",
+          "key_options": [
+            {
+              "flag": "-u, --unit",
+              "hu": "Adott egység naplója",
+              "en": "Log of a given unit"
+            },
+            {
+              "flag": "-b, --boot",
+              "hu": "Csak az aktuális (vagy -b -1: előző) indítás",
+              "en": "Current boot only (or -b -1: the previous one)"
+            },
+            {
+              "flag": "-p, --priority",
+              "hu": "Súlyosság szűrése, pl. -p err",
+              "en": "Filter by priority, e.g. -p err"
+            },
+            {
+              "flag": "--since, --until",
+              "hu": "Időszak, pl. --since '1 hour ago'",
+              "en": "Time range, e.g. --since '1 hour ago'"
+            },
+            {
+              "flag": "-f, --follow",
+              "hu": "Folyamatos követés",
+              "en": "Follow continuously"
+            },
+            {
+              "flag": "--no-pager",
+              "hu": "Lapozó nélkül",
+              "en": "No pager"
+            }
+          ],
+          "examples": [
+            {
+              "command": "journalctl -u ssh --since today --no-pager",
+              "hu": "Az SSH mai naplója",
+              "en": "Today's SSH log",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "journalctl -b -p err",
+              "hu": "Az aktuális indítás hibaüzenetei",
+              "en": "Error messages of the current boot",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sudo",
+      "name": "sudo",
+      "aliases": [
+        "rendszergazda",
+        "root",
+        "emelt jog"
+      ],
+      "summary_hu": "Parancs futtatása más (alapból root) felhasználóként.",
+      "summary_en": "Execute a command as another user.",
+      "categories": [
+        "linux-users",
+        "debian-maint"
+      ],
+      "variants": [
+        {
+          "id": "sudo@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sudo",
+          "syntax": "sudo [kapcsolók] parancs",
+          "syntax_en": "sudo [options] command",
+          "key_options": [
+            {
+              "flag": "-l, --list",
+              "hu": "Megmutatja, mit futtathatsz sudo-val",
+              "en": "Shows what you may run with sudo"
+            },
+            {
+              "flag": "-u, --user",
+              "hu": "Futtatás adott felhasználóként",
+              "en": "Run as a given user"
+            },
+            {
+              "flag": "-i, --login",
+              "hu": "Bejelentkezési shell a célfelhasználóként",
+              "en": "Login shell as the target user"
+            },
+            {
+              "flag": "-k, --reset-timestamp",
+              "hu": "Elfelejti a megadott jelszót",
+              "en": "Forget the cached password"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo -l",
+              "hu": "Saját sudo-jogosultságok listája",
+              "en": "Your own sudo privileges",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "id",
+      "name": "id",
+      "aliases": [
+        "felhasználó azonosító",
+        "csoportok",
+        "uid"
+      ],
+      "summary_hu": "Felhasználó- és csoportazonosítók kiírása.",
+      "summary_en": "Print real and effective user and group IDs.",
+      "categories": [
+        "linux-users"
+      ],
+      "variants": [
+        {
+          "id": "id@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "id [kapcsolók] [felhasználó]",
+          "syntax_en": "id [options] [user]",
+          "key_options": [
+            {
+              "flag": "-u, --user",
+              "hu": "Csak a felhasználóazonosító",
+              "en": "User ID only"
+            },
+            {
+              "flag": "-G, --groups",
+              "hu": "Csak a csoportazonosítók",
+              "en": "Group IDs only"
+            },
+            {
+              "flag": "-n, --name",
+              "hu": "Számok helyett nevek (-u, -g, -G mellett)",
+              "en": "Names instead of numbers (with -u, -g, -G)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "id",
+              "hu": "Saját UID, GID és csoportok",
+              "en": "Your own UID, GID and groups",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "id -nG szabi",
+              "hu": "Egy felhasználó csoportjai név szerint",
+              "en": "A user's groups by name",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "passwd",
+      "name": "passwd",
+      "aliases": [
+        "jelszó",
+        "jelszócsere",
+        "password"
+      ],
+      "summary_hu": "Felhasználói jelszó módosítása és jelszóállapot lekérdezése.",
+      "summary_en": "Change user password.",
+      "categories": [
+        "linux-users"
+      ],
+      "variants": [
+        {
+          "id": "passwd@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "passwd",
+          "syntax": "passwd [kapcsolók] [felhasználó]",
+          "syntax_en": "passwd [options] [user]",
+          "key_options": [
+            {
+              "flag": "-S, --status",
+              "hu": "Jelszóállapot: zárolt, beállított, utolsó módosítás",
+              "en": "Password status: locked, set, last change"
+            },
+            {
+              "flag": "-l, --lock",
+              "hu": "Fiók jelszavának zárolása (root)",
+              "en": "Lock an account's password (root)"
+            },
+            {
+              "flag": "-u, --unlock",
+              "hu": "Zárolás feloldása (root)",
+              "en": "Unlock (root)"
+            },
+            {
+              "flag": "-e, --expire",
+              "hu": "Jelszócsere kikényszerítése a következő belépéskor (root)",
+              "en": "Force a password change at next login (root)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "passwd",
+              "hu": "Saját jelszó módosítása",
+              "en": "Change your own password",
+              "effects": [
+                "state_change",
+                "sensitive"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "sudo passwd -S szabi",
+              "hu": "Egy fiók jelszóállapota",
+              "en": "Password status of an account",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apt",
+      "name": "apt",
+      "aliases": [
+        "csomagkezelő",
+        "telepítés",
+        "frissítés",
+        "package"
+      ],
+      "summary_hu": "Debian/Ubuntu csomagkezelő: keresés, telepítés, frissítés, eltávolítás.",
+      "summary_en": "Command-line package manager.",
+      "categories": [
+        "linux-packages",
+        "debian-apt"
+      ],
+      "variants": [
+        {
+          "id": "apt@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "apt",
+          "syntax": "apt [kapcsolók] parancs [csomag…]",
+          "syntax_en": "apt [options] command [package…]",
+          "key_options": [
+            {
+              "flag": "update",
+              "hu": "Csomaglisták frissítése (root, hálózat)",
+              "en": "Update the package lists (root, network)"
+            },
+            {
+              "flag": "upgrade",
+              "hu": "Telepített csomagok frissítése (root)",
+              "en": "Upgrade installed packages (root)"
+            },
+            {
+              "flag": "full-upgrade",
+              "hu": "Teljes frissítés, csomagot is törölhet (root)",
+              "en": "Full upgrade, may remove packages (root)"
+            },
+            {
+              "flag": "install, remove",
+              "hu": "Telepítés, eltávolítás (root)",
+              "en": "Install, remove (root)"
+            },
+            {
+              "flag": "search, show",
+              "hu": "Keresés és csomagadatok",
+              "en": "Search and package details"
+            },
+            {
+              "flag": "list --installed",
+              "hu": "Telepített csomagok listája",
+              "en": "List of installed packages"
+            }
+          ],
+          "examples": [
+            {
+              "command": "apt show util-linux",
+              "hu": "Csomag adatai és verziója",
+              "en": "Package details and version",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo apt update",
+              "hu": "Csomaglisták frissítése a tárolókból",
+              "en": "Refresh package lists from the repositories",
+              "effects": [
+                "state_change",
+                "elevated",
+                "network_send"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "apt list --upgradable",
+              "hu": "Frissíthető csomagok listája (update után)",
+              "en": "Upgradable packages (after update)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo apt upgrade",
+              "hu": "Frissítés; csomagot nem töröl",
+              "en": "Upgrade; removes no packages",
+              "effects": [
+                "state_change",
+                "elevated",
+                "network_send"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "sudo apt full-upgrade",
+              "hu": "Teljes frissítés: függőségváltáskor töröl is (Kalin ajánlott)",
+              "en": "Full upgrade: may remove packages on dependency changes (recommended on Kali)",
+              "effects": [
+                "state_change",
+                "elevated",
+                "network_send",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "sudo apt upgrade --simulate",
+              "hu": "Csak megmutatja, mi változna",
+              "en": "Only shows what would change",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo apt autoremove",
+              "hu": "Felesleges függőségek eltávolítása",
+              "en": "Remove unneeded dependencies",
+              "effects": [
+                "state_change",
+                "elevated",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ip",
+      "name": "ip",
+      "aliases": [
+        "ip cím",
+        "hálózati csatoló",
+        "útvonal",
+        "route",
+        "interface"
+      ],
+      "summary_hu": "Hálózati csatolók, címek és útvonalak lekérdezése és beállítása.",
+      "summary_en": "Show / manipulate routing, network devices, interfaces.",
+      "categories": [
+        "linux-network"
+      ],
+      "variants": [
+        {
+          "id": "ip@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "iproute2",
+          "syntax": "ip [kapcsolók] objektum {parancs}",
+          "syntax_en": "ip [options] object {command}",
+          "key_options": [
+            {
+              "flag": "addr",
+              "hu": "IP-címek (ip a)",
+              "en": "IP addresses (ip a)"
+            },
+            {
+              "flag": "link",
+              "hu": "Csatolók állapota (ip l)",
+              "en": "Interface status (ip l)"
+            },
+            {
+              "flag": "route",
+              "hu": "Útválasztási tábla (ip r)",
+              "en": "Routing table (ip r)"
+            },
+            {
+              "flag": "-br, -brief",
+              "hu": "Tömör, táblázatos kimenet",
+              "en": "Brief, tabular output"
+            },
+            {
+              "flag": "-c, -color",
+              "hu": "Színes kimenet",
+              "en": "Coloured output"
+            },
+            {
+              "flag": "-4, -6",
+              "hu": "Csak IPv4 vagy IPv6",
+              "en": "IPv4 or IPv6 only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ip -br addr",
+              "hu": "Csatolók és címeik tömören",
+              "en": "Interfaces and their addresses, briefly",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "ip route",
+              "hu": "Útválasztási tábla, alapértelmezett átjáró",
+              "en": "Routing table, default gateway",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ss",
+      "name": "ss",
+      "aliases": [
+        "portok",
+        "kapcsolatok",
+        "socket",
+        "netstat"
+      ],
+      "summary_hu": "Hálózati kapcsolatok és figyelő portok listázása.",
+      "summary_en": "Investigate sockets.",
+      "categories": [
+        "linux-network"
+      ],
+      "variants": [
+        {
+          "id": "ss@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "iproute2",
+          "syntax": "ss [kapcsolók] [szűrő]",
+          "syntax_en": "ss [options] [filter]",
+          "key_options": [
+            {
+              "flag": "-t, --tcp",
+              "hu": "TCP-kapcsolatok",
+              "en": "TCP connections"
+            },
+            {
+              "flag": "-u, --udp",
+              "hu": "UDP-kapcsolatok",
+              "en": "UDP connections"
+            },
+            {
+              "flag": "-l, --listening",
+              "hu": "Csak a figyelő portok",
+              "en": "Listening ports only"
+            },
+            {
+              "flag": "-n, --numeric",
+              "hu": "Számok név feloldás nélkül",
+              "en": "Numbers without name resolution"
+            },
+            {
+              "flag": "-p, --processes",
+              "hu": "A port tulajdonos folyamata (másé csak root joggal)",
+              "en": "Process owning the port (others' only with root)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ss -tulpn",
+              "hu": "Figyelő TCP/UDP portok folyamattal",
+              "en": "Listening TCP/UDP ports with processes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ping",
+      "name": "ping",
+      "aliases": [
+        "elérhetőség",
+        "icmp"
+      ],
+      "summary_hu": "Gép elérhetőségének és válaszidejének vizsgálata ICMP-vel.",
+      "summary_en": "Send ICMP echo requests to network hosts.",
+      "categories": [
+        "linux-network",
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "ping@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "iputils-ping",
+          "syntax": "ping [kapcsolók] cél",
+          "syntax_en": "ping [options] target",
+          "key_options": [
+            {
+              "flag": "-c",
+              "hu": "Ennyi csomag után leáll (Linuxon alapból végtelen)",
+              "en": "Stop after this many packets (endless by default on Linux)"
+            },
+            {
+              "flag": "-i",
+              "hu": "Csomagok közti idő másodpercben",
+              "en": "Interval between packets in seconds"
+            },
+            {
+              "flag": "-W",
+              "hu": "Válaszra várás ideje másodpercben",
+              "en": "Reply timeout in seconds"
+            },
+            {
+              "flag": "-4, -6",
+              "hu": "Csak IPv4 vagy IPv6",
+              "en": "IPv4 or IPv6 only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ping -c 4 192.168.1.1",
+              "hu": "Négy próba az átjáróra",
+              "en": "Four probes to the gateway",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "ping@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "ping [kapcsolók] cél",
+          "syntax_en": "ping [options] target",
+          "key_options": [
+            {
+              "flag": "-n",
+              "hu": "Ennyi csomagot küld (Windowson alapból 4)",
+              "en": "Number of packets to send (4 by default on Windows)"
+            },
+            {
+              "flag": "-t",
+              "hu": "Folyamatos küldés Ctrl+C-ig",
+              "en": "Send continuously until Ctrl+C"
+            },
+            {
+              "flag": "-w",
+              "hu": "Válaszra várás ideje ezredmásodpercben",
+              "en": "Reply timeout in milliseconds"
+            },
+            {
+              "flag": "-4, -6",
+              "hu": "Csak IPv4 vagy IPv6",
+              "en": "IPv4 or IPv6 only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ping -n 4 192.168.1.1",
+              "hu": "Négy próba az átjáróra",
+              "en": "Four probes to the gateway",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dig",
+      "name": "dig",
+      "aliases": [
+        "dns",
+        "névfeloldás",
+        "domain"
+      ],
+      "summary_hu": "DNS-lekérdezés részletes kimenettel.",
+      "summary_en": "DNS lookup utility.",
+      "categories": [
+        "linux-network",
+        "kali-osint-dns"
+      ],
+      "variants": [
+        {
+          "id": "dig@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "bind9-dnsutils",
+          "syntax": "dig [@szerver] név [típus] [+beállítás]",
+          "syntax_en": "dig [@server] name [type] [+setting]",
+          "key_options": [
+            {
+              "flag": "+short",
+              "hu": "Csak a válasz, magyarázat nélkül",
+              "en": "Only the answer, without explanation"
+            },
+            {
+              "flag": "-x",
+              "hu": "Fordított lekérdezés IP-címből",
+              "en": "Reverse lookup from an IP address"
+            },
+            {
+              "flag": "@szerver",
+              "hu": "A lekérdezett DNS-szerver",
+              "en": "DNS server to query"
+            },
+            {
+              "flag": "+trace",
+              "hu": "A gyökérszerverektől végigköveti a feloldást",
+              "en": "Trace the resolution from the root servers"
+            }
+          ],
+          "examples": [
+            {
+              "command": "dig example.com MX +short",
+              "hu": "Levelezőszerverek egy domainhez",
+              "en": "Mail servers of a domain",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "dig @1.1.1.1 example.com",
+              "hu": "Lekérdezés adott DNS-szervertől",
+              "en": "Query a given DNS server",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ssh",
+      "name": "ssh",
+      "aliases": [
+        "távoli belépés",
+        "secure shell",
+        "remote"
+      ],
+      "summary_hu": "Titkosított távoli bejelentkezés és parancsfuttatás.",
+      "summary_en": "OpenSSH remote login client.",
+      "categories": [
+        "linux-remote"
+      ],
+      "variants": [
+        {
+          "id": "ssh@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "openssh-client",
+          "syntax": "ssh [kapcsolók] [felhasználó@]gép [parancs]",
+          "syntax_en": "ssh [options] [user@]host [command]",
+          "key_options": [
+            {
+              "flag": "-p",
+              "hu": "Port (alapból 22)",
+              "en": "Port (default 22)"
+            },
+            {
+              "flag": "-i",
+              "hu": "Privát kulcs fájlja",
+              "en": "Private key file"
+            },
+            {
+              "flag": "-L",
+              "hu": "Helyi porttovábbítás, pl. -L 8080:localhost:80",
+              "en": "Local port forwarding, e.g. -L 8080:localhost:80"
+            },
+            {
+              "flag": "-J",
+              "hu": "Ugrógépen keresztül",
+              "en": "Through a jump host"
+            },
+            {
+              "flag": "-v",
+              "hu": "Részletes hibakereső kimenet",
+              "en": "Verbose debug output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ssh -p 2222 szabi@192.168.1.10",
+              "hu": "Belépés nem szabványos porton",
+              "en": "Log in on a non-standard port",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "ssh-keygen -t ed25519",
+              "hu": "Új kulcspár létrehozása (külön program, a sorozat része)",
+              "en": "Create a new key pair (separate program, part of the suite)",
+              "effects": [
+                "file_write",
+                "sensitive"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apt-get",
+      "name": "apt-get",
+      "aliases": [],
+      "summary_hu": "A régebbi, szkriptekhez ajánlott csomagkezelő felület.",
+      "summary_en": "The older package manager interface, preferred in scripts.",
+      "categories": [
+        "linux-packages",
+        "debian-apt"
+      ],
+      "variants": [
+        {
+          "id": "apt-get@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "apt",
+          "syntax": "apt-get [kapcsolók] parancs [csomag…]",
+          "syntax_en": "apt-get [options] command [package…]",
+          "key_options": [
+            {
+              "flag": "update",
+              "hu": "Csomaglisták frissítése",
+              "en": "Update package lists"
+            },
+            {
+              "flag": "upgrade",
+              "hu": "Frissítés csomagtörlés nélkül",
+              "en": "Upgrade without removals"
+            },
+            {
+              "flag": "dist-upgrade",
+              "hu": "Teljes frissítés (törölhet)",
+              "en": "Full upgrade (may remove)"
+            },
+            {
+              "flag": "-s, --simulate",
+              "hu": "Csak szimuláció",
+              "en": "Simulation only"
+            },
+            {
+              "flag": "-y",
+              "hu": "Igen minden kérdésre",
+              "en": "Yes to all prompts"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo apt-get update",
+              "hu": "Csomaglisták frissítése",
+              "en": "Update package lists",
+              "effects": [
+                "state_change",
+                "elevated",
+                "network_send"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "sudo apt-get upgrade -y",
+              "hu": "Frissítés kérdés nélkül",
+              "en": "Upgrade without prompts",
+              "effects": [
+                "state_change",
+                "elevated",
+                "network_send"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "sudo apt-get dist-upgrade",
+              "hu": "Teljes frissítés függőségváltással",
+              "en": "Full upgrade with dependency changes",
+              "effects": [
+                "state_change",
+                "elevated",
+                "network_send",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "apt-get -s dist-upgrade",
+              "hu": "Mi változna – csak szimuláció",
+              "en": "What would change – simulation only",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "do-release-upgrade",
+      "name": "do-release-upgrade",
+      "aliases": [],
+      "summary_hu": "Ubuntu kiadásváltás (pl. 24.04 → 26.04).",
+      "summary_en": "Ubuntu release upgrade (e.g. 24.04 → 26.04).",
+      "categories": [
+        "linux-packages"
+      ],
+      "variants": [
+        {
+          "id": "do-release-upgrade@linux",
+          "os": "linux",
+          "shell": "bash",
+          "distro": "ubuntu",
+          "package": "ubuntu-release-upgrader-core",
+          "syntax": "do-release-upgrade [kapcsolók]",
+          "syntax_en": "do-release-upgrade [options]",
+          "key_options": [
+            {
+              "flag": "-c, --check-dist-upgrade-only",
+              "hu": "Csak ellenőrzi, van-e új kiadás",
+              "en": "Only check for a new release"
+            },
+            {
+              "flag": "-d, --devel-release",
+              "hu": "Fejlesztői kiadásra",
+              "en": "To the development release"
+            }
+          ],
+          "examples": [
+            {
+              "command": "do-release-upgrade -c",
+              "hu": "Van-e új kiadás",
+              "en": "Is there a new release",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo do-release-upgrade",
+              "hu": "Kiadásváltás indítása",
+              "en": "Start the release upgrade",
+              "effects": [
+                "state_change",
+                "elevated",
+                "network_send",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unattended-upgrade",
+      "name": "unattended-upgrade",
+      "aliases": [],
+      "summary_hu": "Automatikus biztonsági frissítések futtatása, próbája.",
+      "summary_en": "Run or test automatic security updates.",
+      "categories": [
+        "linux-packages",
+        "debian-apt"
+      ],
+      "variants": [
+        {
+          "id": "unattended-upgrade@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "unattended-upgrades",
+          "syntax": "unattended-upgrade [kapcsolók]",
+          "syntax_en": "unattended-upgrade [options]",
+          "key_options": [
+            {
+              "flag": "--dry-run",
+              "hu": "Csak próba",
+              "en": "Dry run only"
+            },
+            {
+              "flag": "-d, --debug",
+              "hu": "Részletes napló",
+              "en": "Verbose log"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo unattended-upgrade --dry-run -d",
+              "hu": "Mit telepítene automatikusan",
+              "en": "What it would install automatically",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "snap",
+      "name": "snap",
+      "aliases": [],
+      "summary_hu": "Snap-csomagok kezelése (Ubuntu): keresés, telepítés, frissítés, visszaállás.",
+      "summary_en": "Manage snap packages (Ubuntu): find, install, refresh, revert.",
+      "categories": [
+        "linux-packages",
+        "debian-apt"
+      ],
+      "variants": [
+        {
+          "id": "snap@linux",
+          "os": "linux",
+          "shell": "bash",
+          "distro": "ubuntu",
+          "package": "snapd",
+          "syntax": "snap parancs [kapcsolók] [snap…]",
+          "syntax_en": "snap command [options] [snap…]",
+          "key_options": [
+            {
+              "flag": "find <szó>",
+              "hu": "Keresés a Snap Store-ban",
+              "en": "Search the Snap Store"
+            },
+            {
+              "flag": "list [--all]",
+              "hu": "Telepített snapek (régi revíziók is)",
+              "en": "Installed snaps (old revisions too)"
+            },
+            {
+              "flag": "install <snap> [--classic]",
+              "hu": "Telepítés (root)",
+              "en": "Install (root)"
+            },
+            {
+              "flag": "refresh [--list]",
+              "hu": "Frissítés / frissíthetők listája",
+              "en": "Update / list available updates"
+            },
+            {
+              "flag": "revert <snap>",
+              "hu": "Előző revízióra vissza",
+              "en": "Back to the previous revision"
+            },
+            {
+              "flag": "remove <snap> [--purge]",
+              "hu": "Eltávolítás",
+              "en": "Remove"
+            },
+            {
+              "flag": "services / logs",
+              "hu": "Snap-szolgáltatások, naplók",
+              "en": "Snap services, logs"
+            },
+            {
+              "flag": "connections <snap>",
+              "hu": "Jogosultság-csatolások (interfészek)",
+              "en": "Permission connections (interfaces)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "snap list",
+              "hu": "Telepített snapek",
+              "en": "Installed snaps",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "snap refresh --list",
+              "hu": "Elérhető frissítések",
+              "en": "Available updates",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo snap refresh",
+              "hu": "Minden snap frissítése",
+              "en": "Refresh all snaps",
+              "effects": [
+                "state_change",
+                "elevated",
+                "network_send"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "sudo snap install code --classic",
+              "hu": "Klasszikus (korlátozás nélküli) snap telepítése",
+              "en": "Install a classic (unconfined) snap",
+              "effects": [
+                "state_change",
+                "elevated",
+                "network_send"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "sudo snap revert firefox",
+              "hu": "Hibás frissítés visszavonása",
+              "en": "Undo a bad update",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "snap connections firefox",
+              "hu": "Mihez fér hozzá a snap",
+              "en": "What the snap can access",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "snap list --all | awk '/disabled/{print $1, $3}'",
+              "hu": "Régi, letiltott revíziók (hely felszabadításához)",
+              "en": "Old disabled revisions (to free space)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

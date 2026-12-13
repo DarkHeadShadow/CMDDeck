@@ -1,0 +1,25 @@
+
+Usage:
+ lsblk [options] [<device> ...]
+
+[MINTA] CMDDeck sample text, abbreviated. Not the original util-linux help; wording is CMDDeck's own.
+
+Options:
+ -a, --all            include empty devices too
+ -b, --bytes          show sizes as plain byte counts
+ -d, --nodeps         whole disks only, no partitions
+ -f, --fs             add filesystem details
+ -J, --json           emit JSON
+ -l, --list           flat list instead of a tree
+ -o, --output <list>  choose the columns
+ -p, --paths          show full /dev paths
+
+ -h, --help           show this text
+ -V, --version        show the version
+
+Available choose the columns:
+         NAME  name of the device node
+         SIZE  capacity
+        MODEL  model string
+       SERIAL  serial number
+       FSTYPE  filesystem kind

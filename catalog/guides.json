@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "note": "Vezetett folyamatok (terv 11., M9). Minden parancsos lépés hatás- és forenzikus besorolású; a variant_id létező változatra mutat.",
+  "guides": [
+    {
+      "id": "nmap-own-network",
+      "icon": "📡",
+      "os": "linux",
+      "category": "kali-recon",
+      "title_hu": "Saját hálózat felmérése nmap-pel",
+      "title_en": "Survey your own network with nmap",
+      "summary_hu": "Élő gépek, nyitott portok és szolgáltatások feltérképezése a saját hálózaton, mentett és összevethető eredménnyel.",
+      "summary_en": "Map live hosts, open ports and services on your own network, with saved and comparable results.",
+      "warning_hu": "Csak saját vagy írásban engedélyezett hálózatot vizsgálj. A vizsgálatot a célgépek és a hálózati eszközök naplózhatják.",
+      "warning_en": "Only scan networks you own or have written permission for. Targets and network devices may log the scan.",
+      "steps": [
+        {
+          "title_hu": "Saját cím és alhálózat",
+          "title_en": "Own address and subnet",
+          "text_hu": "Nézd meg, melyik csatolón milyen címed és előtagod van – ebből adódik a vizsgálandó tartomány (pl. 192.168.1.0/24).",
+          "text_en": "Check which address and prefix each interface has – this gives the range to scan (e.g. 192.168.1.0/24).",
+          "command": "ip -br address",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "ip@linux",
+          "expect_hu": "Csatolónként egy sor: név, állapot, cím/előtag.",
+          "expect_en": "One line per interface: name, state, address/prefix."
+        },
+        {
+          "title_hu": "Élő gépek",
+          "title_en": "Live hosts",
+          "text_hu": "Gépfelderítés portvizsgálat nélkül. Gyors és kíméletes; a helyi hálózaton ARP-pal dolgozik.",
+          "text_en": "Host discovery without a port scan. Fast and gentle; uses ARP on the local network.",
+          "command": "sudo nmap -sn 192.168.1.0/24 -oA 01-elo-gepek",
+          "effects": [
+            "network_send",
+            "file_write",
+            "elevated"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "nmap@linux",
+          "expect_hu": "„Host is up” soronként, a végén az élő gépek száma.",
+          "expect_en": "“Host is up” per host, with the number of live hosts at the end."
+        },
+        {
+          "title_hu": "Leggyakoribb portok",
+          "title_en": "Most common ports",
+          "text_hu": "A 100 leggyakoribb TCP-port az élő gépeken. A -T3 az alapértelmezett, kíméletes időzítés.",
+          "text_en": "The 100 most common TCP ports on live hosts. -T3 is the default, gentle timing.",
+          "command": "sudo nmap -F -T3 192.168.1.0/24 -oA 02-portok",
+          "effects": [
+            "network_send",
+            "file_write",
+            "elevated"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "nmap@linux",
+          "expect_hu": "Gépenként a nyitott portok listája (open/filtered).",
+          "expect_en": "Open ports per host (open/filtered)."
+        },
+        {
+          "title_hu": "Szolgáltatásverziók",
+          "title_en": "Service versions",
+          "text_hu": "A talált gépek közül csak a fontosakra kérd le a verziókat – ez több kérést küld.",
+          "text_en": "Request versions only for the important hosts you found – this sends more traffic.",
+          "command": "sudo nmap -sV -p 22,80,443,445,3389 192.168.1.10 -oA 03-verziok",
+          "effects": [
+            "network_send",
+            "file_write",
+            "elevated"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "nmap@linux",
+          "expect_hu": "VERSION oszlop: program és verzió (pl. OpenSSH 9.6).",
+          "expect_en": "VERSION column: program and version (e.g. OpenSSH 9.6)."
+        },
+        {
+          "title_hu": "Eredmény áttekintése",
+          "title_en": "Review the results",
+          "text_hu": "A .gnmap fájlból egy sorban látszik gépenként minden nyitott port – könnyen szűrhető.",
+          "text_en": "The .gnmap file shows all open ports per host on one line – easy to filter.",
+          "command": "grep -h 'open' 02-portok.gnmap | cut -d' ' -f2,4-",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify"
+        },
+        {
+          "title_hu": "Összevetés később",
+          "title_en": "Compare later",
+          "text_hu": "Ismételd meg a 3. lépést más néven, és vesd össze: mi nyílt meg vagy zárult be azóta.",
+          "text_en": "Repeat step 3 under another name and compare: what opened or closed since.",
+          "command": "ndiff 02-portok.xml 02-portok-uj.xml",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "expect_hu": "+ és - jelű sorok: új vagy eltűnt portok, gépek.",
+          "expect_en": "Lines marked + and -: new or vanished ports and hosts."
+        }
+      ]
+    },
+    {
+      "id": "tshark-capture",
+      "icon": "🦈",
+      "os": "linux",
+      "category": "kali-recon",
+      "title_hu": "Forgalom rögzítése és elemzése tshark-kal",
+      "title_en": "Capture and analyse traffic with tshark",
+      "summary_hu": "Időkorlátos rögzítés fájlba, majd a mentett fájl elemzése: protokollok, beszélgetések, DNS-nevek, HTTP-gépek.",
+      "summary_en": "Time-limited capture to a file, then analysis of the saved file: protocols, conversations, DNS names, HTTP hosts.",
+      "warning_hu": "A rögzített forgalom személyes és bizalmas adatot (címek, nevek, titkosítatlan tartalom) tartalmazhat. Csak saját vagy engedélyezett hálózaton rögzíts, és a fájlt kezeld bizalmasan.",
+      "warning_en": "Captured traffic may contain personal and confidential data (addresses, names, unencrypted content). Only capture on your own or authorised network and treat the file as confidential.",
+      "steps": [
+        {
+          "title_hu": "Csatolók listája",
+          "title_en": "List interfaces",
+          "text_hu": "Melyik csatolón rögzíts? A tshark sorszámmal és névvel listázza őket.",
+          "text_en": "Which interface to capture on? tshark lists them by number and name.",
+          "command": "tshark -D",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "tshark@linux",
+          "expect_hu": "1. eth0, 2. any, 3. lo …",
+          "expect_en": "1. eth0, 2. any, 3. lo …"
+        },
+        {
+          "title_hu": "Rögzítés időkorláttal",
+          "title_en": "Capture with a time limit",
+          "text_hu": "5 perc rögzítés fájlba; a -a duration magától leállítja, nem marad futva.",
+          "text_en": "Capture to a file for 5 minutes; -a duration stops it by itself so it doesn't keep running.",
+          "command": "sudo tshark -i eth0 -a duration:300 -w rogzites.pcapng",
+          "effects": [
+            "file_write",
+            "elevated",
+            "sensitive"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "tshark@linux",
+          "expect_hu": "Futás közben a rögzített csomagok száma nő.",
+          "expect_en": "The captured packet count grows while running."
+        },
+        {
+          "title_hu": "Fájl ujjlenyomata",
+          "title_en": "Fingerprint the file",
+          "text_hu": "Elemzés előtt rögzítsd a fájl hash-ét: később igazolható, hogy nem változott.",
+          "text_en": "Record the file's hash before analysis: you can later prove it didn't change.",
+          "command": "sha256sum rogzites.pcapng | tee rogzites.pcapng.sha256",
+          "effects": [
+            "read",
+            "file_write"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "sha256sum@linux"
+        },
+        {
+          "title_hu": "Protokollmegoszlás",
+          "title_en": "Protocol hierarchy",
+          "text_hu": "Milyen protokollok és milyen arányban szerepelnek.",
+          "text_en": "Which protocols appear and in what proportion.",
+          "command": "tshark -r rogzites.pcapng -q -z io,phs",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "tshark@linux",
+          "expect_hu": "Fa szerkezet: eth → ip → tcp/udp → tls, dns …, kerettel és bájttal.",
+          "expect_en": "Tree: eth → ip → tcp/udp → tls, dns …, with frames and bytes."
+        },
+        {
+          "title_hu": "Ki kivel beszél",
+          "title_en": "Who talks to whom",
+          "text_hu": "IP-beszélgetések forgalom szerint rendezve – a szokatlanul nagy vagy ismeretlen partnerek kiemelkednek.",
+          "text_en": "IP conversations ordered by traffic – unusually large or unknown peers stand out.",
+          "command": "tshark -r rogzites.pcapng -q -z conv,ip",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "tshark@linux"
+        },
+        {
+          "title_hu": "Lekérdezett nevek",
+          "title_en": "Queried names",
+          "text_hu": "Minden DNS-lekérdezés neve, gyakoriság szerint.",
+          "text_en": "Every DNS query name, by frequency.",
+          "command": "tshark -r rogzites.pcapng -Y 'dns.flags.response == 0' -T fields -e dns.qry.name | sort | uniq -c | sort -rn | head -30",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "tshark@linux"
+        },
+        {
+          "title_hu": "TLS-célgépek",
+          "title_en": "TLS server names",
+          "text_hu": "A titkosított kapcsolatok célneve (SNI) – a tartalom nem látszik, a cél igen.",
+          "text_en": "Target names (SNI) of encrypted connections – the content is hidden, the destination is not.",
+          "command": "tshark -r rogzites.pcapng -Y tls.handshake.extensions_server_name -T fields -e ip.dst -e tls.handshake.extensions_server_name | sort -u",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "tshark@linux"
+        }
+      ]
+    },
+    {
+      "id": "win-network-troubleshoot",
+      "icon": "🌐",
+      "os": "windows",
+      "category": "windows-network",
+      "title_hu": "Windows: nincs internet – hálózati hibaelhárítás",
+      "title_en": "Windows: no internet – network troubleshooting",
+      "summary_hu": "Rétegenként haladva: csatoló és cím → átjáró → internet IP-vel → DNS → konkrét szolgáltatás. Ahol elakad, ott a hiba.",
+      "summary_en": "Layer by layer: adapter and address → gateway → internet by IP → DNS → specific service. Where it stops is where the fault is.",
+      "steps": [
+        {
+          "title_hu": "Cím és átjáró",
+          "title_en": "Address and gateway",
+          "text_hu": "Van-e érvényes cím? A 169.254.x.x azt jelenti, hogy a DHCP nem válaszolt.",
+          "text_en": "Is there a valid address? 169.254.x.x means DHCP didn't answer.",
+          "command": "ipconfig /all",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "ipconfig@windows",
+          "expect_hu": "IPv4-cím, alapértelmezett átjáró, DNS-kiszolgálók.",
+          "expect_en": "IPv4 address, default gateway, DNS servers."
+        },
+        {
+          "title_hu": "Átjáró elérése",
+          "title_en": "Reach the gateway",
+          "text_hu": "Az első lépés eredményéből vett átjárócímre (pl. 192.168.1.1).",
+          "text_en": "To the gateway address from step one (e.g. 192.168.1.1).",
+          "command": "ping -n 4 192.168.1.1",
+          "effects": [
+            "network_send"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "ping@windows",
+          "expect_hu": "Válasz… idő=… – ha „Időtúllépés”, a helyi hálózat vagy a router a hibás.",
+          "expect_en": "Reply… time=… – if “Request timed out”, the local network or router is at fault."
+        },
+        {
+          "title_hu": "Internet IP-cím alapján",
+          "title_en": "Internet by IP",
+          "text_hu": "Névfeloldás nélkül: ha ez megy, de a böngészés nem, a DNS gyanús.",
+          "text_en": "Without name resolution: if this works but browsing doesn't, suspect DNS.",
+          "command": "ping -n 4 1.1.1.1",
+          "effects": [
+            "network_send"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "ping@windows"
+        },
+        {
+          "title_hu": "Névfeloldás",
+          "title_en": "Name resolution",
+          "text_hu": "A beállított DNS-kiszolgáló feloldja-e a nevet? Összevetésként kérdezz egy nyilvános DNS-t is.",
+          "text_en": "Does the configured DNS server resolve the name? For comparison, ask a public DNS too.",
+          "command": "Resolve-DnsName example.com; Resolve-DnsName example.com -Server 1.1.1.1",
+          "effects": [
+            "network_send"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "resolve-dnsname@windows"
+        },
+        {
+          "title_hu": "Konkrét szolgáltatás",
+          "title_en": "Specific service",
+          "text_hu": "TCP-kapcsolat egy porthoz: ha a ping megy, de ez nem, tűzfal vagy proxy állhat közte.",
+          "text_en": "TCP connection to a port: if ping works but this doesn't, a firewall or proxy may be in between.",
+          "command": "Test-NetConnection example.com -Port 443",
+          "effects": [
+            "network_send"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "test-netconnection@windows",
+          "expect_hu": "TcpTestSucceeded : True",
+          "expect_en": "TcpTestSucceeded : True"
+        },
+        {
+          "title_hu": "Útvonal",
+          "title_en": "Route",
+          "text_hu": "Hol akad el a csomag útja?",
+          "text_en": "Where does the path stop?",
+          "command": "tracert -d example.com",
+          "effects": [
+            "network_send"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "tracert@windows"
+        },
+        {
+          "title_hu": "DNS-gyorstár ürítése",
+          "title_en": "Flush the DNS cache",
+          "text_hu": "Régi, hibás névfeloldás törlése.",
+          "text_en": "Clear stale, wrong name resolutions.",
+          "command": "ipconfig /flushdns",
+          "effects": [
+            "state_change"
+          ],
+          "forensic": "may_modify",
+          "variant_id": "ipconfig@windows"
+        },
+        {
+          "title_hu": "Hálózati verem visszaállítása (végső lépés)",
+          "title_en": "Reset the network stack (last resort)",
+          "text_hu": "Rendszergazdaként; újraindítás kell utána. Egyedi Winsock-beállításokat (VPN, proxy) is törölhet.",
+          "text_en": "As administrator; requires a restart. May also remove custom Winsock settings (VPN, proxy).",
+          "command": "netsh winsock reset && netsh int ip reset",
+          "effects": [
+            "state_change",
+            "elevated"
+          ],
+          "forensic": "may_modify",
+          "variant_id": "netsh-interface@windows"
+        }
+      ]
+    },
+    {
+      "id": "win-system-repair",
+      "icon": "🩺",
+      "os": "windows",
+      "category": "windows-system",
+      "title_hu": "Windows: rendszerfájlok és lemez ellenőrzése, javítása",
+      "title_en": "Windows: check and repair system files and disk",
+      "summary_hu": "Hibák felderítése a naplóból, majd a javítás helyes sorrendje: DISM → SFC → CHKDSK.",
+      "summary_en": "Find errors in the event log, then repair in the right order: DISM → SFC → CHKDSK.",
+      "warning_hu": "Rendszergazdai parancssor kell. Javítás előtt legyen friss mentésed; vizsgálandó (bizonyíték) gépen ne futtass javítást.",
+      "warning_en": "Requires an elevated prompt. Have a recent backup before repairing; never run repairs on a machine under examination (evidence).",
+      "steps": [
+        {
+          "title_hu": "Gép adatai",
+          "title_en": "System details",
+          "text_hu": "Verzió, build, utolsó indítás – hibabejelentéshez is kell.",
+          "text_en": "Version, build, last boot – also needed for bug reports.",
+          "command": "systeminfo",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "systeminfo@windows"
+        },
+        {
+          "title_hu": "Friss hibák a naplóból",
+          "title_en": "Recent errors from the log",
+          "text_hu": "Az elmúlt 24 óra kritikus és hibaszintű rendszereseményei.",
+          "text_en": "Critical and error system events of the last 24 hours.",
+          "command": "Get-WinEvent -FilterHashtable @{LogName='System'; Level=1,2; StartTime=(Get-Date).AddDays(-1)} | Select-Object TimeCreated, ProviderName, Id, Message -First 30",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "get-winevent@windows"
+        },
+        {
+          "title_hu": "Komponenstár javítása (DISM)",
+          "title_en": "Repair the component store (DISM)",
+          "text_hu": "Az SFC ebből javít, ezért előbb ezt futtasd. Windows Update-ről tölthet le fájlokat.",
+          "text_en": "SFC repairs from this, so run it first. It may download files from Windows Update.",
+          "command": "DISM /Online /Cleanup-Image /RestoreHealth",
+          "effects": [
+            "state_change",
+            "elevated",
+            "network_send"
+          ],
+          "forensic": "may_modify",
+          "expect_hu": "„The restore operation completed successfully.”",
+          "expect_en": "“The restore operation completed successfully.”"
+        },
+        {
+          "title_hu": "Rendszerfájlok ellenőrzése (SFC)",
+          "title_en": "Check system files (SFC)",
+          "text_hu": "Sérült védett rendszerfájlok keresése és cseréje.",
+          "text_en": "Find and replace corrupted protected system files.",
+          "command": "sfc /scannow",
+          "effects": [
+            "state_change",
+            "elevated"
+          ],
+          "forensic": "may_modify",
+          "variant_id": "sfc@windows",
+          "expect_hu": "„did not find any integrity violations” vagy „found corrupt files and successfully repaired them”.",
+          "expect_en": "“did not find any integrity violations” or “found corrupt files and successfully repaired them”."
+        },
+        {
+          "title_hu": "Lemez online ellenőrzése",
+          "title_en": "Online disk check",
+          "text_hu": "Futás közbeni vizsgálat, a kötet leválasztása nélkül.",
+          "text_en": "Check while running, without dismounting the volume.",
+          "command": "chkdsk C: /scan",
+          "effects": [
+            "read",
+            "elevated"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "chkdsk@windows"
+        },
+        {
+          "title_hu": "Javítás újraindításkor",
+          "title_en": "Repair at restart",
+          "text_hu": "Csak ha az előző lépés hibát talált: a következő indításkor javít.",
+          "text_en": "Only if the previous step found errors: repairs at next boot.",
+          "command": "chkdsk C: /spotfix",
+          "effects": [
+            "state_change",
+            "elevated"
+          ],
+          "forensic": "may_modify",
+          "variant_id": "chkdsk@windows"
+        }
+      ]
+    },
+    {
+      "id": "linux-disk-full",
+      "icon": "💽",
+      "os": "linux",
+      "category": "linux-disks",
+      "title_hu": "Linux: megtelt a lemez – hely felszabadítása",
+      "title_en": "Linux: disk full – free up space",
+      "summary_hu": "Melyik fájlrendszer telt meg, mi foglalja, majd biztonságos takarítás: napló, csomaggyorstár, régi kernelek.",
+      "summary_en": "Which file system is full, what uses it, then safe cleanup: logs, package cache, old kernels.",
+      "steps": [
+        {
+          "title_hu": "Melyik fájlrendszer telt meg",
+          "title_en": "Which file system is full",
+          "text_hu": "Foglaltság és szabad inode-ok.",
+          "text_en": "Usage and free inodes.",
+          "command": "df -h -x tmpfs -x devtmpfs && df -i /",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "df@linux"
+        },
+        {
+          "title_hu": "Mi foglalja a helyet",
+          "title_en": "What uses the space",
+          "text_hu": "A legnagyobb mappák egy fájlrendszeren belül (-x: nem lép át más csatolásokra).",
+          "text_en": "The largest folders within one file system (-x: don't cross other mounts).",
+          "command": "sudo du -xh --max-depth=2 / 2>/dev/null | sort -rh | head -20",
+          "effects": [
+            "read",
+            "elevated"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "du@linux"
+        },
+        {
+          "title_hu": "Törölt, de nyitott fájlok",
+          "title_en": "Deleted but open files",
+          "text_hu": "Ha a df sokat mutat, a du keveset: egy folyamat még tartja a törölt fájlt. A folyamat újraindítása szabadítja fel.",
+          "text_en": "If df shows much and du little: a process still holds a deleted file. Restarting the process frees it.",
+          "command": "sudo find /proc/*/fd -ls 2>/dev/null | grep '(deleted)' | head",
+          "effects": [
+            "read",
+            "elevated"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "find@linux"
+        },
+        {
+          "title_hu": "Rendszernapló méretének korlátozása",
+          "title_en": "Limit the journal size",
+          "text_hu": "A journald naplóit 2 hétre vágja vissza.",
+          "text_en": "Trims journald logs to 2 weeks.",
+          "command": "sudo journalctl --vacuum-time=14d",
+          "effects": [
+            "data_loss",
+            "elevated"
+          ],
+          "forensic": "may_modify",
+          "variant_id": "journalctl@linux"
+        },
+        {
+          "title_hu": "Csomaggyorstár és felesleges csomagok",
+          "title_en": "Package cache and unneeded packages",
+          "text_hu": "Letöltött .deb fájlok és árva függőségek, köztük régi kernelek.",
+          "text_en": "Downloaded .deb files and orphaned dependencies, including old kernels.",
+          "command": "sudo apt clean && sudo apt autoremove --purge",
+          "effects": [
+            "data_loss",
+            "elevated"
+          ],
+          "forensic": "may_modify",
+          "variant_id": "apt@linux"
+        },
+        {
+          "title_hu": "Ellenőrzés",
+          "title_en": "Check",
+          "text_hu": "Mennyi hely szabadult fel.",
+          "text_en": "How much space was freed.",
+          "command": "df -h /",
+          "effects": [
+            "read"
+          ],
+          "forensic": "no_modify",
+          "variant_id": "df@linux"
+        }
+      ]
+    }
+  ]
+}

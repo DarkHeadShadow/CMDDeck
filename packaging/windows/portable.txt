@@ -1,0 +1,13 @@
+CMDDeck – hordozható kiadás / portable edition
+
+Ez a fájl jelzi a hordozható módot: amíg itt van, a CMDDeck minden adatát
+(adatbázis, mentések, gyűjtött súgók) a mellette lévő "data" mappába írja,
+és a gépen máshova nem ír semmit. Ha törlöd, a program a telepített módra vált
+(%LOCALAPPDATA%\CMDDeck).
+
+Indítás: cmddeck.exe (a konzolablak bezárása leállítja a programot)
+Mentés:  cmddeck.exe backup
+Visszaállítás (kilépés után): cmddeck.exe restore <mentésfájl>
+Frissítés: az új ZIP tartalmát másold a régi mappára; a data mappát hagyd meg.
+
+While this file exists, all data goes to the "data" folder next to it.

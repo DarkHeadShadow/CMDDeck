@@ -1,0 +1,24 @@
+
+NAME
+    Get-Disk
+
+SYNTAX
+    Get-Disk [[-Number] <uint32[]>] [-CimSession <CimSession[]>] [<CommonParameters>]
+
+    Get-Disk [-FriendlyName <string[]>] [-SerialNumber <string[]>] [<CommonParameters>]
+
+
+PARAMETERS
+    -Number <uint32[]>
+        [MINTA] Disk number.
+
+    -FriendlyName <string[]>
+        [MINTA] Friendly name of the disk.
+
+    -SerialNumber <string[]>
+        [MINTA] Serial number of the disk.
+
+
+REMARKS
+    [MINTA] CMDDeck sample text, abbreviated. Mirrors the shape of Get-Help output
+    before Update-Help: only automatically generated syntax is available.

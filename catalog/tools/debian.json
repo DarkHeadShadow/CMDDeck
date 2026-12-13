@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "note": "Debian-karbantartás (M8). Mérve: Ubuntu 24.04 és Kali 2026.2 WSL, 2026-12-12.",
+  "tools": [
+    {
+      "id": "dpkg",
+      "name": "dpkg",
+      "aliases": [],
+      "summary_hu": "Alacsony szintű Debian-csomagkezelő: .deb telepítése, csomagok listája, fájljai.",
+      "summary_en": "Low-level Debian package manager: install .deb, list packages and their files.",
+      "categories": [
+        "debian-dpkg"
+      ],
+      "variants": [
+        {
+          "id": "dpkg@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "dpkg",
+          "syntax": "dpkg [kapcsolók] művelet",
+          "syntax_en": "dpkg [options] action",
+          "key_options": [
+            {
+              "flag": "-l [minta]",
+              "hu": "Telepített csomagok",
+              "en": "Installed packages"
+            },
+            {
+              "flag": "-L <csomag>",
+              "hu": "A csomag fájljai",
+              "en": "Files of a package"
+            },
+            {
+              "flag": "-S <fájl>",
+              "hu": "Melyik csomagé a fájl",
+              "en": "Which package owns a file"
+            },
+            {
+              "flag": "-i <fájl.deb>",
+              "hu": "Telepítés (root)",
+              "en": "Install (root)"
+            },
+            {
+              "flag": "--audit",
+              "hu": "Félbemaradt telepítések",
+              "en": "Broken installs"
+            }
+          ],
+          "examples": [
+            {
+              "command": "dpkg -l | grep openssh",
+              "hu": "Telepített-e az OpenSSH",
+              "en": "Is OpenSSH installed",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "dpkg -S /usr/bin/ssh",
+              "hu": "Melyik csomag adta a fájlt",
+              "en": "Which package provided the file",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo dpkg -i cmddeck_2.0.0~b2_amd64.deb",
+              "hu": "Helyi .deb telepítése",
+              "en": "Install a local .deb",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpkg-query",
+      "name": "dpkg-query",
+      "aliases": [],
+      "summary_hu": "Csomagadatbázis lekérdezése tetszőleges formátumban.",
+      "summary_en": "Query the package database in any format.",
+      "categories": [
+        "debian-dpkg"
+      ],
+      "variants": [
+        {
+          "id": "dpkg-query@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "dpkg",
+          "syntax": "dpkg-query [kapcsolók] [csomag…]",
+          "syntax_en": "dpkg-query [options] [package…]",
+          "key_options": [
+            {
+              "flag": "-W -f='<formátum>'",
+              "hu": "Saját kimeneti formátum",
+              "en": "Custom output format"
+            },
+            {
+              "flag": "-s <csomag>",
+              "hu": "Csomag állapota",
+              "en": "Package status"
+            }
+          ],
+          "examples": [
+            {
+              "command": "dpkg-query -W -f='${Package}\\t${Version}\\n' > csomagok.tsv",
+              "hu": "Telepített csomagok és verziók listája",
+              "en": "Installed packages and versions",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apt-cache",
+      "name": "apt-cache",
+      "aliases": [],
+      "summary_hu": "A csomagtároló gyorstárának lekérdezése: keresés, függőségek, verziók.",
+      "summary_en": "Query the APT cache: search, dependencies, versions.",
+      "categories": [
+        "debian-apt"
+      ],
+      "variants": [
+        {
+          "id": "apt-cache@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "apt",
+          "syntax": "apt-cache parancs [csomag…]",
+          "syntax_en": "apt-cache command [package…]",
+          "key_options": [
+            {
+              "flag": "policy <csomag>",
+              "hu": "Telepített és elérhető verziók, forrás",
+              "en": "Installed and candidate versions, source"
+            },
+            {
+              "flag": "depends / rdepends",
+              "hu": "Függőségek / ki függ tőle",
+              "en": "Dependencies / reverse"
+            },
+            {
+              "flag": "search <szó>",
+              "hu": "Keresés",
+              "en": "Search"
+            },
+            {
+              "flag": "show <csomag>",
+              "hu": "Csomagadatok",
+              "en": "Package details"
+            }
+          ],
+          "examples": [
+            {
+              "command": "apt-cache policy openssl",
+              "hu": "Melyik verzió jön melyik tárolóból",
+              "en": "Which version comes from which repository",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "apt-cache rdepends --installed libssl3",
+              "hu": "Telepített csomagok, amelyek függnek tőle",
+              "en": "Installed packages depending on it",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apt-mark",
+      "name": "apt-mark",
+      "aliases": [],
+      "summary_hu": "Csomagjelölések: visszatartás (hold), kézi/automatikus telepítés.",
+      "summary_en": "Package marks: hold, manual/automatic install.",
+      "categories": [
+        "debian-apt"
+      ],
+      "variants": [
+        {
+          "id": "apt-mark@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "apt",
+          "syntax": "apt-mark parancs [csomag…]",
+          "syntax_en": "apt-mark command [package…]",
+          "key_options": [
+            {
+              "flag": "hold / unhold",
+              "hu": "Frissítés tiltása / engedése",
+              "en": "Block / allow upgrades"
+            },
+            {
+              "flag": "showhold",
+              "hu": "Visszatartott csomagok",
+              "en": "Held packages"
+            },
+            {
+              "flag": "manual / auto",
+              "hu": "Kézi vagy függőségként telepített",
+              "en": "Manually or automatically installed"
+            },
+            {
+              "flag": "showmanual",
+              "hu": "Kézzel telepítettek",
+              "en": "Manually installed"
+            }
+          ],
+          "examples": [
+            {
+              "command": "apt-mark showhold",
+              "hu": "Visszatartott csomagok",
+              "en": "Held packages",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo apt-mark hold linux-image-amd64",
+              "hu": "Kernelfrissítés felfüggesztése",
+              "en": "Hold kernel upgrades",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apt-file",
+      "name": "apt-file",
+      "aliases": [],
+      "summary_hu": "Melyik (akár nem telepített) csomag tartalmaz egy fájlt.",
+      "summary_en": "Which (even uninstalled) package contains a file.",
+      "categories": [
+        "debian-apt"
+      ],
+      "variants": [
+        {
+          "id": "apt-file@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "apt-file",
+          "syntax": "apt-file parancs minta",
+          "syntax_en": "apt-file command pattern",
+          "key_options": [
+            {
+              "flag": "update",
+              "hu": "Tartalomjegyzék frissítése (hálózat)",
+              "en": "Update the contents index (network)"
+            },
+            {
+              "flag": "search <fájl>",
+              "hu": "Keresés",
+              "en": "Search"
+            },
+            {
+              "flag": "list <csomag>",
+              "hu": "Csomag fájljai",
+              "en": "Files of a package"
+            }
+          ],
+          "examples": [
+            {
+              "command": "apt-file search bin/dig",
+              "hu": "Melyik csomagban van a dig",
+              "en": "Which package has dig",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lsb_release",
+      "name": "lsb_release",
+      "aliases": [],
+      "summary_hu": "Disztribúció neve, kiadása, kódneve.",
+      "summary_en": "Distribution name, release, codename.",
+      "categories": [
+        "debian-maint"
+      ],
+      "variants": [
+        {
+          "id": "lsb_release@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "lsb-release",
+          "syntax": "lsb_release [kapcsolók]",
+          "syntax_en": "lsb_release [options]",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Minden adat",
+              "en": "Everything"
+            },
+            {
+              "flag": "-cs",
+              "hu": "Csak a kódnév",
+              "en": "Codename only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "lsb_release -a",
+              "hu": "Kiadás adatai",
+              "en": "Release details",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpkg-reconfigure",
+      "name": "dpkg-reconfigure",
+      "aliases": [],
+      "summary_hu": "Telepített csomag beállító kérdéseinek újrafuttatása (időzóna, nyelv…).",
+      "summary_en": "Re-run a package's configuration questions (timezone, locale…).",
+      "categories": [
+        "debian-maint"
+      ],
+      "variants": [
+        {
+          "id": "dpkg-reconfigure@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "debconf",
+          "syntax": "dpkg-reconfigure [kapcsolók] csomag",
+          "syntax_en": "dpkg-reconfigure [options] package",
+          "key_options": [
+            {
+              "flag": "tzdata",
+              "hu": "Időzóna",
+              "en": "Time zone"
+            },
+            {
+              "flag": "locales",
+              "hu": "Nyelvi beállítások",
+              "en": "Locales"
+            },
+            {
+              "flag": "-plow",
+              "hu": "Minden kérdés",
+              "en": "All questions"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo dpkg-reconfigure tzdata",
+              "hu": "Időzóna beállítása",
+              "en": "Set the time zone",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "update-alternatives",
+      "name": "update-alternatives",
+      "aliases": [],
+      "summary_hu": "Alapértelmezett program választása több változat közül (editor, java…).",
+      "summary_en": "Choose the default among several variants (editor, java…).",
+      "categories": [
+        "debian-maint"
+      ],
+      "variants": [
+        {
+          "id": "update-alternatives@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "dpkg",
+          "syntax": "update-alternatives [művelet] név",
+          "syntax_en": "update-alternatives [action] name",
+          "key_options": [
+            {
+              "flag": "--display <név>",
+              "hu": "Változatok és az aktív",
+              "en": "Variants and the active one"
+            },
+            {
+              "flag": "--config <név>",
+              "hu": "Választás (root)",
+              "en": "Choose (root)"
+            },
+            {
+              "flag": "--get-selections",
+              "hu": "Minden beállítás",
+              "en": "All selections"
+            }
+          ],
+          "examples": [
+            {
+              "command": "update-alternatives --display editor",
+              "hu": "Melyik szerkesztő az alapértelmezett",
+              "en": "Which editor is the default",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo update-alternatives --config editor",
+              "hu": "Szerkesztő kiválasztása",
+              "en": "Choose the editor",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debsums",
+      "name": "debsums",
+      "aliases": [],
+      "summary_hu": "Telepített csomagfájlok ellenőrzése MD5 alapján (módosult rendszerfájlok).",
+      "summary_en": "Verify installed package files by MD5 (modified system files).",
+      "categories": [
+        "debian-maint"
+      ],
+      "variants": [
+        {
+          "id": "debsums@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "debsums",
+          "syntax": "debsums [kapcsolók] [csomag…]",
+          "syntax_en": "debsums [options] [package…]",
+          "key_options": [
+            {
+              "flag": "-s",
+              "hu": "Csak a hibák",
+              "en": "Errors only"
+            },
+            {
+              "flag": "-c",
+              "hu": "Csak a módosult fájlok",
+              "en": "Changed files only"
+            },
+            {
+              "flag": "-a",
+              "hu": "Konfigurációs fájlok is",
+              "en": "Config files too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo debsums -c",
+              "hu": "Módosult csomagfájlok (integritás)",
+              "en": "Changed package files (integrity)",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "needrestart",
+      "name": "needrestart",
+      "aliases": [],
+      "summary_hu": "Frissítés után újraindítandó szolgáltatások és kernel.",
+      "summary_en": "Services and kernel needing a restart after upgrades.",
+      "categories": [
+        "debian-maint"
+      ],
+      "variants": [
+        {
+          "id": "needrestart@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "needrestart",
+          "syntax": "needrestart [kapcsolók]",
+          "syntax_en": "needrestart [options]",
+          "key_options": [
+            {
+              "flag": "-r l",
+              "hu": "Csak lista, nem indít újra",
+              "en": "List only, no restart"
+            },
+            {
+              "flag": "-k",
+              "hu": "Csak a kernel",
+              "en": "Kernel only"
+            },
+            {
+              "flag": "-b",
+              "hu": "Gépi kimenet",
+              "en": "Batch output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo needrestart -r l",
+              "hu": "Mit kellene újraindítani",
+              "en": "What needs restarting",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aptitude",
+      "name": "aptitude",
+      "aliases": [],
+      "summary_hu": "APT-felület jobb függőségfeloldással és keresési mintákkal.",
+      "summary_en": "APT front end with better conflict resolution and search patterns.",
+      "categories": [
+        "debian-apt"
+      ],
+      "variants": [
+        {
+          "id": "aptitude@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "aptitude",
+          "syntax": "aptitude [kapcsolók] parancs [csomag…]",
+          "syntax_en": "aptitude [options] command [package…]",
+          "key_options": [
+            {
+              "flag": "search '<minta>'",
+              "hu": "Keresés mintával (~i telepített)",
+              "en": "Pattern search (~i installed)"
+            },
+            {
+              "flag": "why <csomag>",
+              "hu": "Miért van telepítve",
+              "en": "Why it is installed"
+            },
+            {
+              "flag": "-s",
+              "hu": "Szimuláció",
+              "en": "Simulate"
+            }
+          ],
+          "examples": [
+            {
+              "command": "aptitude search '~i ~ODebian' | wc -l",
+              "hu": "Telepített Debian-csomagok száma",
+              "en": "Number of installed Debian packages",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "aptitude why libpython3-stdlib",
+              "hu": "Miért telepített egy csomag",
+              "en": "Why a package is installed",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

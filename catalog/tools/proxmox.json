@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "note": "Proxmox VE (M8). Man-oldalak Proxmox VE gazdagépen (Debian 13) a hordozható gyűjtővel lefutottak, 2026-12-12.",
+  "tools": [
+    {
+      "id": "qm",
+      "name": "qm",
+      "aliases": [],
+      "summary_hu": "QEMU/KVM virtuális gépek kezelése.",
+      "summary_en": "Manage QEMU/KVM virtual machines.",
+      "categories": [
+        "proxmox-vm"
+      ],
+      "variants": [
+        {
+          "id": "qm@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "qemu-server",
+          "syntax": "qm parancs [vmid] [kapcsolók]",
+          "syntax_en": "qm command [vmid] [options]",
+          "key_options": [
+            {
+              "flag": "list",
+              "hu": "Gépek listája",
+              "en": "List VMs"
+            },
+            {
+              "flag": "config <vmid>",
+              "hu": "Beállítások",
+              "en": "Configuration"
+            },
+            {
+              "flag": "start / shutdown / stop",
+              "hu": "Indítás / szabályos / kemény leállítás",
+              "en": "Start / clean / hard stop"
+            },
+            {
+              "flag": "snapshot <vmid> <név>",
+              "hu": "Pillanatkép",
+              "en": "Snapshot"
+            },
+            {
+              "flag": "set <vmid> --<opció>",
+              "hu": "Beállítás módosítása",
+              "en": "Change a setting"
+            },
+            {
+              "flag": "destroy <vmid>",
+              "hu": "Törlés",
+              "en": "Destroy"
+            }
+          ],
+          "examples": [
+            {
+              "command": "qm list",
+              "hu": "Virtuális gépek és állapotuk",
+              "en": "VMs and their state",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "qm config 101",
+              "hu": "A 101-es gép beállításai",
+              "en": "Configuration of VM 101",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "qm snapshot 101 frissites-elott --description \"apt upgrade előtt\"",
+              "hu": "Pillanatkép frissítés előtt",
+              "en": "Snapshot before an upgrade",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "qm shutdown 101 --timeout 120",
+              "hu": "Szabályos leállítás 2 perc türelemmel",
+              "en": "Clean shutdown with a 2-minute timeout",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pct",
+      "name": "pct",
+      "aliases": [],
+      "summary_hu": "LXC-konténerek kezelése.",
+      "summary_en": "Manage LXC containers.",
+      "categories": [
+        "proxmox-ct"
+      ],
+      "variants": [
+        {
+          "id": "pct@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "pve-container",
+          "syntax": "pct parancs [ctid] [kapcsolók]",
+          "syntax_en": "pct command [ctid] [options]",
+          "key_options": [
+            {
+              "flag": "list",
+              "hu": "Konténerek listája",
+              "en": "List containers"
+            },
+            {
+              "flag": "config <ctid>",
+              "hu": "Beállítások",
+              "en": "Configuration"
+            },
+            {
+              "flag": "enter <ctid>",
+              "hu": "Belépés a konténerbe",
+              "en": "Enter the container"
+            },
+            {
+              "flag": "exec <ctid> -- <parancs>",
+              "hu": "Parancs futtatása benne",
+              "en": "Run a command inside"
+            },
+            {
+              "flag": "start / shutdown",
+              "hu": "Indítás / leállítás",
+              "en": "Start / shut down"
+            },
+            {
+              "flag": "snapshot <ctid> <név>",
+              "hu": "Pillanatkép",
+              "en": "Snapshot"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pct list",
+              "hu": "Konténerek és állapotuk",
+              "en": "Containers and their state",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "pct exec 200 -- df -h",
+              "hu": "Lemezhasználat a konténerben",
+              "en": "Disk usage inside the container",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "pct snapshot 200 elotte",
+              "hu": "Pillanatkép",
+              "en": "Snapshot",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pvesm",
+      "name": "pvesm",
+      "aliases": [],
+      "summary_hu": "Tárolók (storage) kezelése: állapot, tartalom, kötetek.",
+      "summary_en": "Manage storage: status, content, volumes.",
+      "categories": [
+        "proxmox-storage"
+      ],
+      "variants": [
+        {
+          "id": "pvesm@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "libpve-storage-perl",
+          "syntax": "pvesm parancs [kapcsolók]",
+          "syntax_en": "pvesm command [options]",
+          "key_options": [
+            {
+              "flag": "status",
+              "hu": "Tárolók foglaltsága",
+              "en": "Storage usage"
+            },
+            {
+              "flag": "list <tároló>",
+              "hu": "Tartalom",
+              "en": "Content"
+            },
+            {
+              "flag": "alloc / free",
+              "hu": "Kötet foglalása / törlése",
+              "en": "Allocate / free a volume"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pvesm status",
+              "hu": "Tárolók állapota, szabad hely",
+              "en": "Storage status, free space",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "pvesm list local --content backup",
+              "hu": "Mentések a local tárolón",
+              "en": "Backups on local storage",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vzdump",
+      "name": "vzdump",
+      "aliases": [],
+      "summary_hu": "Virtuális gép vagy konténer mentése.",
+      "summary_en": "Back up a VM or container.",
+      "categories": [
+        "proxmox-storage"
+      ],
+      "variants": [
+        {
+          "id": "vzdump@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "pve-manager",
+          "syntax": "vzdump vmid… [kapcsolók]",
+          "syntax_en": "vzdump vmid… [options]",
+          "key_options": [
+            {
+              "flag": "--mode snapshot|suspend|stop",
+              "hu": "Mentési mód",
+              "en": "Backup mode"
+            },
+            {
+              "flag": "--storage <tároló>",
+              "hu": "Cél tároló",
+              "en": "Target storage"
+            },
+            {
+              "flag": "--compress zstd",
+              "hu": "Tömörítés",
+              "en": "Compression"
+            },
+            {
+              "flag": "--all",
+              "hu": "Minden gép",
+              "en": "All guests"
+            },
+            {
+              "flag": "--notes-template",
+              "hu": "Megjegyzés a mentéshez",
+              "en": "Backup note"
+            }
+          ],
+          "examples": [
+            {
+              "command": "vzdump 101 --mode snapshot --storage local --compress zstd",
+              "hu": "Élő mentés pillanatképpel",
+              "en": "Live backup with snapshot mode",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qmrestore",
+      "name": "qmrestore",
+      "aliases": [],
+      "summary_hu": "Virtuális gép visszaállítása vzdump-mentésből.",
+      "summary_en": "Restore a VM from a vzdump backup.",
+      "categories": [
+        "proxmox-storage"
+      ],
+      "variants": [
+        {
+          "id": "qmrestore@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "qemu-server",
+          "syntax": "qmrestore mentés vmid [kapcsolók]",
+          "syntax_en": "qmrestore archive vmid [options]",
+          "key_options": [
+            {
+              "flag": "--storage <tároló>",
+              "hu": "Cél tároló",
+              "en": "Target storage"
+            },
+            {
+              "flag": "--unique",
+              "hu": "Új MAC-címek",
+              "en": "New MAC addresses"
+            },
+            {
+              "flag": "--force",
+              "hu": "Meglévő gép felülírása",
+              "en": "Overwrite an existing VM"
+            }
+          ],
+          "examples": [
+            {
+              "command": "qmrestore /var/lib/vz/dump/vzdump-qemu-101-2026_12_12-22_00_00.vma.zst 901 --unique",
+              "hu": "Visszaállítás új azonosítóra (próba)",
+              "en": "Restore to a new id (test)",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pveam",
+      "name": "pveam",
+      "aliases": [],
+      "summary_hu": "Konténersablonok listázása és letöltése.",
+      "summary_en": "List and download container templates.",
+      "categories": [
+        "proxmox-ct"
+      ],
+      "variants": [
+        {
+          "id": "pveam@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "pve-manager",
+          "syntax": "pveam parancs [kapcsolók]",
+          "syntax_en": "pveam command [options]",
+          "key_options": [
+            {
+              "flag": "update",
+              "hu": "Sablonlista frissítése (hálózat)",
+              "en": "Update template list (network)"
+            },
+            {
+              "flag": "available",
+              "hu": "Letölthető sablonok",
+              "en": "Available templates"
+            },
+            {
+              "flag": "download <tároló> <sablon>",
+              "hu": "Letöltés",
+              "en": "Download"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pveam available --section system",
+              "hu": "Rendszersablonok",
+              "en": "System templates",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "pveam download local debian-13-standard_13.1-1_amd64.tar.zst",
+              "hu": "Debian-sablon letöltése",
+              "en": "Download a Debian template",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pvesh",
+      "name": "pvesh",
+      "aliases": [],
+      "summary_hu": "A Proxmox REST API parancssorból.",
+      "summary_en": "The Proxmox REST API from the shell.",
+      "categories": [
+        "proxmox-cluster"
+      ],
+      "variants": [
+        {
+          "id": "pvesh@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "pve-manager",
+          "syntax": "pvesh get|create|set|delete útvonal [kapcsolók]",
+          "syntax_en": "pvesh get|create|set|delete path [options]",
+          "key_options": [
+            {
+              "flag": "get <út>",
+              "hu": "Lekérdezés",
+              "en": "Read"
+            },
+            {
+              "flag": "--output-format json",
+              "hu": "JSON kimenet",
+              "en": "JSON output"
+            },
+            {
+              "flag": "ls <út>",
+              "hu": "Alútvonalak",
+              "en": "Child paths"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pvesh get /cluster/resources --type vm --output-format json",
+              "hu": "Minden gép a fürtben JSON-ben",
+              "en": "Every guest in the cluster as JSON",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "pvesh get /nodes/$(hostname)/status",
+              "hu": "A csomópont állapota",
+              "en": "Node status",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pvecm",
+      "name": "pvecm",
+      "aliases": [],
+      "summary_hu": "Fürt (cluster) állapota és tagjai.",
+      "summary_en": "Cluster status and members.",
+      "categories": [
+        "proxmox-cluster"
+      ],
+      "variants": [
+        {
+          "id": "pvecm@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "pve-cluster",
+          "syntax": "pvecm parancs",
+          "syntax_en": "pvecm command",
+          "key_options": [
+            {
+              "flag": "status",
+              "hu": "Kvórum és állapot",
+              "en": "Quorum and status"
+            },
+            {
+              "flag": "nodes",
+              "hu": "Csomópontok",
+              "en": "Nodes"
+            },
+            {
+              "flag": "expected <n>",
+              "hu": "Elvárt szavazatok (vészhelyzet)",
+              "en": "Expected votes (emergency)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pvecm status",
+              "hu": "Kvórum, tagok",
+              "en": "Quorum, members",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ha-manager",
+      "name": "ha-manager",
+      "aliases": [],
+      "summary_hu": "Magas rendelkezésre állású erőforrások kezelése.",
+      "summary_en": "Manage high-availability resources.",
+      "categories": [
+        "proxmox-cluster"
+      ],
+      "variants": [
+        {
+          "id": "ha-manager@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "pve-ha-manager",
+          "syntax": "ha-manager parancs [kapcsolók]",
+          "syntax_en": "ha-manager command [options]",
+          "key_options": [
+            {
+              "flag": "status",
+              "hu": "HA-állapot",
+              "en": "HA status"
+            },
+            {
+              "flag": "add vm:<id>",
+              "hu": "Erőforrás felvétele",
+              "en": "Add a resource"
+            },
+            {
+              "flag": "migrate",
+              "hu": "Áthelyezés",
+              "en": "Migrate"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ha-manager status",
+              "hu": "HA-erőforrások állapota",
+              "en": "HA resource status",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pveversion",
+      "name": "pveversion",
+      "aliases": [],
+      "summary_hu": "Proxmox VE és fő csomagjainak verziója.",
+      "summary_en": "Proxmox VE and key package versions.",
+      "categories": [
+        "proxmox-cluster"
+      ],
+      "variants": [
+        {
+          "id": "pveversion@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "pve-manager",
+          "syntax": "pveversion [-v]",
+          "syntax_en": "pveversion [-v]",
+          "key_options": [
+            {
+              "flag": "-v",
+              "hu": "Minden fontos csomag",
+              "en": "All key packages"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pveversion -v",
+              "hu": "Verziók részletesen (hibabejelentéshez)",
+              "en": "Detailed versions (for bug reports)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pveperf",
+      "name": "pveperf",
+      "aliases": [],
+      "summary_hu": "Gyors teljesítménymérés (CPU, fsync/s, DNS).",
+      "summary_en": "Quick performance test (CPU, fsyncs/s, DNS).",
+      "categories": [
+        "proxmox-cluster"
+      ],
+      "variants": [
+        {
+          "id": "pveperf@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "pve-manager",
+          "syntax": "pveperf [út]",
+          "syntax_en": "pveperf [path]",
+          "key_options": [
+            {
+              "flag": "út",
+              "hu": "Mért fájlrendszer",
+              "en": "File system to test"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pveperf /var/lib/vz",
+              "hu": "Tároló fsync-sebessége",
+              "en": "Storage fsync rate",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pvesubscription",
+      "name": "pvesubscription",
+      "aliases": [],
+      "summary_hu": "Előfizetés állapota.",
+      "summary_en": "Subscription status.",
+      "categories": [
+        "proxmox-cluster"
+      ],
+      "variants": [
+        {
+          "id": "pvesubscription@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "pve-manager",
+          "syntax": "pvesubscription get|set|update",
+          "syntax_en": "pvesubscription get|set|update",
+          "key_options": [
+            {
+              "flag": "get",
+              "hu": "Állapot",
+              "en": "Status"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pvesubscription get",
+              "hu": "Előfizetés adatai",
+              "en": "Subscription details",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

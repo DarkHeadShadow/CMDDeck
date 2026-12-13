@@ -1,0 +1,13 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: CMDDeck
+
+Files: *
+Copyright: 2026 DarkHeadShadow
+License: MIT
+Comment: CMDDeck application and catalog. Full text: /usr/share/doc/cmddeck/LICENSE
+
+Files: opt/cmddeck/_internal/*
+Comment: Bundled Python runtime and libraries (Python Software Foundation License,
+ FastAPI/Starlette/Pydantic/Uvicorn: MIT/BSD). Imported tldr-pages content, if any,
+ is stored in the user's data directory under CC BY 4.0.
+ The bundled JetBrains Mono font is licensed under the SIL Open Font License 1.1.

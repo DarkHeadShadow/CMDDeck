@@ -1,0 +1,3564 @@
+{
+  "schema_version": 1,
+  "note": "Windows sheet, első kör: CMD és PowerShell vegyesen. Minden szöveg piszkozat, minden példa 'untested'. Az álnévvel ütköző programok (sc, curl, where) mindig .exe alakban szerepelnek.",
+  "tools": [
+    {
+      "id": "dir",
+      "name": "dir",
+      "aliases": [
+        "listázás",
+        "könyvtártartalom",
+        "mappa tartalma"
+      ],
+      "summary_hu": "Könyvtár tartalmának listázása (CMD).",
+      "summary_en": "Display a list of files and subdirectories.",
+      "categories": [
+        "windows-files",
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "dir@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "dir [meghajtó:][útvonal][fájlnév] [kapcsolók]",
+          "syntax_en": "dir [drive:][path][filename] [options]",
+          "key_options": [
+            {
+              "flag": "/a",
+              "hu": "Rejtett és rendszerfájlok is (pl. /a:h csak rejtett)",
+              "en": "Hidden and system files too (e.g. /a:h hidden only)"
+            },
+            {
+              "flag": "/s",
+              "hu": "Alkönyvtárakban is",
+              "en": "In subdirectories too"
+            },
+            {
+              "flag": "/b",
+              "hu": "Csak a nevek, fejléc nélkül",
+              "en": "Names only, no header"
+            },
+            {
+              "flag": "/o:d",
+              "hu": "Dátum szerinti rendezés (/o:-d fordítva)",
+              "en": "Sort by date (/o:-d reversed)"
+            },
+            {
+              "flag": "/q",
+              "hu": "A fájl tulajdonosát is kiírja",
+              "en": "Print the file owner too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "dir /a /o:-d",
+              "hu": "Minden fájl, a legújabb elöl",
+              "en": "Every file, newest first",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "dir C:\\Users\\*.pdf /s /b",
+              "hu": "PDF-fájlok teljes útvonallal, rekurzívan",
+              "en": "PDF files with full paths, recursively",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robocopy",
+      "name": "robocopy",
+      "aliases": [
+        "másolás",
+        "tükrözés",
+        "mentés",
+        "robust copy"
+      ],
+      "summary_hu": "Megbízható fájl- és könyvtármásolás, tükrözés, újrapróbálkozással.",
+      "summary_en": "Robust file copy.",
+      "categories": [
+        "windows-files",
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "robocopy@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "robocopy forrás cél [fájl…] [kapcsolók]",
+          "syntax_en": "robocopy source target [file…] [options]",
+          "key_options": [
+            {
+              "flag": "/e",
+              "hu": "Alkönyvtárak az üresekkel együtt",
+              "en": "Subdirectories including empty ones"
+            },
+            {
+              "flag": "/mir",
+              "hu": "Tükrözés: a célban a forrásban nem lévő fájlokat TÖRLI",
+              "en": "Mirror: DELETES files in the target that are not in the source"
+            },
+            {
+              "flag": "/l",
+              "hu": "Csak listáz, nem másol – próbafuttatás",
+              "en": "List only, do not copy – a dry run"
+            },
+            {
+              "flag": "/r:n /w:n",
+              "hu": "Újrapróbálkozások száma és várakozás másodpercben",
+              "en": "Number of retries and wait time in seconds"
+            },
+            {
+              "flag": "/log:file",
+              "hu": "Napló fájlba",
+              "en": "Log to a file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "robocopy C:\\Adat D:\\Mentes\\Adat /e /r:2 /w:5",
+              "hu": "Könyvtár másolása alkönyvtárakkal, rövid újrapróbálkozással",
+              "en": "Copy a directory with subdirectories, with a short retry",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "robocopy C:\\Adat D:\\Mentes\\Adat /mir /l",
+              "hu": "Tükrözés próbafuttatása: mit másolna és mit törölne",
+              "en": "Dry run of a mirror: what it would copy and delete",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "errors": "A robocopy kilépési kódja bitmaszk: 0 nem volt teendő, 1 másolt fájlokat, 2 extra fájlok a célban, 4 eltérések, 8 hibás másolás, 16 súlyos hiba. A 8 alatti érték nem hiba."
+          }
+        }
+      ]
+    },
+    {
+      "id": "findstr",
+      "name": "findstr",
+      "aliases": [
+        "szövegkeresés",
+        "grep"
+      ],
+      "summary_hu": "Szöveg keresése fájlokban (CMD).",
+      "summary_en": "Search for strings in files.",
+      "categories": [
+        "windows-files",
+        "windows-cmd-text"
+      ],
+      "variants": [
+        {
+          "id": "findstr@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "findstr [kapcsolók] minta [fájl…]",
+          "syntax_en": "findstr [options] pattern [file…]",
+          "key_options": [
+            {
+              "flag": "/i",
+              "hu": "Kis- és nagybetű nem számít",
+              "en": "Ignore case"
+            },
+            {
+              "flag": "/s",
+              "hu": "Alkönyvtárakban is keres",
+              "en": "Search subdirectories too"
+            },
+            {
+              "flag": "/n",
+              "hu": "Sorszámot is kiír",
+              "en": "Print line numbers too"
+            },
+            {
+              "flag": "/c:\"string\"",
+              "hu": "Pontos kifejezés szóközzel együtt",
+              "en": "Exact phrase including spaces"
+            },
+            {
+              "flag": "/r",
+              "hu": "Reguláris kifejezés (korlátozott)",
+              "en": "Regular expression (limited)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "findstr /s /i /n \"error\" *.log",
+              "hu": "Hibasorok a naplófájlokban, rekurzívan",
+              "en": "Error lines in log files, recursively",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "where",
+      "name": "where.exe",
+      "aliases": [
+        "program helye",
+        "which",
+        "útvonal"
+      ],
+      "summary_hu": "Program vagy fájl helyének keresése a PATH-on vagy egy könyvtárban.",
+      "summary_en": "Display the location of files that match a pattern.",
+      "categories": [
+        "windows-files"
+      ],
+      "variants": [
+        {
+          "id": "where@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "where.exe [/r könyvtár] minta…",
+          "syntax_en": "where.exe [/r directory] pattern…",
+          "key_options": [
+            {
+              "flag": "/r",
+              "hu": "Rekurzív keresés a megadott könyvtárban",
+              "en": "Recursive search in the given directory"
+            },
+            {
+              "flag": "/q",
+              "hu": "Csendes mód: csak kilépési kód",
+              "en": "Quiet mode: exit code only"
+            },
+            {
+              "flag": "/t",
+              "hu": "Méret és dátum is",
+              "en": "Size and date too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "where.exe python",
+              "hu": "Hol van a python a PATH-on (PowerShellben a 'where' a Where-Object álneve!)",
+              "en": "Where python is on the PATH (in PowerShell, 'where' is an alias of Where-Object!)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-childitem",
+      "name": "Get-ChildItem",
+      "aliases": [
+        "ls",
+        "dir",
+        "gci",
+        "listázás"
+      ],
+      "summary_hu": "Könyvtár tartalmának listázása PowerShellben (álnevek: ls, dir, gci).",
+      "summary_en": "Gets the items and child items in one or more specified locations.",
+      "categories": [
+        "windows-files"
+      ],
+      "variants": [
+        {
+          "id": "get-childitem@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Microsoft.PowerShell.Management",
+          "syntax": "Get-ChildItem [[-Path] <string[]>] [-Filter <string>] [-Recurse] [-Force]",
+          "key_options": [
+            {
+              "flag": "-Recurse",
+              "hu": "Alkönyvtárakban is",
+              "en": "In subdirectories too"
+            },
+            {
+              "flag": "-Filter",
+              "hu": "Gyors névszűrő, pl. *.log",
+              "en": "Quick name filter, e.g. *.log"
+            },
+            {
+              "flag": "-Force",
+              "hu": "Rejtett és rendszerfájlok is",
+              "en": "Hidden and system files too"
+            },
+            {
+              "flag": "-File, -Directory",
+              "hu": "Csak fájlok, illetve csak könyvtárak",
+              "en": "Files only or directories only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-ChildItem -Path C:\\Users -Filter *.pdf -Recurse -File",
+              "hu": "PDF-fájlok rekurzívan",
+              "en": "PDF files recursively",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Get-ChildItem -Force | Sort-Object LastWriteTime -Descending",
+              "hu": "Minden fájl, a legutóbb módosított elöl",
+              "en": "Every file, most recently modified first",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy-item",
+      "name": "Copy-Item",
+      "aliases": [
+        "cp",
+        "copy",
+        "másolás"
+      ],
+      "summary_hu": "Fájlok és könyvtárak másolása PowerShellben.",
+      "summary_en": "Copies an item from one location to another.",
+      "categories": [
+        "windows-files"
+      ],
+      "variants": [
+        {
+          "id": "copy-item@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Microsoft.PowerShell.Management",
+          "syntax": "Copy-Item [-Path] <string[]> [[-Destination] <string>] [-Recurse] [-Force] [-WhatIf]",
+          "key_options": [
+            {
+              "flag": "-Destination",
+              "hu": "Cél",
+              "en": "Destination"
+            },
+            {
+              "flag": "-Recurse",
+              "hu": "Könyvtár tartalmával együtt",
+              "en": "A directory with its contents"
+            },
+            {
+              "flag": "-Force",
+              "hu": "Írásvédett célt is felülír",
+              "en": "Overwrite read-only targets too"
+            },
+            {
+              "flag": "-WhatIf",
+              "hu": "Csak kiírja, mit tenne",
+              "en": "Only print what it would do"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Copy-Item -Path C:\\Adat -Destination D:\\Mentes -Recurse -WhatIf",
+              "hu": "Másolás próbafuttatása",
+              "en": "Dry run of a copy",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remove-item",
+      "name": "Remove-Item",
+      "aliases": [
+        "rm",
+        "del",
+        "törlés"
+      ],
+      "summary_hu": "Fájlok, könyvtárak, registry-kulcsok törlése PowerShellben.",
+      "summary_en": "Deletes the specified items.",
+      "categories": [
+        "windows-files"
+      ],
+      "variants": [
+        {
+          "id": "remove-item@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Microsoft.PowerShell.Management",
+          "syntax": "Remove-Item [-Path] <string[]> [-Recurse] [-Force] [-WhatIf] [-Confirm]",
+          "key_options": [
+            {
+              "flag": "-Recurse",
+              "hu": "Könyvtár teljes tartalmával",
+              "en": "A directory with all its contents"
+            },
+            {
+              "flag": "-Force",
+              "hu": "Rejtett és írásvédett elemek is",
+              "en": "Hidden and read-only items too"
+            },
+            {
+              "flag": "-WhatIf",
+              "hu": "Csak kiírja, mit törölne",
+              "en": "Only print what it would delete"
+            },
+            {
+              "flag": "-Confirm",
+              "hu": "Minden elemnél rákérdez",
+              "en": "Ask for every item"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Remove-Item -Path C:\\Temp\\regi -Recurse -WhatIf",
+              "hu": "Törlés próbafuttatása",
+              "en": "Dry run of a removal",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Remove-Item -Path C:\\Temp\\regi -Recurse -Confirm",
+              "hu": "Törlés elemenkénti megerősítéssel",
+              "en": "Remove, confirming each item",
+              "effects": [
+                "file_write",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-content",
+      "name": "Get-Content",
+      "aliases": [
+        "cat",
+        "type",
+        "gc",
+        "fájl kiírása",
+        "napló követése"
+      ],
+      "summary_hu": "Fájl tartalmának kiírása, igény szerint folyamatos követéssel.",
+      "summary_en": "Gets the content of the item at the specified location.",
+      "categories": [
+        "windows-files"
+      ],
+      "variants": [
+        {
+          "id": "get-content@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Microsoft.PowerShell.Management",
+          "syntax": "Get-Content [-Path] <string[]> [-TotalCount <long>] [-Tail <int>] [-Wait] [-Encoding <enc>]",
+          "key_options": [
+            {
+              "flag": "-Tail",
+              "hu": "Az utolsó n sor",
+              "en": "The last n lines"
+            },
+            {
+              "flag": "-TotalCount",
+              "hu": "Az első n sor",
+              "en": "The first n lines"
+            },
+            {
+              "flag": "-Wait",
+              "hu": "Folyamatos követés (mint a tail -f)",
+              "en": "Follow continuously (like tail -f)"
+            },
+            {
+              "flag": "-Encoding",
+              "hu": "Kódolás megadása, pl. utf8",
+              "en": "Set the encoding, e.g. utf8"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-Content -Path C:\\Windows\\Logs\\CBS\\CBS.log -Tail 50",
+              "hu": "A CBS-napló utolsó 50 sora",
+              "en": "The last 50 lines of the CBS log",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "select-string",
+      "name": "Select-String",
+      "aliases": [
+        "sls",
+        "grep",
+        "szövegkeresés"
+      ],
+      "summary_hu": "Szöveg keresése fájlokban vagy bemeneten reguláris kifejezéssel.",
+      "summary_en": "Finds text in strings and files.",
+      "categories": [
+        "windows-files",
+        "windows-usb"
+      ],
+      "variants": [
+        {
+          "id": "select-string@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Microsoft.PowerShell.Utility",
+          "syntax": "Select-String [-Pattern] <string[]> [-Path] <string[]> [-CaseSensitive] [-SimpleMatch] [-Context <int[]>]",
+          "key_options": [
+            {
+              "flag": "-Pattern",
+              "hu": "Keresett minta (reguláris kifejezés)",
+              "en": "Pattern to search (regular expression)"
+            },
+            {
+              "flag": "-SimpleMatch",
+              "hu": "Szó szerinti keresés, nem regex",
+              "en": "Literal search, not a regex"
+            },
+            {
+              "flag": "-CaseSensitive",
+              "hu": "Kis- és nagybetű-érzékeny (alapból nem az)",
+              "en": "Case-sensitive (not by default)"
+            },
+            {
+              "flag": "-Context",
+              "hu": "Ennyi sor a találat előtt és után",
+              "en": "This many lines before and after a match"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Select-String -Path *.log -Pattern 'error' -Context 1,2",
+              "hu": "Hibasorok környezettel",
+              "en": "Error lines with context",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Select-String -Path C:\\Windows\\INF\\setupapi.dev.log -Pattern \"USBSTOR\"",
+              "hu": "USB-tárolók első telepítésének ideje a setupapi naplóból",
+              "en": "First install time of USB storage devices from the setupapi log",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott.",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chkdsk",
+      "name": "chkdsk",
+      "aliases": [
+        "lemezellenőrzés",
+        "check disk",
+        "fájlrendszer javítás"
+      ],
+      "summary_hu": "Fájlrendszer ellenőrzése és javítása.",
+      "summary_en": "Checks a disk and displays a status report.",
+      "categories": [
+        "windows-disks",
+        "windows-cmd-disks"
+      ],
+      "variants": [
+        {
+          "id": "chkdsk@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "chkdsk [kötet:] [kapcsolók]",
+          "syntax_en": "chkdsk [volume:] [options]",
+          "key_options": [
+            {
+              "flag": "/scan",
+              "hu": "Online vizsgálat NTFS-en, javítás nélkül",
+              "en": "Online scan on NTFS, without repairs"
+            },
+            {
+              "flag": "/f",
+              "hu": "Hibák javítása (a kötetet zárolja, rendszerlemeznél újraindításkor fut)",
+              "en": "Fix errors (locks the volume; on the system disk it runs at restart)"
+            },
+            {
+              "flag": "/r",
+              "hu": "Hibás szektorok keresése és olvasható adat mentése (/f-et is tartalmaz, lassú)",
+              "en": "Find bad sectors and recover readable data (includes /f, slow)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "chkdsk C: /scan",
+              "hu": "Online ellenőrzés javítás nélkül (rendszergazdai konzol)",
+              "en": "Online check without repairs (administrator console)",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "chkdsk D: /f",
+              "hu": "D: kötet javítása",
+              "en": "Repair volume D:",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-disk",
+      "name": "Get-Disk",
+      "aliases": [
+        "lemezek",
+        "meghajtók",
+        "disk"
+      ],
+      "summary_hu": "Az operációs rendszer által látott lemezek lekérdezése.",
+      "summary_en": "Gets one or more disks visible to the operating system.",
+      "categories": [
+        "windows-disks"
+      ],
+      "variants": [
+        {
+          "id": "get-disk@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Storage",
+          "module_version": "2.0.0.0",
+          "syntax": "Get-Disk [[-Number] <uint32[]>] | [-FriendlyName <string[]>] [-SerialNumber <string[]>] | [-UniqueId <string[]>]",
+          "key_options": [
+            {
+              "flag": "-Number",
+              "hu": "Lemez sorszáma (a Lemezkezelőben is ez látszik)",
+              "en": "Disk number (as shown in Disk Management)"
+            },
+            {
+              "flag": "-FriendlyName",
+              "hu": "Lemez neve, helyettesítő karakterrel is (pl. *Samsung*)",
+              "en": "Disk name, wildcards allowed (e.g. *Samsung*)"
+            },
+            {
+              "flag": "-SerialNumber",
+              "hu": "Sorozatszám szerinti szűrés",
+              "en": "Filter by serial number"
+            },
+            {
+              "flag": "-UniqueId",
+              "hu": "Egyedi azonosító szerinti szűrés",
+              "en": "Filter by unique ID"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-Disk | Select-Object Number, FriendlyName, Size, SerialNumber, PartitionStyle",
+              "hu": "Lemezek fő adatai: sorszám, név, méret, sorozatszám, partíciós stílus",
+              "en": "Main disk data: number, name, size, serial number, partition style",
+              "expected_hu": "Lemezenként egy blokk vagy sor; a Size bájtban jelenik meg.",
+              "expected_en": "One block or line per disk; Size is shown in bytes.",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Get-Disk | Where-Object BusType -eq 'USB'",
+              "hu": "Csak az USB-n csatlakozó lemezek",
+              "en": "USB-attached disks only",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Get-Disk -Number 0 | Get-Partition",
+              "hu": "A 0. lemez partíciói",
+              "en": "Partitions of disk 0",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "overview": "A Get-Disk a Windows által látott fizikai és virtuális lemezeket listázza a Storage modulból: sorszám, név, sorozatszám, állapot, méret, partíciós stílus (GPT/MBR), busztípus. Csak olvas. Normál felhasználóként is fut, egyes mezők rendszergazdaként teljesebbek. Linux-megfelelője az lsblk; köteteket a Get-Volume, partíciókat a Get-Partition mutat.",
+            "outputs": "Alap táblázat: Number (sorszám), Friendly Name, Serial Number, HealthStatus (Healthy / Warning / Unhealthy), OperationalStatus (Online / Offline), Total Size (olvasható egységben), Partition Style (GPT, MBR, RAW – a RAW inicializálatlan lemez). Select-Object után a Size bájtban jelenik meg; olvasható alakhoz: @{n='GB';e={[math]::Round($_.Size/1GB,1)}}.",
+            "errors": "„No MSFT_Disk objects found”: nincs a szűrőnek megfelelő lemez (hibás -Number vagy -FriendlyName). „The term 'Get-Disk' is not recognized”: a Storage modul nem elérhető ebben a környezetben – ez „nincs ezen a gépen” állapot, nem azonos a hiányos súgóval. Friss Windowson a Get-Help Get-Disk -Full csak automatikus szintaxist ad, amíg nem futott Update-Help: ez az alapeset, nem hiba."
+          }
+        }
+      ]
+    },
+    {
+      "id": "get-volume",
+      "name": "Get-Volume",
+      "aliases": [
+        "kötetek",
+        "szabad hely",
+        "meghajtó betűjel"
+      ],
+      "summary_hu": "Kötetek (meghajtóbetűk) fájlrendszere, mérete és szabad helye.",
+      "summary_en": "Gets the specified Volume object, or all Volume objects.",
+      "categories": [
+        "windows-disks"
+      ],
+      "variants": [
+        {
+          "id": "get-volume@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Storage",
+          "syntax": "Get-Volume [[-DriveLetter] <char[]>] [-FileSystemLabel <string[]>]",
+          "key_options": [
+            {
+              "flag": "-DriveLetter",
+              "hu": "Meghajtóbetű, pl. C",
+              "en": "Drive letter, e.g. C"
+            },
+            {
+              "flag": "-FileSystemLabel",
+              "hu": "Kötetcímke szerint",
+              "en": "By volume label"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-Volume | Select-Object DriveLetter, FileSystem, Size, SizeRemaining",
+              "hu": "Kötetek mérete és szabad helye",
+              "en": "Volume sizes and free space",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-partition",
+      "name": "Get-Partition",
+      "aliases": [
+        "partíciók"
+      ],
+      "summary_hu": "Partíciók listázása lemezenként.",
+      "summary_en": "Returns a list of Partition objects.",
+      "categories": [
+        "windows-disks"
+      ],
+      "variants": [
+        {
+          "id": "get-partition@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Storage",
+          "syntax": "Get-Partition [[-DiskNumber] <uint32[]>] [[-PartitionNumber] <uint32[]>] | [-DriveLetter <char[]>]",
+          "key_options": [
+            {
+              "flag": "-DiskNumber",
+              "hu": "Csak ennek a lemeznek a partíciói",
+              "en": "Partitions of this disk only"
+            },
+            {
+              "flag": "-DriveLetter",
+              "hu": "Adott meghajtóbetűhöz tartozó partíció",
+              "en": "The partition of a given drive letter"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-Partition -DiskNumber 0",
+              "hu": "A 0. lemez partíciói",
+              "en": "Partitions of disk 0",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "systeminfo",
+      "name": "systeminfo",
+      "aliases": [
+        "rendszeradatok",
+        "telepítés ideje",
+        "frissítések"
+      ],
+      "summary_hu": "Rendszeradatok: Windows-verzió, telepítés ideje, frissítések, memória.",
+      "summary_en": "Displays detailed configuration information about a computer.",
+      "categories": [
+        "windows-system",
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "systeminfo@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "systeminfo [/s gép] [/fo {TABLE|LIST|CSV}] [/nh]",
+          "syntax_en": "systeminfo [/s host] [/fo {TABLE|LIST|CSV}] [/nh]",
+          "key_options": [
+            {
+              "flag": "/fo",
+              "hu": "Kimeneti formátum: TABLE, LIST, CSV",
+              "en": "Output format: TABLE, LIST, CSV"
+            },
+            {
+              "flag": "/nh",
+              "hu": "Fejléc nélkül (TABLE és CSV mellett)",
+              "en": "No header (with TABLE and CSV)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "systeminfo /fo list",
+              "hu": "Rendszeradatok listaként",
+              "en": "System data as a list",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tasklist",
+      "name": "tasklist",
+      "aliases": [
+        "folyamatok",
+        "processes",
+        "feladatlista"
+      ],
+      "summary_hu": "Futó folyamatok listája (CMD).",
+      "summary_en": "Displays a list of currently running processes.",
+      "categories": [
+        "windows-system",
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "tasklist@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "tasklist [/v] [/svc] [/fi szűrő] [/fo formátum]",
+          "syntax_en": "tasklist [/v] [/svc] [/fi filter] [/fo format]",
+          "key_options": [
+            {
+              "flag": "/v",
+              "hu": "Részletes: felhasználó, CPU-idő, ablakcím",
+              "en": "Verbose: user, CPU time, window title"
+            },
+            {
+              "flag": "/svc",
+              "hu": "A folyamatban futó szolgáltatások",
+              "en": "Services running in the process"
+            },
+            {
+              "flag": "/fi",
+              "hu": "Szűrő, pl. /fi \"imagename eq chrome.exe\"",
+              "en": "Filter, e.g. /fi \"imagename eq chrome.exe\""
+            },
+            {
+              "flag": "/fo csv",
+              "hu": "CSV-kimenet",
+              "en": "CSV output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "tasklist /svc",
+              "hu": "Folyamatok és a bennük futó szolgáltatások",
+              "en": "Processes and the services running in them",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taskkill",
+      "name": "taskkill",
+      "aliases": [
+        "folyamat leállítása",
+        "kill"
+      ],
+      "summary_hu": "Folyamat leállítása azonosító vagy név szerint (CMD).",
+      "summary_en": "Ends one or more tasks or processes.",
+      "categories": [
+        "windows-system",
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "taskkill@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "taskkill {/pid PID | /im név} [/f] [/t]",
+          "syntax_en": "taskkill {/pid PID | /im name} [/f] [/t]",
+          "key_options": [
+            {
+              "flag": "/pid",
+              "hu": "Folyamatazonosító",
+              "en": "Process ID"
+            },
+            {
+              "flag": "/im",
+              "hu": "Programnév, pl. notepad.exe",
+              "en": "Program name, e.g. notepad.exe"
+            },
+            {
+              "flag": "/f",
+              "hu": "Kényszerített leállítás – mentetlen adat elveszhet",
+              "en": "Forced stop – unsaved data may be lost"
+            },
+            {
+              "flag": "/t",
+              "hu": "A gyermekfolyamatokkal együtt",
+              "en": "Together with child processes"
+            }
+          ],
+          "examples": [
+            {
+              "command": "taskkill /im notepad.exe",
+              "hu": "Szabályos leállítás kérése név szerint",
+              "en": "Request a clean shutdown by name",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "taskkill /pid 4321 /f /t",
+              "hu": "Kényszerített leállítás a gyermekfolyamatokkal",
+              "en": "Forced stop including child processes",
+              "effects": [
+                "state_change",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc",
+      "name": "sc.exe",
+      "aliases": [
+        "szolgáltatás",
+        "service control"
+      ],
+      "summary_hu": "Szolgáltatások lekérdezése és vezérlése. PowerShellben mindig sc.exe-ként írd: a puszta sc a Set-Content álneve!",
+      "summary_en": "Service Control: communicates with the Service Control Manager.",
+      "categories": [
+        "windows-system"
+      ],
+      "variants": [
+        {
+          "id": "sc@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "sc.exe [\\\\gép] parancs [szolgáltatásnév] [beállítás= érték]",
+          "syntax_en": "sc.exe [\\\\host] command [service_name] [setting= value]",
+          "key_options": [
+            {
+              "flag": "query",
+              "hu": "Szolgáltatás állapota",
+              "en": "Service status"
+            },
+            {
+              "flag": "queryex",
+              "hu": "Bővített állapot, folyamatazonosítóval",
+              "en": "Extended status with process ID"
+            },
+            {
+              "flag": "qc",
+              "hu": "Beállítások: indítási mód, programútvonal, fiók",
+              "en": "Configuration: start type, program path, account"
+            },
+            {
+              "flag": "start, stop",
+              "hu": "Indítás, leállítás (rendszergazda)",
+              "en": "Start, stop (administrator)"
+            },
+            {
+              "flag": "config",
+              "hu": "Beállítás módosítása; az 'start=' után szóköz kell (rendszergazda)",
+              "en": "Change configuration; a space is required after 'start=' (administrator)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sc.exe query wuauserv",
+              "hu": "A Windows Update szolgáltatás állapota",
+              "en": "Status of the Windows Update service",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sc.exe qc Spooler",
+              "hu": "A nyomtatásisor-kezelő beállításai",
+              "en": "Print Spooler configuration",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sfc",
+      "name": "sfc",
+      "aliases": [
+        "rendszerfájl-ellenőrzés",
+        "system file checker",
+        "javítás"
+      ],
+      "summary_hu": "Védett rendszerfájlok ellenőrzése és javítása.",
+      "summary_en": "System File Checker.",
+      "categories": [
+        "windows-system",
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "sfc@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "sfc [/scannow] [/verifyonly] [/scanfile=fájl]",
+          "syntax_en": "sfc [/scannow] [/verifyonly] [/scanfile=file]",
+          "key_options": [
+            {
+              "flag": "/scannow",
+              "hu": "Ellenőrzés és javítás (rendszergazda)",
+              "en": "Check and repair (administrator)"
+            },
+            {
+              "flag": "/verifyonly",
+              "hu": "Csak ellenőrzés, javítás nélkül",
+              "en": "Check only, no repairs"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sfc /verifyonly",
+              "hu": "Rendszerfájlok ellenőrzése javítás nélkül (rendszergazdai konzol)",
+              "en": "Check system files without repairs (administrator console)",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sfc /scannow",
+              "hu": "Ellenőrzés és javítás",
+              "en": "Check and repair",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-process",
+      "name": "Get-Process",
+      "aliases": [
+        "ps",
+        "gps",
+        "folyamatok"
+      ],
+      "summary_hu": "Futó folyamatok lekérdezése PowerShellben.",
+      "summary_en": "Gets the processes that are running on the local computer.",
+      "categories": [
+        "windows-system"
+      ],
+      "variants": [
+        {
+          "id": "get-process@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Microsoft.PowerShell.Management",
+          "syntax": "Get-Process [[-Name] <string[]>] | -Id <int[]> [-IncludeUserName]",
+          "key_options": [
+            {
+              "flag": "-Name",
+              "hu": "Folyamatnév (kiterjesztés nélkül)",
+              "en": "Process name (without extension)"
+            },
+            {
+              "flag": "-Id",
+              "hu": "Folyamatazonosító",
+              "en": "Process ID"
+            },
+            {
+              "flag": "-IncludeUserName",
+              "hu": "A tulajdonos felhasználó (rendszergazda)",
+              "en": "The owning user (administrator)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10",
+              "hu": "A 10 legtöbb memóriát használó folyamat",
+              "en": "The 10 processes using the most memory",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stop-process",
+      "name": "Stop-Process",
+      "aliases": [
+        "kill",
+        "folyamat leállítása"
+      ],
+      "summary_hu": "Folyamat leállítása PowerShellben.",
+      "summary_en": "Stops one or more running processes.",
+      "categories": [
+        "windows-system"
+      ],
+      "variants": [
+        {
+          "id": "stop-process@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Microsoft.PowerShell.Management",
+          "syntax": "Stop-Process [-Id] <int[]> | -Name <string[]> [-Force] [-WhatIf]",
+          "key_options": [
+            {
+              "flag": "-Id",
+              "hu": "Folyamatazonosító",
+              "en": "Process ID"
+            },
+            {
+              "flag": "-Name",
+              "hu": "Folyamatnév",
+              "en": "Process name"
+            },
+            {
+              "flag": "-Force",
+              "hu": "Megerősítés nélkül, más felhasználó folyamatát is",
+              "en": "No confirmation, other users' processes too"
+            },
+            {
+              "flag": "-WhatIf",
+              "hu": "Csak kiírja, mit állítana le",
+              "en": "Only print what it would stop"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Stop-Process -Name notepad -WhatIf",
+              "hu": "Leállítás próbafuttatása",
+              "en": "Dry run of a stop",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Stop-Process -Id 4321",
+              "hu": "Folyamat leállítása azonosító szerint",
+              "en": "Stop a process by ID",
+              "effects": [
+                "state_change",
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-service",
+      "name": "Get-Service",
+      "aliases": [
+        "szolgáltatások",
+        "gsv"
+      ],
+      "summary_hu": "Szolgáltatások és állapotuk PowerShellben.",
+      "summary_en": "Gets the services on the computer.",
+      "categories": [
+        "windows-system"
+      ],
+      "variants": [
+        {
+          "id": "get-service@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Microsoft.PowerShell.Management",
+          "syntax": "Get-Service [[-Name] <string[]>] [-DisplayName <string[]>] [-DependentServices] [-RequiredServices]",
+          "key_options": [
+            {
+              "flag": "-Name",
+              "hu": "Szolgáltatásnév, helyettesítő karakterrel is",
+              "en": "Service name, wildcards allowed"
+            },
+            {
+              "flag": "-DisplayName",
+              "hu": "Megjelenített név szerint",
+              "en": "By display name"
+            },
+            {
+              "flag": "-DependentServices",
+              "hu": "Az ettől függő szolgáltatások",
+              "en": "Services that depend on it"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-Service | Where-Object Status -eq 'Running'",
+              "hu": "Futó szolgáltatások",
+              "en": "Running services",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wevtutil",
+      "name": "wevtutil",
+      "aliases": [
+        "eseménynapló",
+        "event log"
+      ],
+      "summary_hu": "Eseménynaplók listázása, lekérdezése és exportja (CMD).",
+      "summary_en": "Windows Events Command Line Utility.",
+      "categories": [
+        "windows-logs",
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "wevtutil@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "wevtutil parancs [argumentumok] [/kapcsolók]",
+          "syntax_en": "wevtutil command [arguments] [/options]",
+          "key_options": [
+            {
+              "flag": "el",
+              "hu": "Naplók listája",
+              "en": "List of logs"
+            },
+            {
+              "flag": "qe",
+              "hu": "Események lekérdezése egy naplóból",
+              "en": "Query events from a log"
+            },
+            {
+              "flag": "/c:n",
+              "hu": "Legfeljebb n esemény",
+              "en": "At most n events"
+            },
+            {
+              "flag": "/rd:true",
+              "hu": "Fordított sorrend: legújabb elöl",
+              "en": "Reverse order: newest first"
+            },
+            {
+              "flag": "/f:text",
+              "hu": "Szöveges kimenet XML helyett",
+              "en": "Text output instead of XML"
+            },
+            {
+              "flag": "epl",
+              "hu": "Napló exportja .evtx fájlba",
+              "en": "Export a log to an .evtx file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "wevtutil qe System /c:10 /rd:true /f:text",
+              "hu": "A rendszernapló 10 legutóbbi eseménye",
+              "en": "The 10 latest events of the System log",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-winevent",
+      "name": "Get-WinEvent",
+      "aliases": [
+        "eseménynapló",
+        "event log",
+        "napló"
+      ],
+      "summary_hu": "Eseménynaplók lekérdezése szűréssel PowerShellben.",
+      "summary_en": "Gets events from event logs.",
+      "categories": [
+        "windows-logs",
+        "windows-wifi",
+        "windows-usb"
+      ],
+      "variants": [
+        {
+          "id": "get-winevent@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "Microsoft.PowerShell.Diagnostics",
+          "syntax": "Get-WinEvent [-LogName] <string[]> [-MaxEvents <long>] | -FilterHashtable <hashtable[]> | -ListLog <string[]>",
+          "key_options": [
+            {
+              "flag": "-LogName",
+              "hu": "Napló neve, pl. System, Application",
+              "en": "Log name, e.g. System, Application"
+            },
+            {
+              "flag": "-MaxEvents",
+              "hu": "Legfeljebb ennyi esemény (legújabb elöl)",
+              "en": "At most this many events (newest first)"
+            },
+            {
+              "flag": "-FilterHashtable",
+              "hu": "Gyors szűrés, pl. @{LogName='System'; Level=2}",
+              "en": "Fast filter, e.g. @{LogName='System'; Level=2}"
+            },
+            {
+              "flag": "-ListLog",
+              "hu": "Elérhető naplók listája, pl. -ListLog *",
+              "en": "List of available logs, e.g. -ListLog *"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-WinEvent -FilterHashtable @{LogName='System'; Level=2} -MaxEvents 20",
+              "hu": "A rendszernapló 20 legutóbbi hibaeseménye",
+              "en": "The 20 latest error events of the System log",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Get-WinEvent -LogName \"Microsoft-Windows-WLAN-AutoConfig/Operational\" -MaxEvents 20",
+              "hu": "Wi-Fi-kapcsolódási események",
+              "en": "Wi-Fi connection events",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott.",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran."
+            },
+            {
+              "command": "Get-WinEvent -LogName \"Microsoft-Windows-Kernel-PnP/Configuration\" -MaxEvents 50",
+              "hu": "Eszközcsatlakoztatási (PnP) események",
+              "en": "Device connection (PnP) events",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott.",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ipconfig",
+      "name": "ipconfig",
+      "aliases": [
+        "ip cím",
+        "dns gyorsítótár",
+        "hálózati beállítások"
+      ],
+      "summary_hu": "Hálózati csatolók IP-beállításai, DNS-gyorsítótár kezelése.",
+      "summary_en": "Displays TCP/IP network configuration values.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "ipconfig@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "ipconfig [/all | /flushdns | /displaydns | /release | /renew]",
+          "key_options": [
+            {
+              "flag": "/all",
+              "hu": "Részletes adatok: MAC-cím, DHCP, DNS-szerverek",
+              "en": "Details: MAC address, DHCP, DNS servers"
+            },
+            {
+              "flag": "/flushdns",
+              "hu": "DNS-gyorsítótár ürítése",
+              "en": "Flush the DNS cache"
+            },
+            {
+              "flag": "/displaydns",
+              "hu": "DNS-gyorsítótár tartalma",
+              "en": "Contents of the DNS cache"
+            },
+            {
+              "flag": "/release, /renew",
+              "hu": "DHCP-cím elengedése és megújítása",
+              "en": "Release and renew the DHCP address"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ipconfig /all",
+              "hu": "Minden csatoló részletes beállítása",
+              "en": "Detailed settings of every interface",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "ipconfig /flushdns",
+              "hu": "DNS-gyorsítótár ürítése",
+              "en": "Flush the DNS cache",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tracert",
+      "name": "tracert",
+      "aliases": [
+        "útvonal",
+        "traceroute"
+      ],
+      "summary_hu": "A csomagok útvonalának követése a célig.",
+      "summary_en": "Determines the path taken to a destination.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "tracert@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "tracert [-d] [-h max_ugrás] [-w időkorlát] cél",
+          "syntax_en": "tracert [-d] [-h max_hops] [-w timeout] target",
+          "key_options": [
+            {
+              "flag": "-d",
+              "hu": "Név feloldás nélkül (gyorsabb)",
+              "en": "No name resolution (faster)"
+            },
+            {
+              "flag": "-h",
+              "hu": "Legfeljebb ennyi ugrás",
+              "en": "At most this many hops"
+            },
+            {
+              "flag": "-w",
+              "hu": "Várakozás ugrásonként ezredmásodpercben",
+              "en": "Wait per hop in milliseconds"
+            }
+          ],
+          "examples": [
+            {
+              "command": "tracert -d 8.8.8.8",
+              "hu": "Útvonal név feloldás nélkül",
+              "en": "Route without name resolution",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netstat",
+      "name": "netstat",
+      "aliases": [
+        "portok",
+        "kapcsolatok",
+        "ss"
+      ],
+      "summary_hu": "Hálózati kapcsolatok, figyelő portok és a hozzájuk tartozó folyamatok.",
+      "summary_en": "Displays active TCP connections and listening ports.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "netstat@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "netstat [-a] [-n] [-o] [-b] [-p protokoll]",
+          "syntax_en": "netstat [-a] [-n] [-o] [-b] [-p protocol]",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Minden kapcsolat és figyelő port",
+              "en": "Every connection and listening port"
+            },
+            {
+              "flag": "-n",
+              "hu": "Számok név feloldás nélkül",
+              "en": "Numbers without name resolution"
+            },
+            {
+              "flag": "-o",
+              "hu": "Folyamatazonosító (PID)",
+              "en": "Process ID (PID)"
+            },
+            {
+              "flag": "-b",
+              "hu": "A program neve (rendszergazda)",
+              "en": "Program name (administrator)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "netstat -ano",
+              "hu": "Minden kapcsolat PID-del",
+              "en": "Every connection with its PID",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "curl",
+      "name": "curl.exe",
+      "aliases": [
+        "http",
+        "letöltés",
+        "webkérés"
+      ],
+      "summary_hu": "HTTP(S)-kérés küldése. PowerShellben mindig curl.exe-ként írd: 5.1-ben a puszta curl az Invoke-WebRequest álneve!",
+      "summary_en": "Transfer data with URLs.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "curl@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "curl.exe [kapcsolók] URL",
+          "syntax_en": "curl.exe [options] URL",
+          "key_options": [
+            {
+              "flag": "-I, --head",
+              "hu": "Csak a válasz fejlécei",
+              "en": "Response headers only"
+            },
+            {
+              "flag": "-o, --output",
+              "hu": "Mentés fájlba",
+              "en": "Save to a file"
+            },
+            {
+              "flag": "-L, --location",
+              "hu": "Átirányítások követése",
+              "en": "Follow redirects"
+            },
+            {
+              "flag": "-s, --silent",
+              "hu": "Folyamatjelző nélkül",
+              "en": "No progress meter"
+            },
+            {
+              "flag": "-v, --verbose",
+              "hu": "Részletes kimenet (TLS, fejlécek)",
+              "en": "Verbose output (TLS, headers)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "curl.exe -I https://example.com",
+              "hu": "Weboldal válaszfejlécei",
+              "en": "Response headers of a web page",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "curl.exe -L -o telepito.exe https://example.com/telepito.exe",
+              "hu": "Fájl letöltése átirányítások követésével",
+              "en": "Download a file, following redirects",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-netconnection",
+      "name": "Test-NetConnection",
+      "aliases": [
+        "tnc",
+        "port teszt",
+        "elérhetőség"
+      ],
+      "summary_hu": "Elérhetőség és TCP-port vizsgálata PowerShellben.",
+      "summary_en": "Displays diagnostic information for a connection.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "test-netconnection@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "NetTCPIP",
+          "syntax": "Test-NetConnection [[-ComputerName] <string>] [-Port <int>] [-TraceRoute] [-InformationLevel <string>]",
+          "key_options": [
+            {
+              "flag": "-ComputerName",
+              "hu": "Célgép neve vagy IP-címe",
+              "en": "Target host name or IP address"
+            },
+            {
+              "flag": "-Port",
+              "hu": "TCP-port vizsgálata",
+              "en": "Test a TCP port"
+            },
+            {
+              "flag": "-TraceRoute",
+              "hu": "Útvonalkövetés",
+              "en": "Trace the route"
+            },
+            {
+              "flag": "-InformationLevel Quiet",
+              "hu": "Csak True/False eredmény",
+              "en": "True/False result only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Test-NetConnection -ComputerName 192.168.1.10 -Port 3389",
+              "hu": "Elérhető-e a távoli asztal portja",
+              "en": "Is the Remote Desktop port reachable",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-netipaddress",
+      "name": "Get-NetIPAddress",
+      "aliases": [
+        "ip cím",
+        "ip addr"
+      ],
+      "summary_hu": "IP-címek csatolónként PowerShellben.",
+      "summary_en": "Gets the IP address configuration.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-netipaddress@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "NetTCPIP",
+          "syntax": "Get-NetIPAddress [-AddressFamily {IPv4|IPv6}] [-InterfaceAlias <string[]>]",
+          "key_options": [
+            {
+              "flag": "-AddressFamily",
+              "hu": "IPv4 vagy IPv6",
+              "en": "IPv4 or IPv6"
+            },
+            {
+              "flag": "-InterfaceAlias",
+              "hu": "Csatolónév, pl. Wi-Fi, Ethernet",
+              "en": "Interface name, e.g. Wi-Fi, Ethernet"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-NetIPAddress -AddressFamily IPv4 | Select-Object InterfaceAlias, IPAddress, PrefixLength",
+              "hu": "IPv4-címek csatolónként",
+              "en": "IPv4 addresses per interface",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resolve-dnsname",
+      "name": "Resolve-DnsName",
+      "aliases": [
+        "dns",
+        "névfeloldás",
+        "nslookup",
+        "dig"
+      ],
+      "summary_hu": "DNS-lekérdezés PowerShellben.",
+      "summary_en": "Performs a DNS name query resolution.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "resolve-dnsname@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "module_name": "DnsClient",
+          "syntax": "Resolve-DnsName [-Name] <string> [[-Type] <RecordType>] [-Server <string[]>]",
+          "key_options": [
+            {
+              "flag": "-Type",
+              "hu": "Rekordtípus: A, AAAA, MX, TXT, NS…",
+              "en": "Record type: A, AAAA, MX, TXT, NS…"
+            },
+            {
+              "flag": "-Server",
+              "hu": "A lekérdezett DNS-szerver",
+              "en": "DNS server to query"
+            },
+            {
+              "flag": "-DnsOnly",
+              "hu": "Csak DNS, LLMNR és NetBIOS nélkül",
+              "en": "DNS only, without LLMNR and NetBIOS"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Resolve-DnsName example.com -Type MX",
+              "hu": "Levelezőszerverek egy domainhez",
+              "en": "Mail servers of a domain",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netsh-wlan",
+      "name": "netsh wlan",
+      "aliases": [
+        "wifi",
+        "wlan",
+        "jelszó"
+      ],
+      "summary_hu": "Wi-Fi-profilok, mentett jelszavak és kapcsolódási jelentés.",
+      "summary_en": "Wi-Fi profiles, saved passwords and the connection report.",
+      "categories": [
+        "windows-wifi",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "netsh-wlan@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "netsh wlan show profiles | show profile name=\"<SSID>\" [key=clear] | export profile … | show wlanreport",
+          "key_options": [
+            {
+              "flag": "show profiles",
+              "hu": "Mentett Wi-Fi-profilok listája",
+              "en": "List of saved Wi-Fi profiles"
+            },
+            {
+              "flag": "show profile name=",
+              "hu": "Egy profil részletei",
+              "en": "Details of a profile"
+            },
+            {
+              "flag": "key=clear",
+              "hu": "A mentett jelszó nyíltan (Key Content sor)",
+              "en": "The saved password in clear text (Key Content line)"
+            },
+            {
+              "flag": "export profile",
+              "hu": "Profilok exportja XML-be",
+              "en": "Export profiles to XML"
+            },
+            {
+              "flag": "show wlanreport",
+              "hu": "HTML-jelentés a kapcsolódási előzményekről",
+              "en": "HTML report of the connection history"
+            }
+          ],
+          "examples": [
+            {
+              "command": "netsh wlan show profiles",
+              "hu": "Mentett Wi-Fi-profilok",
+              "en": "Saved Wi-Fi profiles",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott (0-s kód).",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran (exit code 0)."
+            },
+            {
+              "command": "netsh wlan show profile name=\"<SSID>\" key=clear",
+              "hu": "Egy profil mentett jelszava (Key Content sor)",
+              "en": "Saved password of a profile (Key Content line)",
+              "effects": [
+                "sensitive"
+              ],
+              "forensic": "no_modify",
+              "expected_hu": "A „Security settings” blokkban a Key Content sor a jelszót nyíltan mutatja.",
+              "expected_en": "In the \"Security settings\" block the Key Content line shows the password in clear text.",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott; a Key Content sor emelt jog NÉLKÜL is megjelent a saját profilnál (a terv emelt jogot feltételezett).",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran; the Key Content line appeared WITHOUT elevation for the user's own profile (the plan assumed elevation)."
+            },
+            {
+              "command": "netsh wlan export profile key=clear folder=\"<mappa>\"",
+              "hu": "Minden profil exportja jelszóval együtt",
+              "en": "Export every profile including passwords",
+              "effects": [
+                "sensitive",
+                "file_write"
+              ],
+              "forensic": "may_modify",
+              "expected_hu": "Profilonként egy XML; a keyMaterial elem a jelszó. Nem futtattuk: jelszót ír fájlba.",
+              "expected_en": "One XML per profile; the keyMaterial element is the password. Not run: it writes passwords to a file."
+            },
+            {
+              "command": "netsh wlan show wlanreport",
+              "hu": "Wi-Fi-kapcsolódási jelentés (HTML)",
+              "en": "Wi-Fi connection report (HTML)",
+              "effects": [
+                "elevated",
+                "file_write"
+              ],
+              "forensic": "may_modify",
+              "expected_hu": "C:\\ProgramData\\Microsoft\\Windows\\WlanReport\\wlan-report-latest.html",
+              "expected_en": "C:\\ProgramData\\Microsoft\\Windows\\WlanReport\\wlan-report-latest.html",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: rendszergazdai jog nélkül 1-es kóddal kilép; emelt PowerShellből fut.",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: exits with code 1 without administrator rights; runs from an elevated PowerShell."
+            }
+          ],
+          "subcommand": "wlan",
+          "explanations": {
+            "overview": "A netsh wlan a Windows saját Wi-Fi-kezelője. A key=clear a mentett jelszót nyíltan írja ki – érzékeny adat, a kimenetet ne oszd meg. Újabb Windows 11 kiadásokon egyes parancsok helymeghatározási engedélyt kérhetnek (Beállítások → Adatvédelem → Hely)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "net-user",
+      "name": "net user",
+      "aliases": [
+        "felhasználó",
+        "jelszó"
+      ],
+      "summary_hu": "Helyi felhasználók listája, adatai és jelszavuk beállítása.",
+      "summary_en": "Local users: list, details and setting their passwords.",
+      "categories": [
+        "windows-accounts",
+        "windows-cmd-security"
+      ],
+      "variants": [
+        {
+          "id": "net-user@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "net user [név [* | jelszó]] [/add] [/delete] [/active:yes|no]",
+          "syntax_en": "net user [name [* | password]] [/add] [/delete] [/active:yes|no]",
+          "key_options": [
+            {
+              "flag": "username",
+              "hu": "Egy fiók részletei (utolsó bejelentkezés, jelszó lejárata)",
+              "en": "Details of an account (last logon, password expiry)"
+            },
+            {
+              "flag": "*",
+              "hu": "Új jelszó bekérése (nem jelenik meg a képernyőn)",
+              "en": "Prompt for a new password (not shown on screen)"
+            },
+            {
+              "flag": "/active:no",
+              "hu": "Fiók letiltása",
+              "en": "Disable an account"
+            },
+            {
+              "flag": "/add",
+              "hu": "Új fiók",
+              "en": "New account"
+            },
+            {
+              "flag": "/delete",
+              "hu": "Fiók törlése",
+              "en": "Delete an account"
+            }
+          ],
+          "examples": [
+            {
+              "command": "net user",
+              "hu": "Helyi fiókok listája",
+              "en": "List of local accounts",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott (0-s kód).",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran (exit code 0)."
+            },
+            {
+              "command": "net user <username> *",
+              "hu": "Jelszó módosítása (a saját vagy rendszergazdaként más fiókjáé)",
+              "en": "Change a password (your own, or another account's as administrator)",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify",
+              "expected_hu": "Kétszer kéri az új jelszót. Nem futtattuk: állapotot módosít.",
+              "expected_en": "Asks for the new password twice. Not run: it changes state."
+            }
+          ],
+          "subcommand": "user",
+          "explanations": {
+            "overview": "A net user /? helyett a net help user ad részletes súgót. Más fiók jelszavának kinyerése nem része a CMDDecknek."
+          }
+        }
+      ]
+    },
+    {
+      "id": "get-localuser",
+      "name": "Get-LocalUser",
+      "aliases": [
+        "felhasználó"
+      ],
+      "summary_hu": "Helyi felhasználói fiókok PowerShellben.",
+      "summary_en": "Local user accounts in PowerShell.",
+      "categories": [
+        "windows-accounts"
+      ],
+      "variants": [
+        {
+          "id": "get-localuser@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-LocalUser [[-Name] <string[]>] | [-SID <SecurityIdentifier[]>]",
+          "key_options": [
+            {
+              "flag": "-Name",
+              "hu": "Fióknév (helyettesítő karakterrel is)",
+              "en": "Account name (wildcards allowed)"
+            },
+            {
+              "flag": "-SID",
+              "hu": "Biztonsági azonosító szerint",
+              "en": "By security identifier"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-LocalUser | Select-Object Name, Enabled, LastLogon, PasswordLastSet",
+              "hu": "Fiókok, állapot, utolsó bejelentkezés, jelszócsere",
+              "en": "Accounts, state, last logon, password change",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott.",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran."
+            }
+          ],
+          "module_name": "Microsoft.PowerShell.LocalAccounts"
+        }
+      ]
+    },
+    {
+      "id": "net-accounts",
+      "name": "net accounts",
+      "aliases": [
+        "jelszóházirend"
+      ],
+      "summary_hu": "Helyi jelszó- és zárolási házirend.",
+      "summary_en": "Local password and lockout policy.",
+      "categories": [
+        "windows-accounts",
+        "windows-cmd-security"
+      ],
+      "variants": [
+        {
+          "id": "net-accounts@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "net accounts [/minpwlen:n] [/maxpwage:n] …",
+          "key_options": [
+            {
+              "flag": "/minpwlen:",
+              "hu": "Legkisebb jelszóhossz (módosít)",
+              "en": "Minimum password length (modifies)"
+            },
+            {
+              "flag": "/maxpwage:",
+              "hu": "Jelszó legnagyobb életkora napban (módosít)",
+              "en": "Maximum password age in days (modifies)"
+            },
+            {
+              "flag": "/uniquepw:",
+              "hu": "Megjegyzett korábbi jelszavak száma (módosít)",
+              "en": "Number of remembered previous passwords (modifies)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "net accounts",
+              "hu": "Jelszóházirend: hossz, lejárat, zárolási küszöb",
+              "en": "Password policy: length, expiry, lockout threshold",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott (0-s kód).",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran (exit code 0)."
+            }
+          ],
+          "subcommand": "accounts"
+        }
+      ]
+    },
+    {
+      "id": "cmdkey",
+      "name": "cmdkey",
+      "aliases": [
+        "hitelesítő adat"
+      ],
+      "summary_hu": "Mentett hitelesítő adatok (Hitelesítőadat-kezelő) listája – jelszó nélkül.",
+      "summary_en": "List saved credentials (Credential Manager) – without passwords.",
+      "categories": [
+        "windows-accounts",
+        "windows-cmd-security"
+      ],
+      "variants": [
+        {
+          "id": "cmdkey@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "cmdkey /list[:cél] | /add:cél /user:név /pass | /delete:cél",
+          "syntax_en": "cmdkey /list[:target] | /add:target /user:name /pass | /delete:target",
+          "key_options": [
+            {
+              "flag": "/list",
+              "hu": "Mentett hitelesítő adatok (jelszót nem mutat)",
+              "en": "Saved credentials (no passwords shown)"
+            },
+            {
+              "flag": "/delete:",
+              "hu": "Bejegyzés törlése (módosít)",
+              "en": "Delete an entry (modifies)"
+            },
+            {
+              "flag": "/add:",
+              "hu": "Új bejegyzés (módosít)",
+              "en": "New entry (modifies)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "cmdkey /list",
+              "hu": "Mentett célpontok és felhasználónevek",
+              "en": "Saved targets and user names",
+              "effects": [
+                "sensitive"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott (0-s kód); jelszót nem ír ki.",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran (exit code 0); prints no passwords."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-itemproperty",
+      "name": "Get-ItemProperty",
+      "aliases": [
+        "registry",
+        "usb"
+      ],
+      "summary_hu": "Registry-értékek olvasása (pl. csatlakoztatott USB-tárolók).",
+      "summary_en": "Read registry values (e.g. connected USB storage devices).",
+      "categories": [
+        "windows-usb"
+      ],
+      "variants": [
+        {
+          "id": "get-itemproperty@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-ItemProperty [-Path] <string[]> [[-Name] <string[]>]",
+          "key_options": [
+            {
+              "flag": "-Path",
+              "hu": "Registry-útvonal, helyettesítő karakterrel (HKLM:\\…)",
+              "en": "Registry path, wildcards allowed (HKLM:\\…)"
+            },
+            {
+              "flag": "-Name",
+              "hu": "Csak a megadott érték",
+              "en": "Only the given value"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Enum\\USBSTOR\\*\\*\" | Select-Object FriendlyName",
+              "hu": "Valaha csatlakoztatott USB-tárolók neve",
+              "en": "Names of every USB storage device ever connected",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott.",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran."
+            }
+          ],
+          "module_name": "Microsoft.PowerShell.Management"
+        }
+      ]
+    },
+    {
+      "id": "reg",
+      "name": "reg",
+      "aliases": [
+        "registry",
+        "usb"
+      ],
+      "summary_hu": "Registry lekérdezése és módosítása parancssorból.",
+      "summary_en": "Query and modify the registry from the command line.",
+      "categories": [
+        "windows-usb",
+        "windows-cmd-system"
+      ],
+      "variants": [
+        {
+          "id": "reg@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "reg query kulcs [/v név] [/s] | reg export kulcs fájl",
+          "syntax_en": "reg query key [/v name] [/s] | reg export key file",
+          "key_options": [
+            {
+              "flag": "query",
+              "hu": "Kulcs vagy érték lekérdezése",
+              "en": "Query a key or value"
+            },
+            {
+              "flag": "/s",
+              "hu": "Alkulcsok rekurzívan",
+              "en": "Subkeys recursively"
+            },
+            {
+              "flag": "/v",
+              "hu": "Adott érték",
+              "en": "A given value"
+            },
+            {
+              "flag": "export",
+              "hu": "Kulcs mentése .reg fájlba",
+              "en": "Save a key to a .reg file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "reg query HKLM\\SYSTEM\\CurrentControlSet\\Enum\\USBSTOR /s",
+              "hu": "USB-tárolók registry-bejegyzései",
+              "en": "Registry entries of USB storage devices",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott (0-s kód).",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran (exit code 0)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-pnpdevice",
+      "name": "Get-PnpDevice",
+      "aliases": [
+        "usb",
+        "eszköz"
+      ],
+      "summary_hu": "Plug and Play eszközök, a jelenleg nem csatlakoztatottakkal együtt.",
+      "summary_en": "Plug and Play devices, including those not currently connected.",
+      "categories": [
+        "windows-usb"
+      ],
+      "variants": [
+        {
+          "id": "get-pnpdevice@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-PnpDevice [-Class <string[]>] [-PresentOnly] [-FriendlyName <string[]>]",
+          "key_options": [
+            {
+              "flag": "-Class",
+              "hu": "Eszközosztály: USB, DiskDrive …",
+              "en": "Device class: USB, DiskDrive …"
+            },
+            {
+              "flag": "-PresentOnly",
+              "hu": "Csak a jelenleg csatlakoztatottak",
+              "en": "Currently connected only"
+            },
+            {
+              "flag": "-FriendlyName",
+              "hu": "Név szerint",
+              "en": "By name"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-PnpDevice -Class USB",
+              "hu": "USB-eszközök (Status: OK = csatlakoztatva, Unknown = korábban látott)",
+              "en": "USB devices (Status: OK = connected, Unknown = seen before)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott.",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran."
+            },
+            {
+              "command": "Get-PnpDevice -Class DiskDrive",
+              "hu": "Lemezmeghajtók, a korábban csatlakoztatott USB-tárolókkal",
+              "en": "Disk drives, including previously connected USB storage",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott.",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran."
+            }
+          ],
+          "module_name": "PnpDevice"
+        }
+      ]
+    },
+    {
+      "id": "get-filehash",
+      "name": "Get-FileHash",
+      "aliases": [
+        "hash"
+      ],
+      "summary_hu": "Fájl hash-értéke (alapból SHA-256).",
+      "summary_en": "File hash value (SHA-256 by default).",
+      "categories": [
+        "windows-files"
+      ],
+      "variants": [
+        {
+          "id": "get-filehash@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-FileHash [-Path] <string[]> [-Algorithm SHA256|SHA1|SHA384|SHA512|MD5]",
+          "key_options": [
+            {
+              "flag": "-Path",
+              "hu": "A vizsgált fájl",
+              "en": "File to examine"
+            },
+            {
+              "flag": "-Algorithm",
+              "hu": "Algoritmus (alapértelmezés: SHA256)",
+              "en": "Algorithm (default: SHA256)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-FileHash C:\\Bizonyitek\\kep.dd",
+              "hu": "SHA-256 a képfájlról",
+              "en": "SHA-256 of the image file",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott (notepad.exe-n).",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran (on notepad.exe)."
+            }
+          ],
+          "module_name": "Microsoft.PowerShell.Utility"
+        }
+      ]
+    },
+    {
+      "id": "certutil",
+      "name": "certutil",
+      "aliases": [
+        "hash"
+      ],
+      "summary_hu": "Tanúsítványkezelő; a -hashfile fájlhash-t számol.",
+      "summary_en": "Certificate utility; -hashfile computes a file hash.",
+      "categories": [
+        "windows-files",
+        "windows-cmd-files"
+      ],
+      "variants": [
+        {
+          "id": "certutil@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "certutil -hashfile fájl [MD5|SHA1|SHA256|SHA512]",
+          "syntax_en": "certutil -hashfile file [MD5|SHA1|SHA256|SHA512]",
+          "key_options": [
+            {
+              "flag": "-hashfile",
+              "hu": "Fájl hash-értéke",
+              "en": "File hash value"
+            },
+            {
+              "flag": "SHA256",
+              "hu": "Algoritmus (alapértelmezés: SHA1)",
+              "en": "Algorithm (default: SHA1)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "certutil -hashfile C:\\Bizonyitek\\kep.dd SHA256",
+              "hu": "SHA-256 CMD-ből",
+              "en": "SHA-256 from CMD",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "tested_hu": "Windows 11 (10.0.26300), 2026-12-12, normál felhasználó: lefutott (notepad.exe-n, 0-s kód).",
+              "tested_en": "Windows 11 (10.0.26300), 2026-12-12, standard user: ran (on notepad.exe, exit code 0)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-use",
+      "name": "net-use",
+      "aliases": [],
+      "summary_hu": "Hálózati meghajtók és megosztások csatlakoztatása.",
+      "summary_en": "Connect network drives and shares.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "net-use@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "net use [betű: \\\\gép\\megosztás] [/persistent:yes|no] [/delete]",
+          "syntax_en": "net use [letter: \\\\host\\share] [/persistent:yes|no] [/delete]",
+          "key_options": [
+            {
+              "flag": "(nincs)",
+              "hu": "Csatlakozott meghajtók",
+              "en": "Connected drives"
+            },
+            {
+              "flag": "/persistent:no",
+              "hu": "Nem marad meg újraindítás után",
+              "en": "Not kept after reboot"
+            },
+            {
+              "flag": "/delete",
+              "hu": "Leválasztás",
+              "en": "Disconnect"
+            }
+          ],
+          "examples": [
+            {
+              "command": "net use",
+              "hu": "Csatolt hálózati meghajtók",
+              "en": "Mapped network drives",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "net use Z: \\\\nas\\mentes /persistent:no",
+              "hu": "Megosztás csatolása Z:-re",
+              "en": "Map a share to Z:",
+              "effects": [
+                "network_send",
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "net use Z: /delete",
+              "hu": "Leválasztás",
+              "en": "Disconnect",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-share",
+      "name": "net-share",
+      "aliases": [],
+      "summary_hu": "A gép saját megosztásai.",
+      "summary_en": "This computer's own shares.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "net-share@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "net share [név[=mappa]] [/delete]",
+          "syntax_en": "net share [name[=folder]] [/delete]",
+          "key_options": [
+            {
+              "flag": "(nincs)",
+              "hu": "Megosztások listája",
+              "en": "List shares"
+            },
+            {
+              "flag": "név=<mappa> /grant:<ki>,read",
+              "hu": "Új megosztás (admin)",
+              "en": "New share (admin)"
+            },
+            {
+              "flag": "/delete",
+              "hu": "Megosztás megszüntetése",
+              "en": "Remove a share"
+            }
+          ],
+          "examples": [
+            {
+              "command": "net share",
+              "hu": "Megosztások (rejtett $ is)",
+              "en": "Shares (hidden $ too)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-view",
+      "name": "net-view",
+      "aliases": [],
+      "summary_hu": "Egy gép megosztásai a hálózaton.",
+      "summary_en": "A computer's shares on the network.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "net-view@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "net view \\\\gép [/all]",
+          "syntax_en": "net view \\\\host [/all]",
+          "key_options": [
+            {
+              "flag": "\\\\gép",
+              "hu": "Vizsgált gép",
+              "en": "Host to list"
+            },
+            {
+              "flag": "/all",
+              "hu": "Rejtett megosztások is",
+              "en": "Hidden shares too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "net view \\\\nas /all",
+              "hu": "A NAS megosztásai",
+              "en": "The NAS's shares",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "net-session",
+      "name": "net-session",
+      "aliases": [],
+      "summary_hu": "A géphez csatlakozott távoli munkamenetek (admin).",
+      "summary_en": "Remote sessions connected to this computer (admin).",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "net-session@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "net session [\\\\gép] [/delete]",
+          "syntax_en": "net session [\\\\host] [/delete]",
+          "key_options": [
+            {
+              "flag": "(nincs)",
+              "hu": "Munkamenetek",
+              "en": "Sessions"
+            },
+            {
+              "flag": "/delete",
+              "hu": "Bontás",
+              "en": "Disconnect"
+            }
+          ],
+          "examples": [
+            {
+              "command": "net session",
+              "hu": "Ki csatlakozik a megosztásokhoz",
+              "en": "Who is connected to the shares",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nbtstat",
+      "name": "nbtstat",
+      "aliases": [],
+      "summary_hu": "NetBIOS-nevek és -gyorstár.",
+      "summary_en": "NetBIOS names and cache.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "nbtstat@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "nbtstat [-n | -c | -A ip | -R]",
+          "syntax_en": "nbtstat [-n | -c | -A ip | -R]",
+          "key_options": [
+            {
+              "flag": "-n",
+              "hu": "Helyi NetBIOS-nevek",
+              "en": "Local NetBIOS names"
+            },
+            {
+              "flag": "-c",
+              "hu": "Névgyorstár",
+              "en": "Name cache"
+            },
+            {
+              "flag": "-A <ip>",
+              "hu": "Távoli gép névtáblája",
+              "en": "Remote name table"
+            },
+            {
+              "flag": "-R",
+              "hu": "Gyorstár újratöltése (admin)",
+              "en": "Reload cache (admin)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "nbtstat -n",
+              "hu": "Helyi nevek",
+              "en": "Local names",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "nbtstat -A 192.168.1.20",
+              "hu": "Egy gép NetBIOS-neve",
+              "en": "A host's NetBIOS name",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netsh-interface",
+      "name": "netsh-interface",
+      "aliases": [],
+      "summary_hu": "Csatolók IP-beállításai: kiírás, statikus cím, DNS.",
+      "summary_en": "Interface IP settings: show, static address, DNS.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "netsh-interface@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "netsh interface ip|ipv4 show|set …",
+          "syntax_en": "netsh interface ip|ipv4 show|set …",
+          "key_options": [
+            {
+              "flag": "ip show config",
+              "hu": "Minden csatoló beállítása",
+              "en": "Every interface's settings"
+            },
+            {
+              "flag": "ipv4 show interfaces",
+              "hu": "Csatolók és MTU",
+              "en": "Interfaces and MTU"
+            },
+            {
+              "flag": "ip set address <név> static …",
+              "hu": "Statikus cím (admin)",
+              "en": "Static address (admin)"
+            },
+            {
+              "flag": "ip set dns <név> dhcp",
+              "hu": "DNS vissza DHCP-re",
+              "en": "DNS back to DHCP"
+            }
+          ],
+          "examples": [
+            {
+              "command": "netsh interface ip show config",
+              "hu": "IP-, átjáró- és DNS-beállítások",
+              "en": "IP, gateway and DNS settings",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "netsh interface ip set address \"Ethernet\" static 192.168.1.50 255.255.255.0 192.168.1.1",
+              "hu": "Statikus cím beállítása",
+              "en": "Set a static address",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "netsh interface ip set address \"Ethernet\" dhcp",
+              "hu": "Vissza DHCP-re",
+              "en": "Back to DHCP",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netsh-advfirewall",
+      "name": "netsh-advfirewall",
+      "aliases": [],
+      "summary_hu": "Windows tűzfal: profilok, szabályok, mentés.",
+      "summary_en": "Windows Firewall: profiles, rules, export.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "netsh-advfirewall@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "netsh advfirewall show|firewall|export …",
+          "syntax_en": "netsh advfirewall show|firewall|export …",
+          "key_options": [
+            {
+              "flag": "show allprofiles",
+              "hu": "Profilok állapota",
+              "en": "Profile status"
+            },
+            {
+              "flag": "firewall show rule name=all",
+              "hu": "Minden szabály",
+              "en": "All rules"
+            },
+            {
+              "flag": "export <fájl>",
+              "hu": "Mentés (admin)",
+              "en": "Export (admin)"
+            },
+            {
+              "flag": "firewall add rule …",
+              "hu": "Új szabály (admin)",
+              "en": "New rule (admin)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "netsh advfirewall show allprofiles state",
+              "hu": "Be van-e kapcsolva a tűzfal",
+              "en": "Is the firewall on",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "netsh advfirewall export C:\\Mentes\\tuzfal.wfw",
+              "hu": "Szabályok mentése",
+              "en": "Export the rules",
+              "effects": [
+                "read",
+                "file_write",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "netsh advfirewall firewall add rule name=\"CMDDeck teszt\" dir=in action=allow protocol=TCP localport=8080",
+              "hu": "Bejövő port engedélyezése",
+              "en": "Allow an inbound port",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netsh-winhttp",
+      "name": "netsh-winhttp",
+      "aliases": [],
+      "summary_hu": "A rendszerszintű (WinHTTP) proxybeállítás.",
+      "summary_en": "The system-wide (WinHTTP) proxy setting.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "netsh-winhttp@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "netsh winhttp show|set|reset proxy",
+          "syntax_en": "netsh winhttp show|set|reset proxy",
+          "key_options": [
+            {
+              "flag": "show proxy",
+              "hu": "Aktuális proxy",
+              "en": "Current proxy"
+            },
+            {
+              "flag": "reset proxy",
+              "hu": "Proxy törlése (admin)",
+              "en": "Clear proxy (admin)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "netsh winhttp show proxy",
+              "hu": "Van-e rendszerproxy",
+              "en": "Is there a system proxy",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w32tm",
+      "name": "w32tm",
+      "aliases": [],
+      "summary_hu": "Időszinkronizálás állapota és kényszerítése.",
+      "summary_en": "Time synchronisation status and resync.",
+      "categories": [
+        "windows-network",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "w32tm@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "w32tm /query … | /resync",
+          "syntax_en": "w32tm /query … | /resync",
+          "key_options": [
+            {
+              "flag": "/query /status",
+              "hu": "Szinkron állapota",
+              "en": "Sync status"
+            },
+            {
+              "flag": "/query /peers",
+              "hu": "Időforrások",
+              "en": "Time sources"
+            },
+            {
+              "flag": "/resync",
+              "hu": "Szinkronizálás most (admin)",
+              "en": "Resync now (admin)"
+            },
+            {
+              "flag": "/stripchart /computer:<gép>",
+              "hu": "Eltérés mérése",
+              "en": "Measure offset"
+            }
+          ],
+          "examples": [
+            {
+              "command": "w32tm /query /status",
+              "hu": "Utolsó szinkron, forrás",
+              "en": "Last sync, source",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "w32tm /stripchart /computer:time.windows.com /samples:3",
+              "hu": "Óraeltérés mérése",
+              "en": "Measure clock offset",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-netadapter",
+      "name": "Get-NetAdapter",
+      "aliases": [],
+      "summary_hu": "Hálózati csatolók állapota, sebessége, MAC-címe.",
+      "summary_en": "Network adapters' status, speed, MAC.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-netadapter@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-NetAdapter [-Name név] [-Physical]",
+          "syntax_en": "Get-NetAdapter [-Name name] [-Physical]",
+          "key_options": [
+            {
+              "flag": "-Physical",
+              "hu": "Csak fizikai csatolók",
+              "en": "Physical adapters only"
+            },
+            {
+              "flag": "-Name <név>",
+              "hu": "Adott csatoló",
+              "en": "A given adapter"
+            },
+            {
+              "flag": "| Format-List *",
+              "hu": "Minden tulajdonság",
+              "en": "All properties"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-NetAdapter -Physical | Select-Object Name, Status, LinkSpeed, MacAddress",
+              "hu": "Fizikai csatolók összefoglalója",
+              "en": "Physical adapter summary",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-nettcpconnection",
+      "name": "Get-NetTCPConnection",
+      "aliases": [],
+      "summary_hu": "TCP-kapcsolatok és figyelő portok, folyamattal.",
+      "summary_en": "TCP connections and listening ports, with process.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-nettcpconnection@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-NetTCPConnection [-State állapot] [-LocalPort port]",
+          "syntax_en": "Get-NetTCPConnection [-State state] [-LocalPort port]",
+          "key_options": [
+            {
+              "flag": "-State Listen|Established",
+              "hu": "Állapot szerint",
+              "en": "By state"
+            },
+            {
+              "flag": "-LocalPort <port>",
+              "hu": "Helyi port",
+              "en": "Local port"
+            },
+            {
+              "flag": "OwningProcess",
+              "hu": "Tulajdonos folyamat azonosítója",
+              "en": "Owning process id"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-NetTCPConnection -State Listen | Sort-Object LocalPort | Select-Object LocalAddress, LocalPort, OwningProcess",
+              "hu": "Figyelő portok és folyamataik",
+              "en": "Listening ports and their processes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Get-NetTCPConnection -State Established | Select-Object RemoteAddress, RemotePort, @{n='Folyamat';e={(Get-Process -Id $_.OwningProcess).Name}}",
+              "hu": "Kifelé menő kapcsolatok programnévvel",
+              "en": "Outbound connections with program name",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-netudpendpoint",
+      "name": "Get-NetUDPEndpoint",
+      "aliases": [],
+      "summary_hu": "Nyitott UDP-végpontok.",
+      "summary_en": "Open UDP endpoints.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-netudpendpoint@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-NetUDPEndpoint [-LocalPort port]",
+          "syntax_en": "Get-NetUDPEndpoint [-LocalPort port]",
+          "key_options": [
+            {
+              "flag": "-LocalPort <port>",
+              "hu": "Helyi port",
+              "en": "Local port"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-NetUDPEndpoint | Select-Object LocalAddress, LocalPort, OwningProcess",
+              "hu": "UDP-végpontok folyamattal",
+              "en": "UDP endpoints with process",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-netroute",
+      "name": "Get-NetRoute",
+      "aliases": [],
+      "summary_hu": "Útválasztási tábla.",
+      "summary_en": "Routing table.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-netroute@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-NetRoute [-AddressFamily IPv4] [-DestinationPrefix előtag]",
+          "syntax_en": "Get-NetRoute [-AddressFamily IPv4] [-DestinationPrefix prefix]",
+          "key_options": [
+            {
+              "flag": "-AddressFamily IPv4|IPv6",
+              "hu": "Címcsalád",
+              "en": "Address family"
+            },
+            {
+              "flag": "-DestinationPrefix 0.0.0.0/0",
+              "hu": "Alapértelmezett útvonal",
+              "en": "Default route"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-NetRoute -DestinationPrefix 0.0.0.0/0",
+              "hu": "Alapértelmezett átjáró(k)",
+              "en": "Default gateway(s)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-netneighbor",
+      "name": "Get-NetNeighbor",
+      "aliases": [],
+      "summary_hu": "Szomszédtábla (ARP / IPv6 ND).",
+      "summary_en": "Neighbour table (ARP / IPv6 ND).",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-netneighbor@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-NetNeighbor [-AddressFamily IPv4] [-State állapot]",
+          "syntax_en": "Get-NetNeighbor [-AddressFamily IPv4] [-State state]",
+          "key_options": [
+            {
+              "flag": "-AddressFamily IPv4",
+              "hu": "Csak IPv4",
+              "en": "IPv4 only"
+            },
+            {
+              "flag": "-State Reachable",
+              "hu": "Elérhetők",
+              "en": "Reachable"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-NetNeighbor -AddressFamily IPv4 -State Reachable,Stale",
+              "hu": "Helyi hálózat gépei MAC-címmel",
+              "en": "Local hosts with MAC",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-dnsclientcache",
+      "name": "Get-DnsClientCache",
+      "aliases": [],
+      "summary_hu": "DNS-gyorstár tartalma; törlése: Clear-DnsClientCache.",
+      "summary_en": "DNS cache contents; clear with Clear-DnsClientCache.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-dnsclientcache@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-DnsClientCache [-Entry név] | Clear-DnsClientCache",
+          "syntax_en": "Get-DnsClientCache [-Entry name] | Clear-DnsClientCache",
+          "key_options": [
+            {
+              "flag": "-Entry <név>",
+              "hu": "Adott bejegyzés",
+              "en": "Given entry"
+            },
+            {
+              "flag": "Clear-DnsClientCache",
+              "hu": "Gyorstár ürítése (admin)",
+              "en": "Clear the cache (admin)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-DnsClientCache | Select-Object Entry, Data -First 30",
+              "hu": "Mostanában feloldott nevek (forenzikus nyom)",
+              "en": "Recently resolved names (forensic trace)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Clear-DnsClientCache",
+              "hu": "Gyorstár ürítése",
+              "en": "Clear the cache",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-dnsclientserveraddress",
+      "name": "Get-DnsClientServerAddress",
+      "aliases": [],
+      "summary_hu": "Csatolónként beállított DNS-szerverek; módosítás: Set-DnsClientServerAddress.",
+      "summary_en": "DNS servers per adapter; change with Set-DnsClientServerAddress.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-dnsclientserveraddress@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-DnsClientServerAddress [-AddressFamily IPv4]",
+          "syntax_en": "Get-DnsClientServerAddress [-AddressFamily IPv4]",
+          "key_options": [
+            {
+              "flag": "-AddressFamily IPv4",
+              "hu": "Csak IPv4",
+              "en": "IPv4 only"
+            },
+            {
+              "flag": "Set-DnsClientServerAddress -InterfaceAlias <név> -ServerAddresses …",
+              "hu": "DNS beállítása (admin)",
+              "en": "Set DNS (admin)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-DnsClientServerAddress -AddressFamily IPv4",
+              "hu": "DNS-szerverek csatolónként",
+              "en": "DNS servers per adapter",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Set-DnsClientServerAddress -InterfaceAlias Ethernet -ServerAddresses 1.1.1.1,9.9.9.9",
+              "hu": "DNS-szerverek beállítása",
+              "en": "Set DNS servers",
+              "effects": [
+                "state_change",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test-connection",
+      "name": "Test-Connection",
+      "aliases": [],
+      "summary_hu": "Ping PowerShellből, objektumkimenettel.",
+      "summary_en": "Ping from PowerShell with object output.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "test-connection@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Test-Connection cél [-Count n] [-TcpPort port] [-Traceroute]",
+          "syntax_en": "Test-Connection target [-Count n] [-TcpPort port] [-Traceroute]",
+          "key_options": [
+            {
+              "flag": "-Count <n>",
+              "hu": "Próbák száma",
+              "en": "Number of probes"
+            },
+            {
+              "flag": "-TcpPort <port>",
+              "hu": "TCP-port próbája (PS 7)",
+              "en": "TCP port probe (PS 7)"
+            },
+            {
+              "flag": "-Traceroute",
+              "hu": "Útvonal (PS 7)",
+              "en": "Route (PS 7)"
+            },
+            {
+              "flag": "-Quiet",
+              "hu": "Csak igaz/hamis",
+              "en": "True/false only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Test-Connection 192.168.1.1 -Count 4",
+              "hu": "Átjáró elérhetősége",
+              "en": "Gateway reachability",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Test-Connection nas -TcpPort 445",
+              "hu": "Nyitva-e az SMB-port (PS 7)",
+              "en": "Is the SMB port open (PS 7)",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-netfirewallrule",
+      "name": "Get-NetFirewallRule",
+      "aliases": [],
+      "summary_hu": "Tűzfalszabályok; portadat: Get-NetFirewallPortFilter.",
+      "summary_en": "Firewall rules; ports via Get-NetFirewallPortFilter.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-netfirewallrule@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-NetFirewallRule [-Enabled True] [-Direction Inbound] [-DisplayName minta]",
+          "syntax_en": "Get-NetFirewallRule [-Enabled True] [-Direction Inbound] [-DisplayName pattern]",
+          "key_options": [
+            {
+              "flag": "-Enabled True",
+              "hu": "Csak aktívak",
+              "en": "Enabled only"
+            },
+            {
+              "flag": "-Direction Inbound",
+              "hu": "Bejövő",
+              "en": "Inbound"
+            },
+            {
+              "flag": "-Action Allow",
+              "hu": "Engedélyező",
+              "en": "Allow rules"
+            },
+            {
+              "flag": "| Get-NetFirewallPortFilter",
+              "hu": "Portok",
+              "en": "Ports"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-NetFirewallRule -Enabled True -Direction Inbound -Action Allow | Select-Object DisplayName, Profile",
+              "hu": "Aktív bejövő engedélyek",
+              "en": "Active inbound allow rules",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-netfirewallprofile",
+      "name": "Get-NetFirewallProfile",
+      "aliases": [],
+      "summary_hu": "Tűzfalprofilok (Domain, Private, Public) állapota.",
+      "summary_en": "Firewall profiles (Domain, Private, Public) status.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-netfirewallprofile@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-NetFirewallProfile [-Name profil]",
+          "syntax_en": "Get-NetFirewallProfile [-Name profile]",
+          "key_options": [
+            {
+              "flag": "-Name Public",
+              "hu": "Adott profil",
+              "en": "Given profile"
+            },
+            {
+              "flag": "Set-NetFirewallProfile -Enabled",
+              "hu": "Be/ki (admin)",
+              "en": "On/off (admin)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction",
+              "hu": "Profilok és alapművelet",
+              "en": "Profiles and default action",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-netconnectionprofile",
+      "name": "Get-NetConnectionProfile",
+      "aliases": [],
+      "summary_hu": "Hálózati profil (nyilvános/magán) csatolónként.",
+      "summary_en": "Network profile (public/private) per adapter.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-netconnectionprofile@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Private",
+          "syntax_en": "Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Private",
+          "key_options": [
+            {
+              "flag": "-NetworkCategory Private|Public",
+              "hu": "Profil módosítása (admin)",
+              "en": "Change profile (admin)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-NetConnectionProfile",
+              "hu": "Nyilvános vagy magánhálózat",
+              "en": "Public or private network",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-smbshare",
+      "name": "Get-SmbShare",
+      "aliases": [],
+      "summary_hu": "SMB-megosztások; kapcsolatok: Get-SmbConnection, Get-SmbSession.",
+      "summary_en": "SMB shares; connections via Get-SmbConnection, Get-SmbSession.",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "get-smbshare@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Get-SmbShare | Get-SmbConnection | Get-SmbSession",
+          "syntax_en": "Get-SmbShare | Get-SmbConnection | Get-SmbSession",
+          "key_options": [
+            {
+              "flag": "Get-SmbConnection",
+              "hu": "Kimenő SMB-kapcsolatok",
+              "en": "Outgoing SMB connections"
+            },
+            {
+              "flag": "Get-SmbSession",
+              "hu": "Bejövő munkamenetek (admin)",
+              "en": "Incoming sessions (admin)"
+            },
+            {
+              "flag": "Get-SmbShareAccess -Name <m>",
+              "hu": "Megosztás jogai",
+              "en": "Share permissions"
+            }
+          ],
+          "examples": [
+            {
+              "command": "Get-SmbShare",
+              "hu": "Megosztások",
+              "en": "Shares",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Get-SmbConnection | Select-Object ServerName, ShareName, Dialect",
+              "hu": "Kapcsolatok és SMB-verzió",
+              "en": "Connections and SMB dialect",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invoke-webrequest",
+      "name": "Invoke-WebRequest",
+      "aliases": [],
+      "summary_hu": "HTTP-kérés PowerShellből (letöltés, fejlécek).",
+      "summary_en": "HTTP request from PowerShell (download, headers).",
+      "categories": [
+        "windows-network"
+      ],
+      "variants": [
+        {
+          "id": "invoke-webrequest@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "Invoke-WebRequest -Uri URL [-Method m] [-OutFile fájl]",
+          "syntax_en": "Invoke-WebRequest -Uri URL [-Method m] [-OutFile file]",
+          "key_options": [
+            {
+              "flag": "-OutFile <fájl>",
+              "hu": "Mentés fájlba",
+              "en": "Save to a file"
+            },
+            {
+              "flag": "-Method Head",
+              "hu": "Csak fejlécek",
+              "en": "Headers only"
+            },
+            {
+              "flag": "-UseBasicParsing",
+              "hu": "HTML-elemzés nélkül (PS 5.1)",
+              "en": "No HTML parsing (PS 5.1)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "(Invoke-WebRequest -Uri https://example.com -Method Head).Headers",
+              "hu": "Válaszfejlécek",
+              "en": "Response headers",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "Invoke-WebRequest -Uri https://example.com/fajl.zip -OutFile fajl.zip",
+              "hu": "Letöltés",
+              "en": "Download",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

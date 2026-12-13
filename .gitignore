@@ -1,0 +1,15 @@
+# Felhasználói adatbázis, helyi konfiguráció, gépspecifikus súgómentés (terv 9. fejezet)
+*.sqlite3
+instance.json
+local-captures/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+
+# Build-kimenetek (a kiadott telepítők GitHub Release-be valók, nem a repóba)
+build/
+dist/

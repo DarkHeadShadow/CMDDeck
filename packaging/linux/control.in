@@ -1,0 +1,12 @@
+Package: cmddeck
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: @ARCH@
+Depends: libc6 (>= @GLIBC@)
+Installed-Size: @SIZE@
+Maintainer: CMDDeck <noreply@localhost>
+Description: Offline Linux and Windows command reference (Hungarian/English)
+ CMDDeck is an offline command reference and administrator knowledge base.
+ It runs a local web interface on 127.0.0.1 only, never executes user
+ commands and needs no network. Data: ~/.local/share/cmddeck.

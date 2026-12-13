@@ -1,0 +1,1651 @@
+{
+  "schema_version": 1,
+  "note": "Docker CLI (M8). NEM FUTOTT: ezen a gépen és a WSL-ben nincs Docker.",
+  "tools": [
+    {
+      "id": "docker-ps",
+      "name": "docker ps",
+      "aliases": [],
+      "summary_hu": "Futó (és leállt) konténerek listája.",
+      "summary_en": "List running (and stopped) containers.",
+      "categories": [
+        "docker-containers"
+      ],
+      "variants": [
+        {
+          "id": "docker-ps@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker ps [kapcsolók]",
+          "syntax_en": "docker ps [options]",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Leálltak is",
+              "en": "Stopped ones too"
+            },
+            {
+              "flag": "--format '{{.Names}}\\t{{.Status}}'",
+              "hu": "Saját formátum",
+              "en": "Custom format"
+            },
+            {
+              "flag": "-q",
+              "hu": "Csak azonosítók",
+              "en": "IDs only"
+            },
+            {
+              "flag": "--filter <feltétel>",
+              "hu": "Szűrés",
+              "en": "Filter"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker ps -a",
+              "hu": "Minden konténer",
+              "en": "All containers",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker ps --filter status=exited",
+              "hu": "Leállt konténerek",
+              "en": "Exited containers",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-ps@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker ps [kapcsolók]",
+          "syntax_en": "docker ps [options]",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Leálltak is",
+              "en": "Stopped ones too"
+            },
+            {
+              "flag": "--format '{{.Names}}\\t{{.Status}}'",
+              "hu": "Saját formátum",
+              "en": "Custom format"
+            },
+            {
+              "flag": "-q",
+              "hu": "Csak azonosítók",
+              "en": "IDs only"
+            },
+            {
+              "flag": "--filter <feltétel>",
+              "hu": "Szűrés",
+              "en": "Filter"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker ps -a",
+              "hu": "Minden konténer",
+              "en": "All containers",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker ps --filter status=exited",
+              "hu": "Leállt konténerek",
+              "en": "Exited containers",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-run",
+      "name": "docker run",
+      "aliases": [],
+      "summary_hu": "Új konténer indítása egy képből.",
+      "summary_en": "Start a new container from an image.",
+      "categories": [
+        "docker-containers"
+      ],
+      "variants": [
+        {
+          "id": "docker-run@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker run [kapcsolók] kép [parancs]",
+          "syntax_en": "docker run [options] image [command]",
+          "key_options": [
+            {
+              "flag": "-d",
+              "hu": "Háttérben",
+              "en": "Detached"
+            },
+            {
+              "flag": "--name <név>",
+              "hu": "Konténernév",
+              "en": "Container name"
+            },
+            {
+              "flag": "-p <gép>:<konténer>",
+              "hu": "Portleképezés",
+              "en": "Port mapping"
+            },
+            {
+              "flag": "-v <forrás>:<cél>",
+              "hu": "Kötet csatolása",
+              "en": "Mount a volume"
+            },
+            {
+              "flag": "--rm",
+              "hu": "Kilépéskor törli",
+              "en": "Remove on exit"
+            },
+            {
+              "flag": "-e <VÁLTOZÓ=érték>",
+              "hu": "Környezeti változó",
+              "en": "Environment variable"
+            },
+            {
+              "flag": "--restart unless-stopped",
+              "hu": "Újraindítási szabály",
+              "en": "Restart policy"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker run --rm -it debian:13 bash",
+              "hu": "Ideiglenes Debian-konténer",
+              "en": "Throwaway Debian container",
+              "effects": [
+                "network_send",
+                "state_change"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker run -d --name web -p 8080:80 --restart unless-stopped nginx",
+              "hu": "Webszerver a 8080-as porton",
+              "en": "Web server on port 8080",
+              "effects": [
+                "network_send",
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-run@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker run [kapcsolók] kép [parancs]",
+          "syntax_en": "docker run [options] image [command]",
+          "key_options": [
+            {
+              "flag": "-d",
+              "hu": "Háttérben",
+              "en": "Detached"
+            },
+            {
+              "flag": "--name <név>",
+              "hu": "Konténernév",
+              "en": "Container name"
+            },
+            {
+              "flag": "-p <gép>:<konténer>",
+              "hu": "Portleképezés",
+              "en": "Port mapping"
+            },
+            {
+              "flag": "-v <forrás>:<cél>",
+              "hu": "Kötet csatolása",
+              "en": "Mount a volume"
+            },
+            {
+              "flag": "--rm",
+              "hu": "Kilépéskor törli",
+              "en": "Remove on exit"
+            },
+            {
+              "flag": "-e <VÁLTOZÓ=érték>",
+              "hu": "Környezeti változó",
+              "en": "Environment variable"
+            },
+            {
+              "flag": "--restart unless-stopped",
+              "hu": "Újraindítási szabály",
+              "en": "Restart policy"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker run --rm -it debian:13 bash",
+              "hu": "Ideiglenes Debian-konténer",
+              "en": "Throwaway Debian container",
+              "effects": [
+                "network_send",
+                "state_change"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker run -d --name web -p 8080:80 --restart unless-stopped nginx",
+              "hu": "Webszerver a 8080-as porton",
+              "en": "Web server on port 8080",
+              "effects": [
+                "network_send",
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-exec",
+      "name": "docker exec",
+      "aliases": [],
+      "summary_hu": "Parancs futtatása egy futó konténerben.",
+      "summary_en": "Run a command in a running container.",
+      "categories": [
+        "docker-containers"
+      ],
+      "variants": [
+        {
+          "id": "docker-exec@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker exec [kapcsolók] konténer parancs",
+          "syntax_en": "docker exec [options] container command",
+          "key_options": [
+            {
+              "flag": "-it",
+              "hu": "Interaktív terminál",
+              "en": "Interactive terminal"
+            },
+            {
+              "flag": "-u <felhasználó>",
+              "hu": "Futtató felhasználó",
+              "en": "User to run as"
+            },
+            {
+              "flag": "-w <mappa>",
+              "hu": "Munkamappa",
+              "en": "Working folder"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker exec -it web sh",
+              "hu": "Shell a konténerben",
+              "en": "Shell inside the container",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "docker exec web cat /etc/os-release",
+              "hu": "Konténer rendszere",
+              "en": "Container's OS",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-exec@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker exec [kapcsolók] konténer parancs",
+          "syntax_en": "docker exec [options] container command",
+          "key_options": [
+            {
+              "flag": "-it",
+              "hu": "Interaktív terminál",
+              "en": "Interactive terminal"
+            },
+            {
+              "flag": "-u <felhasználó>",
+              "hu": "Futtató felhasználó",
+              "en": "User to run as"
+            },
+            {
+              "flag": "-w <mappa>",
+              "hu": "Munkamappa",
+              "en": "Working folder"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker exec -it web sh",
+              "hu": "Shell a konténerben",
+              "en": "Shell inside the container",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "docker exec web cat /etc/os-release",
+              "hu": "Konténer rendszere",
+              "en": "Container's OS",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-logs",
+      "name": "docker logs",
+      "aliases": [],
+      "summary_hu": "Konténer kimenete (napló).",
+      "summary_en": "A container's output (log).",
+      "categories": [
+        "docker-containers"
+      ],
+      "variants": [
+        {
+          "id": "docker-logs@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker logs [kapcsolók] konténer",
+          "syntax_en": "docker logs [options] container",
+          "key_options": [
+            {
+              "flag": "-f",
+              "hu": "Folyamatos követés",
+              "en": "Follow"
+            },
+            {
+              "flag": "--tail <n>",
+              "hu": "Utolsó n sor",
+              "en": "Last n lines"
+            },
+            {
+              "flag": "--since <idő>",
+              "hu": "Időponttól",
+              "en": "Since a time"
+            },
+            {
+              "flag": "-t",
+              "hu": "Időbélyeggel",
+              "en": "With timestamps"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker logs --tail 100 -t web",
+              "hu": "Utolsó 100 sor időbélyeggel",
+              "en": "Last 100 lines with timestamps",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker logs --since 1h -f web",
+              "hu": "Utolsó óra, folyamatosan",
+              "en": "Last hour, following",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-logs@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker logs [kapcsolók] konténer",
+          "syntax_en": "docker logs [options] container",
+          "key_options": [
+            {
+              "flag": "-f",
+              "hu": "Folyamatos követés",
+              "en": "Follow"
+            },
+            {
+              "flag": "--tail <n>",
+              "hu": "Utolsó n sor",
+              "en": "Last n lines"
+            },
+            {
+              "flag": "--since <idő>",
+              "hu": "Időponttól",
+              "en": "Since a time"
+            },
+            {
+              "flag": "-t",
+              "hu": "Időbélyeggel",
+              "en": "With timestamps"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker logs --tail 100 -t web",
+              "hu": "Utolsó 100 sor időbélyeggel",
+              "en": "Last 100 lines with timestamps",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker logs --since 1h -f web",
+              "hu": "Utolsó óra, folyamatosan",
+              "en": "Last hour, following",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-inspect",
+      "name": "docker inspect",
+      "aliases": [],
+      "summary_hu": "Konténer, kép, kötet vagy hálózat részletes adatai (JSON).",
+      "summary_en": "Detailed data of a container, image, volume or network (JSON).",
+      "categories": [
+        "docker-containers",
+        "docker-system"
+      ],
+      "variants": [
+        {
+          "id": "docker-inspect@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker inspect [kapcsolók] objektum…",
+          "syntax_en": "docker inspect [options] object…",
+          "key_options": [
+            {
+              "flag": "--format '{{.State.Status}}'",
+              "hu": "Egy mező kiemelése",
+              "en": "Extract one field"
+            },
+            {
+              "flag": "--type <típus>",
+              "hu": "Objektumtípus",
+              "en": "Object type"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker inspect --format '{{json .Mounts}}' web",
+              "hu": "Csatolt kötetek",
+              "en": "Mounted volumes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker inspect --format '{{.NetworkSettings.IPAddress}}' web",
+              "hu": "Konténer IP-címe",
+              "en": "Container IP address",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-inspect@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker inspect [kapcsolók] objektum…",
+          "syntax_en": "docker inspect [options] object…",
+          "key_options": [
+            {
+              "flag": "--format '{{.State.Status}}'",
+              "hu": "Egy mező kiemelése",
+              "en": "Extract one field"
+            },
+            {
+              "flag": "--type <típus>",
+              "hu": "Objektumtípus",
+              "en": "Object type"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker inspect --format '{{json .Mounts}}' web",
+              "hu": "Csatolt kötetek",
+              "en": "Mounted volumes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker inspect --format '{{.NetworkSettings.IPAddress}}' web",
+              "hu": "Konténer IP-címe",
+              "en": "Container IP address",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-stop",
+      "name": "docker stop / start / restart / rm",
+      "aliases": [],
+      "summary_hu": "Konténer leállítása, indítása, újraindítása, törlése.",
+      "summary_en": "Stop, start, restart or remove a container.",
+      "categories": [
+        "docker-containers"
+      ],
+      "variants": [
+        {
+          "id": "docker-stop@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker stop|start|restart|rm [kapcsolók] konténer…",
+          "syntax_en": "docker stop|start|restart|rm [options] container…",
+          "key_options": [
+            {
+              "flag": "stop -t <mp>",
+              "hu": "Leállítás türelmi idővel",
+              "en": "Stop with a grace period"
+            },
+            {
+              "flag": "rm -f",
+              "hu": "Futó konténer törlése",
+              "en": "Remove a running container"
+            },
+            {
+              "flag": "rm -v",
+              "hu": "Névtelen kötetekkel együtt (adatvesztés)",
+              "en": "With anonymous volumes (data loss)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker stop -t 30 web",
+              "hu": "Leállítás 30 mp türelemmel",
+              "en": "Stop with 30 s grace",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "docker rm web",
+              "hu": "Leállt konténer törlése",
+              "en": "Remove a stopped container",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-stop@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker stop|start|restart|rm [kapcsolók] konténer…",
+          "syntax_en": "docker stop|start|restart|rm [options] container…",
+          "key_options": [
+            {
+              "flag": "stop -t <mp>",
+              "hu": "Leállítás türelmi idővel",
+              "en": "Stop with a grace period"
+            },
+            {
+              "flag": "rm -f",
+              "hu": "Futó konténer törlése",
+              "en": "Remove a running container"
+            },
+            {
+              "flag": "rm -v",
+              "hu": "Névtelen kötetekkel együtt (adatvesztés)",
+              "en": "With anonymous volumes (data loss)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker stop -t 30 web",
+              "hu": "Leállítás 30 mp türelemmel",
+              "en": "Stop with 30 s grace",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "docker rm web",
+              "hu": "Leállt konténer törlése",
+              "en": "Remove a stopped container",
+              "effects": [
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-stats",
+      "name": "docker stats / top",
+      "aliases": [],
+      "summary_hu": "Erőforrás-használat és folyamatok konténerenként.",
+      "summary_en": "Resource usage and processes per container.",
+      "categories": [
+        "docker-containers"
+      ],
+      "variants": [
+        {
+          "id": "docker-stats@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker stats [--no-stream] | docker top konténer",
+          "syntax_en": "docker stats [--no-stream] | docker top container",
+          "key_options": [
+            {
+              "flag": "--no-stream",
+              "hu": "Egyetlen pillanatkép",
+              "en": "Single snapshot"
+            },
+            {
+              "flag": "top <konténer>",
+              "hu": "Folyamatok a konténerben",
+              "en": "Processes in the container"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker stats --no-stream",
+              "hu": "CPU, memória, hálózat konténerenként",
+              "en": "CPU, memory, network per container",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker top web",
+              "hu": "A konténer folyamatai",
+              "en": "The container's processes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-stats@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker stats [--no-stream] | docker top konténer",
+          "syntax_en": "docker stats [--no-stream] | docker top container",
+          "key_options": [
+            {
+              "flag": "--no-stream",
+              "hu": "Egyetlen pillanatkép",
+              "en": "Single snapshot"
+            },
+            {
+              "flag": "top <konténer>",
+              "hu": "Folyamatok a konténerben",
+              "en": "Processes in the container"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker stats --no-stream",
+              "hu": "CPU, memória, hálózat konténerenként",
+              "en": "CPU, memory, network per container",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker top web",
+              "hu": "A konténer folyamatai",
+              "en": "The container's processes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-cp",
+      "name": "docker cp",
+      "aliases": [],
+      "summary_hu": "Fájlok másolása konténer és gép között.",
+      "summary_en": "Copy files between a container and the host.",
+      "categories": [
+        "docker-containers"
+      ],
+      "variants": [
+        {
+          "id": "docker-cp@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker cp forrás cél",
+          "syntax_en": "docker cp source destination",
+          "key_options": [
+            {
+              "flag": "konténer:<út>",
+              "hu": "Konténerbeli útvonal",
+              "en": "Path inside the container"
+            },
+            {
+              "flag": "-a",
+              "hu": "Tulajdonos megtartása",
+              "en": "Keep ownership"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker cp web:/var/log/nginx/access.log ./access.log",
+              "hu": "Napló kimásolása a konténerből",
+              "en": "Copy a log out of the container",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-cp@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker cp forrás cél",
+          "syntax_en": "docker cp source destination",
+          "key_options": [
+            {
+              "flag": "konténer:<út>",
+              "hu": "Konténerbeli útvonal",
+              "en": "Path inside the container"
+            },
+            {
+              "flag": "-a",
+              "hu": "Tulajdonos megtartása",
+              "en": "Keep ownership"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker cp web:/var/log/nginx/access.log ./access.log",
+              "hu": "Napló kimásolása a konténerből",
+              "en": "Copy a log out of the container",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-images",
+      "name": "docker images / pull / rmi",
+      "aliases": [],
+      "summary_hu": "Helyi képek listája, letöltése, törlése.",
+      "summary_en": "List, pull and remove local images.",
+      "categories": [
+        "docker-images"
+      ],
+      "variants": [
+        {
+          "id": "docker-images@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker images | docker pull kép[:címke] | docker rmi kép",
+          "syntax_en": "docker images | docker pull image[:tag] | docker rmi image",
+          "key_options": [
+            {
+              "flag": "images -a",
+              "hu": "Köztes rétegek is",
+              "en": "Intermediate layers too"
+            },
+            {
+              "flag": "pull <kép>:<címke>",
+              "hu": "Letöltés a tárolóból",
+              "en": "Pull from the registry"
+            },
+            {
+              "flag": "rmi <kép>",
+              "hu": "Kép törlése",
+              "en": "Remove an image"
+            },
+            {
+              "flag": "--digests",
+              "hu": "Kivonatok",
+              "en": "Digests"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker images --digests",
+              "hu": "Helyi képek kivonattal",
+              "en": "Local images with digests",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker pull debian:13-slim",
+              "hu": "Kép letöltése",
+              "en": "Pull an image",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-images@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker images | docker pull kép[:címke] | docker rmi kép",
+          "syntax_en": "docker images | docker pull image[:tag] | docker rmi image",
+          "key_options": [
+            {
+              "flag": "images -a",
+              "hu": "Köztes rétegek is",
+              "en": "Intermediate layers too"
+            },
+            {
+              "flag": "pull <kép>:<címke>",
+              "hu": "Letöltés a tárolóból",
+              "en": "Pull from the registry"
+            },
+            {
+              "flag": "rmi <kép>",
+              "hu": "Kép törlése",
+              "en": "Remove an image"
+            },
+            {
+              "flag": "--digests",
+              "hu": "Kivonatok",
+              "en": "Digests"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker images --digests",
+              "hu": "Helyi képek kivonattal",
+              "en": "Local images with digests",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker pull debian:13-slim",
+              "hu": "Kép letöltése",
+              "en": "Pull an image",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-build",
+      "name": "docker build",
+      "aliases": [],
+      "summary_hu": "Kép építése Dockerfile alapján.",
+      "summary_en": "Build an image from a Dockerfile.",
+      "categories": [
+        "docker-images"
+      ],
+      "variants": [
+        {
+          "id": "docker-build@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker build [kapcsolók] környezet",
+          "syntax_en": "docker build [options] context",
+          "key_options": [
+            {
+              "flag": "-t <név>:<címke>",
+              "hu": "Képnév",
+              "en": "Image name"
+            },
+            {
+              "flag": "-f <Dockerfile>",
+              "hu": "Más Dockerfile",
+              "en": "Another Dockerfile"
+            },
+            {
+              "flag": "--no-cache",
+              "hu": "Gyorstár nélkül",
+              "en": "Without cache"
+            },
+            {
+              "flag": "--build-arg <K=V>",
+              "hu": "Építési változó",
+              "en": "Build argument"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker build -t sajat/app:1.0 .",
+              "hu": "Kép építése az aktuális mappából",
+              "en": "Build from the current folder",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-build@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker build [kapcsolók] környezet",
+          "syntax_en": "docker build [options] context",
+          "key_options": [
+            {
+              "flag": "-t <név>:<címke>",
+              "hu": "Képnév",
+              "en": "Image name"
+            },
+            {
+              "flag": "-f <Dockerfile>",
+              "hu": "Más Dockerfile",
+              "en": "Another Dockerfile"
+            },
+            {
+              "flag": "--no-cache",
+              "hu": "Gyorstár nélkül",
+              "en": "Without cache"
+            },
+            {
+              "flag": "--build-arg <K=V>",
+              "hu": "Építési változó",
+              "en": "Build argument"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker build -t sajat/app:1.0 .",
+              "hu": "Kép építése az aktuális mappából",
+              "en": "Build from the current folder",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-history",
+      "name": "docker history",
+      "aliases": [],
+      "summary_hu": "Egy kép rétegei és az őket létrehozó utasítások.",
+      "summary_en": "An image's layers and the instructions that created them.",
+      "categories": [
+        "docker-images"
+      ],
+      "variants": [
+        {
+          "id": "docker-history@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker history [kapcsolók] kép",
+          "syntax_en": "docker history [options] image",
+          "key_options": [
+            {
+              "flag": "--no-trunc",
+              "hu": "Teljes parancsok",
+              "en": "Full commands"
+            },
+            {
+              "flag": "-H=false",
+              "hu": "Méret bájtban",
+              "en": "Size in bytes"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker history --no-trunc nginx",
+              "hu": "Mi került a képbe (ellenőrzés)",
+              "en": "What went into the image (review)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-history@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker history [kapcsolók] kép",
+          "syntax_en": "docker history [options] image",
+          "key_options": [
+            {
+              "flag": "--no-trunc",
+              "hu": "Teljes parancsok",
+              "en": "Full commands"
+            },
+            {
+              "flag": "-H=false",
+              "hu": "Méret bájtban",
+              "en": "Size in bytes"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker history --no-trunc nginx",
+              "hu": "Mi került a képbe (ellenőrzés)",
+              "en": "What went into the image (review)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-compose",
+      "name": "docker compose",
+      "aliases": [],
+      "summary_hu": "Több konténeres alkalmazás kezelése compose.yaml alapján.",
+      "summary_en": "Manage multi-container apps from compose.yaml.",
+      "categories": [
+        "docker-compose"
+      ],
+      "variants": [
+        {
+          "id": "docker-compose@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker-compose-v2",
+          "syntax": "docker compose [-f fájl] parancs [kapcsolók]",
+          "syntax_en": "docker compose [-f file] command [options]",
+          "key_options": [
+            {
+              "flag": "up -d",
+              "hu": "Indítás háttérben",
+              "en": "Start detached"
+            },
+            {
+              "flag": "down",
+              "hu": "Leállítás és törlés (kötetek maradnak)",
+              "en": "Stop and remove (volumes stay)"
+            },
+            {
+              "flag": "ps",
+              "hu": "Szolgáltatások állapota",
+              "en": "Service status"
+            },
+            {
+              "flag": "logs -f <szolg>",
+              "hu": "Napló",
+              "en": "Logs"
+            },
+            {
+              "flag": "pull",
+              "hu": "Új képek letöltése",
+              "en": "Pull new images"
+            },
+            {
+              "flag": "config",
+              "hu": "Összefésült konfiguráció ellenőrzése",
+              "en": "Validate the merged config"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker compose config",
+              "hu": "A compose fájl ellenőrzése",
+              "en": "Validate the compose file",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker compose pull && docker compose up -d",
+              "hu": "Frissítés új képekre",
+              "en": "Update to new images",
+              "effects": [
+                "network_send",
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "docker compose logs --tail 50 -f",
+              "hu": "Naplók követése",
+              "en": "Follow the logs",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-compose@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker compose [-f fájl] parancs [kapcsolók]",
+          "syntax_en": "docker compose [-f file] command [options]",
+          "key_options": [
+            {
+              "flag": "up -d",
+              "hu": "Indítás háttérben",
+              "en": "Start detached"
+            },
+            {
+              "flag": "down",
+              "hu": "Leállítás és törlés (kötetek maradnak)",
+              "en": "Stop and remove (volumes stay)"
+            },
+            {
+              "flag": "ps",
+              "hu": "Szolgáltatások állapota",
+              "en": "Service status"
+            },
+            {
+              "flag": "logs -f <szolg>",
+              "hu": "Napló",
+              "en": "Logs"
+            },
+            {
+              "flag": "pull",
+              "hu": "Új képek letöltése",
+              "en": "Pull new images"
+            },
+            {
+              "flag": "config",
+              "hu": "Összefésült konfiguráció ellenőrzése",
+              "en": "Validate the merged config"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker compose config",
+              "hu": "A compose fájl ellenőrzése",
+              "en": "Validate the compose file",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker compose pull && docker compose up -d",
+              "hu": "Frissítés új képekre",
+              "en": "Update to new images",
+              "effects": [
+                "network_send",
+                "state_change"
+              ],
+              "forensic": "may_modify"
+            },
+            {
+              "command": "docker compose logs --tail 50 -f",
+              "hu": "Naplók követése",
+              "en": "Follow the logs",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-volume",
+      "name": "docker volume",
+      "aliases": [],
+      "summary_hu": "Kötetek listája, adatai, törlése.",
+      "summary_en": "List, inspect and remove volumes.",
+      "categories": [
+        "docker-system"
+      ],
+      "variants": [
+        {
+          "id": "docker-volume@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker volume ls|inspect|rm|prune",
+          "syntax_en": "docker volume ls|inspect|rm|prune",
+          "key_options": [
+            {
+              "flag": "ls",
+              "hu": "Kötetek",
+              "en": "Volumes"
+            },
+            {
+              "flag": "inspect <kötet>",
+              "hu": "Részletek, helye",
+              "en": "Details, location"
+            },
+            {
+              "flag": "prune",
+              "hu": "Nem használt kötetek törlése (adatvesztés)",
+              "en": "Remove unused volumes (data loss)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker volume ls",
+              "hu": "Kötetek listája",
+              "en": "List of volumes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker volume inspect adatok",
+              "hu": "Hol van a kötet a gépen",
+              "en": "Where the volume lives on the host",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-volume@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker volume ls|inspect|rm|prune",
+          "syntax_en": "docker volume ls|inspect|rm|prune",
+          "key_options": [
+            {
+              "flag": "ls",
+              "hu": "Kötetek",
+              "en": "Volumes"
+            },
+            {
+              "flag": "inspect <kötet>",
+              "hu": "Részletek, helye",
+              "en": "Details, location"
+            },
+            {
+              "flag": "prune",
+              "hu": "Nem használt kötetek törlése (adatvesztés)",
+              "en": "Remove unused volumes (data loss)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker volume ls",
+              "hu": "Kötetek listája",
+              "en": "List of volumes",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker volume inspect adatok",
+              "hu": "Hol van a kötet a gépen",
+              "en": "Where the volume lives on the host",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-network",
+      "name": "docker network",
+      "aliases": [],
+      "summary_hu": "Konténerhálózatok kezelése.",
+      "summary_en": "Manage container networks.",
+      "categories": [
+        "docker-system"
+      ],
+      "variants": [
+        {
+          "id": "docker-network@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker network ls|inspect|create|connect|rm",
+          "syntax_en": "docker network ls|inspect|create|connect|rm",
+          "key_options": [
+            {
+              "flag": "ls",
+              "hu": "Hálózatok",
+              "en": "Networks"
+            },
+            {
+              "flag": "inspect <háló>",
+              "hu": "Részletek, tagok",
+              "en": "Details, members"
+            },
+            {
+              "flag": "create <név>",
+              "hu": "Új hálózat",
+              "en": "New network"
+            },
+            {
+              "flag": "connect <háló> <konténer>",
+              "hu": "Konténer csatlakoztatása",
+              "en": "Connect a container"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker network inspect bridge",
+              "hu": "A bridge hálózat konténerei",
+              "en": "Containers on the bridge network",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-network@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker network ls|inspect|create|connect|rm",
+          "syntax_en": "docker network ls|inspect|create|connect|rm",
+          "key_options": [
+            {
+              "flag": "ls",
+              "hu": "Hálózatok",
+              "en": "Networks"
+            },
+            {
+              "flag": "inspect <háló>",
+              "hu": "Részletek, tagok",
+              "en": "Details, members"
+            },
+            {
+              "flag": "create <név>",
+              "hu": "Új hálózat",
+              "en": "New network"
+            },
+            {
+              "flag": "connect <háló> <konténer>",
+              "hu": "Konténer csatlakoztatása",
+              "en": "Connect a container"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker network inspect bridge",
+              "hu": "A bridge hálózat konténerei",
+              "en": "Containers on the bridge network",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-system",
+      "name": "docker system",
+      "aliases": [],
+      "summary_hu": "Lemezhasználat, eseménynapló, takarítás.",
+      "summary_en": "Disk usage, events, cleanup.",
+      "categories": [
+        "docker-system"
+      ],
+      "variants": [
+        {
+          "id": "docker-system@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker system df|info|events|prune",
+          "syntax_en": "docker system df|info|events|prune",
+          "key_options": [
+            {
+              "flag": "df -v",
+              "hu": "Lemezhasználat részletesen",
+              "en": "Detailed disk usage"
+            },
+            {
+              "flag": "info",
+              "hu": "Démon adatai",
+              "en": "Daemon info"
+            },
+            {
+              "flag": "events --since <idő>",
+              "hu": "Események",
+              "en": "Events"
+            },
+            {
+              "flag": "prune",
+              "hu": "Nem használt objektumok törlése",
+              "en": "Remove unused objects"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker system df -v",
+              "hu": "Mennyi helyet foglal a Docker",
+              "en": "How much space Docker uses",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker system prune",
+              "hu": "Leállt konténerek, lógó képek törlése (megerősítéssel)",
+              "en": "Remove stopped containers, dangling images (with confirmation)",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-system@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker system df|info|events|prune",
+          "syntax_en": "docker system df|info|events|prune",
+          "key_options": [
+            {
+              "flag": "df -v",
+              "hu": "Lemezhasználat részletesen",
+              "en": "Detailed disk usage"
+            },
+            {
+              "flag": "info",
+              "hu": "Démon adatai",
+              "en": "Daemon info"
+            },
+            {
+              "flag": "events --since <idő>",
+              "hu": "Események",
+              "en": "Events"
+            },
+            {
+              "flag": "prune",
+              "hu": "Nem használt objektumok törlése",
+              "en": "Remove unused objects"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker system df -v",
+              "hu": "Mennyi helyet foglal a Docker",
+              "en": "How much space Docker uses",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "docker system prune",
+              "hu": "Leállt konténerek, lógó képek törlése (megerősítéssel)",
+              "en": "Remove stopped containers, dangling images (with confirmation)",
+              "effects": [
+                "data_loss"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "docker-context",
+      "name": "docker context",
+      "aliases": [],
+      "summary_hu": "Melyik Docker-démonhoz (helyi, távoli) kapcsolódik a kliens.",
+      "summary_en": "Which Docker daemon (local, remote) the client uses.",
+      "categories": [
+        "docker-system"
+      ],
+      "variants": [
+        {
+          "id": "docker-context@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "docker.io",
+          "syntax": "docker context ls|use|create",
+          "syntax_en": "docker context ls|use|create",
+          "key_options": [
+            {
+              "flag": "ls",
+              "hu": "Környezetek",
+              "en": "Contexts"
+            },
+            {
+              "flag": "use <név>",
+              "hu": "Váltás",
+              "en": "Switch"
+            },
+            {
+              "flag": "create <név> --docker host=ssh://…",
+              "hu": "Távoli démon SSH-n",
+              "en": "Remote daemon over SSH"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker context ls",
+              "hu": "Elérhető környezetek",
+              "en": "Available contexts",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        },
+        {
+          "id": "docker-context@windows",
+          "os": "windows",
+          "shell": "powershell",
+          "syntax": "docker context ls|use|create",
+          "syntax_en": "docker context ls|use|create",
+          "key_options": [
+            {
+              "flag": "ls",
+              "hu": "Környezetek",
+              "en": "Contexts"
+            },
+            {
+              "flag": "use <név>",
+              "hu": "Váltás",
+              "en": "Switch"
+            },
+            {
+              "flag": "create <név> --docker host=ssh://…",
+              "hu": "Távoli démon SSH-n",
+              "en": "Remote daemon over SSH"
+            }
+          ],
+          "examples": [
+            {
+              "command": "docker context ls",
+              "hu": "Elérhető környezetek",
+              "en": "Available contexts",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

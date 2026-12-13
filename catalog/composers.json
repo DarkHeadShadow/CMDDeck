@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "note": "Összeállító-definíciók. A kimenet sorrendje a 'choices' sorrendje. 'available': false = a katalógus szerint nem igazolt (szürke, az API elutasítja). M3: ha van ezen a gépen gyűjtött súgó, az elérhetőséget az dönti el (evidence + compose.apply_evidence). 'verify': 'none' = a súgó nem sorolja fel ezeket az értékeket (pl. Get-Disk kimeneti mezők), helyben nem igazolhatók.",
+  "composers": [
+    {
+      "id": "lsblk-columns",
+      "variant_id": "lsblk@linux",
+      "title_hu": "lsblk oszlopválasztó",
+      "title_en": "lsblk column picker",
+      "shell": "bash",
+      "program": "lsblk",
+      "effects": [
+        "read"
+      ],
+      "parts": [
+        {
+          "id": "nodeps",
+          "type": "flag",
+          "flag": "-d",
+          "label_hu": "Csak lemezek (partíciók nélkül)",
+          "label_en": "Disks only (no partitions)",
+          "default": false
+        },
+        {
+          "id": "paths",
+          "type": "flag",
+          "flag": "-p",
+          "label_hu": "Teljes eszközútvonal (/dev/…)",
+          "label_en": "Full device path (/dev/…)",
+          "default": false
+        },
+        {
+          "id": "columns",
+          "type": "list_option",
+          "option": "-o",
+          "separator": ",",
+          "label_hu": "Oszlopok",
+          "label_en": "Columns",
+          "choices": [
+            {
+              "value": "NAME",
+              "label_hu": "Eszköznév",
+              "label_en": "Device name",
+              "default": true
+            },
+            {
+              "value": "SIZE",
+              "label_hu": "Méret",
+              "label_en": "Size",
+              "default": true
+            },
+            {
+              "value": "MODEL",
+              "label_hu": "Modell",
+              "label_en": "Model",
+              "default": true
+            },
+            {
+              "value": "SERIAL",
+              "label_hu": "Sorozatszám",
+              "label_en": "Serial number",
+              "default": true
+            },
+            {
+              "value": "FSTYPE",
+              "label_hu": "Fájlrendszer",
+              "label_en": "File system",
+              "default": true
+            },
+            {
+              "value": "UUID",
+              "label_hu": "UUID",
+              "label_en": "UUID"
+            },
+            {
+              "value": "LABEL",
+              "label_hu": "Címke",
+              "label_en": "Label"
+            },
+            {
+              "value": "MOUNTPOINT",
+              "label_hu": "Csatolási pont",
+              "label_en": "Mount point"
+            },
+            {
+              "value": "TYPE",
+              "label_hu": "Típus (disk, part)",
+              "label_en": "Type (disk, part)"
+            },
+            {
+              "value": "TRAN",
+              "label_hu": "Csatlakozás (sata, usb, nvme)",
+              "label_en": "Transport (sata, usb, nvme)"
+            },
+            {
+              "value": "RM",
+              "label_hu": "Cserélhető",
+              "label_en": "Removable"
+            },
+            {
+              "value": "FSUSE%",
+              "label_hu": "Foglaltság %",
+              "label_en": "Use %",
+              "available": false,
+              "reason_hu": "util-linux 2.33 előtt nincs; ebben a katalógusverzióban nem igazolt",
+              "reason_en": "Not available before util-linux 2.33; not verified in this catalog version"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get-disk-fields",
+      "variant_id": "get-disk@windows",
+      "title_hu": "Get-Disk mezőválasztó",
+      "title_en": "Get-Disk property picker",
+      "shell": "powershell",
+      "program": "Get-Disk",
+      "effects": [
+        "read"
+      ],
+      "parts": [
+        {
+          "id": "fields",
+          "type": "pipe_select",
+          "cmdlet": "Select-Object",
+          "label_hu": "Mezők",
+          "label_en": "Properties",
+          "choices": [
+            {
+              "value": "Number",
+              "label_hu": "Sorszám",
+              "label_en": "Number",
+              "default": true
+            },
+            {
+              "value": "FriendlyName",
+              "label_hu": "Név",
+              "label_en": "Name",
+              "default": true
+            },
+            {
+              "value": "Size",
+              "label_hu": "Méret (bájt)",
+              "label_en": "Size (bytes)",
+              "default": true
+            },
+            {
+              "value": "SerialNumber",
+              "label_hu": "Sorozatszám",
+              "label_en": "Serial number",
+              "default": true
+            },
+            {
+              "value": "PartitionStyle",
+              "label_hu": "Partíciós stílus",
+              "label_en": "Partition style",
+              "default": true
+            },
+            {
+              "value": "BusType",
+              "label_hu": "Busztípus (USB, NVMe, SATA)",
+              "label_en": "Bus type (USB, NVMe, SATA)"
+            },
+            {
+              "value": "HealthStatus",
+              "label_hu": "Állapot",
+              "label_en": "Status"
+            },
+            {
+              "value": "OperationalStatus",
+              "label_hu": "Online/Offline",
+              "label_en": "Online/Offline"
+            },
+            {
+              "value": "IsBoot",
+              "label_hu": "Rendszerindító lemez",
+              "label_en": "Boot disk"
+            }
+          ],
+          "verify": "none"
+        }
+      ]
+    },
+    {
+      "id": "sc-query",
+      "variant_id": "sc@windows",
+      "title_hu": "Szolgáltatás állapota (sc.exe)",
+      "title_en": "Service status (sc.exe)",
+      "shell": "powershell",
+      "program": "sc",
+      "effects": [
+        "read"
+      ],
+      "parts": [
+        {
+          "id": "verb",
+          "type": "literal",
+          "value": "query"
+        },
+        {
+          "id": "service",
+          "type": "value",
+          "value_type": "service_name",
+          "label_hu": "Szolgáltatásnév",
+          "label_en": "Service name",
+          "placeholder": "wuauserv",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "curl-head",
+      "variant_id": "curl@windows",
+      "title_hu": "Weboldal fejlécei (curl.exe)",
+      "title_en": "Web page headers (curl.exe)",
+      "shell": "powershell",
+      "program": "curl",
+      "effects": [
+        "network_send"
+      ],
+      "parts": [
+        {
+          "id": "head",
+          "type": "flag",
+          "flag": "-I",
+          "label_hu": "Csak fejlécek",
+          "label_en": "Headers only",
+          "default": true
+        },
+        {
+          "id": "follow",
+          "type": "flag",
+          "flag": "-L",
+          "label_hu": "Átirányítások követése",
+          "label_en": "Follow redirects",
+          "default": false
+        },
+        {
+          "id": "url",
+          "type": "value",
+          "value_type": "http_url",
+          "label_hu": "URL",
+          "label_en": "URL",
+          "placeholder": "https://example.com",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

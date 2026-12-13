@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CMDDeck
+Comment=Offline command reference
+Comment[hu]=Offline parancsreferencia
+Exec=cmddeck
+Icon=cmddeck
+Terminal=true
+Categories=Utility;Documentation;System;
+Keywords=command;reference;cheatsheet;parancs;súgó;

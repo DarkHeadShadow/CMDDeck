@@ -1,0 +1,4769 @@
+{
+  "schema_version": 1,
+  "note": "Kali OSINT és forenzikus eszközök (terv 3.2). distro=kali: Debian/Ubuntu tárolóban nincs, Kalin van (K); distro nélkül: Debian/Ubuntu tárolóban is elérhető (L). Kilépési kódok és csatornák: Kali 2026.2 (WSL), 2026-12-12.",
+  "tools": [
+    {
+      "id": "whois",
+      "name": "whois",
+      "aliases": [
+        "domain",
+        "regisztráció"
+      ],
+      "summary_hu": "Domain- és IP-cím-regisztrációs adatok lekérdezése.",
+      "summary_en": "Look up domain and IP address registration data.",
+      "categories": [
+        "kali-osint-dns"
+      ],
+      "variants": [
+        {
+          "id": "whois@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "whois",
+          "syntax": "whois [kapcsolók] domain|IP",
+          "syntax_en": "whois [options] domain|IP",
+          "key_options": [
+            {
+              "flag": "-h",
+              "hu": "A lekérdezett whois-szerver",
+              "en": "Whois server to query"
+            },
+            {
+              "flag": "-p",
+              "hu": "A szerver portja",
+              "en": "Server port"
+            },
+            {
+              "flag": "-H",
+              "hu": "Jogi felelősségkizáró szöveg elrejtése",
+              "en": "Hide the legal disclaimer text"
+            }
+          ],
+          "examples": [
+            {
+              "command": "whois example.com",
+              "hu": "Regisztrátor, lejárat, névszerverek",
+              "en": "Registrar, expiry, name servers",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify",
+              "expected_hu": "Registrar, Creation/Expiry Date, Name Server sorok",
+              "expected_en": "Registrar, Creation/Expiry Date, Name Server lines"
+            },
+            {
+              "command": "whois 192.0.2.1",
+              "hu": "Kié az IP-cím-tartomány (RIR-adatok)",
+              "en": "Who owns the IP address range (RIR data)",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "overview": "A whois a regisztrációs adatbázisokból (domain-regisztrátorok, RIR-ek) kérdez le. A célpont maga nem látja a kérést, de a whois-szerver igen. GDPR óta a magánszemély-adatok jellemzően rejtettek."
+          }
+        }
+      ]
+    },
+    {
+      "id": "host",
+      "name": "host",
+      "aliases": [
+        "dns"
+      ],
+      "summary_hu": "Egyszerű DNS-lekérdezés, rövid kimenettel.",
+      "summary_en": "Simple DNS lookup with short output.",
+      "categories": [
+        "kali-osint-dns"
+      ],
+      "variants": [
+        {
+          "id": "host@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "bind9-host",
+          "syntax": "host [-t típus] név [szerver]",
+          "syntax_en": "host [-t type] name [server]",
+          "key_options": [
+            {
+              "flag": "-t",
+              "hu": "Rekordtípus (A, MX, TXT, NS …)",
+              "en": "Record type (A, MX, TXT, NS …)"
+            },
+            {
+              "flag": "-a",
+              "hu": "Minden rekord (ANY), részletes",
+              "en": "All records (ANY), verbose"
+            },
+            {
+              "flag": "-v",
+              "hu": "Részletes kimenet",
+              "en": "Verbose output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "host -t mx example.com",
+              "hu": "Levelezőszerverek",
+              "en": "Mail servers",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "host 192.0.2.1",
+              "hu": "Fordított feloldás",
+              "en": "Reverse lookup",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dnsrecon",
+      "name": "dnsrecon",
+      "aliases": [
+        "dns"
+      ],
+      "summary_hu": "DNS-felderítés: rekordok, zónaátvitel, alhálózat- és szótáras keresés.",
+      "summary_en": "DNS reconnaissance: records, zone transfer, subnet and wordlist enumeration.",
+      "categories": [
+        "kali-osint-dns"
+      ],
+      "variants": [
+        {
+          "id": "dnsrecon@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "dnsrecon",
+          "syntax": "dnsrecon -d domain [-t típus] [kapcsolók]",
+          "syntax_en": "dnsrecon -d domain [-t type] [options]",
+          "key_options": [
+            {
+              "flag": "-d, --domain",
+              "hu": "A vizsgált domain",
+              "en": "Target domain"
+            },
+            {
+              "flag": "-t, --type",
+              "hu": "Vizsgálattípus: std, axfr, brt, rvl, srv …",
+              "en": "Scan type: std, axfr, brt, rvl, srv …"
+            },
+            {
+              "flag": "-D, --dictionary",
+              "hu": "Szótárfájl a brt (al-domain) kereséshez",
+              "en": "Wordlist for brt (subdomain) enumeration"
+            },
+            {
+              "flag": "-n, --name_server",
+              "hu": "Használt DNS-szerver",
+              "en": "DNS server to use"
+            },
+            {
+              "flag": "--json",
+              "hu": "Eredmény JSON-fájlba",
+              "en": "Save results to a JSON file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "dnsrecon -d example.com -t std",
+              "hu": "Alaprekordok (SOA, NS, A, MX, TXT, SRV)",
+              "en": "Basic records (SOA, NS, A, MX, TXT, SRV)",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "dnsrecon -d example.com -t axfr",
+              "hu": "Zónaátvitel kísérlete minden NS-en",
+              "en": "Try a zone transfer on every NS",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify",
+              "expected_hu": "Sikeres AXFR esetén a teljes zóna kiíródik – ez a szerver hibás beállítása",
+              "expected_en": "A successful AXFR prints the whole zone – a server misconfiguration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dnsenum",
+      "name": "dnsenum",
+      "aliases": [
+        "dns"
+      ],
+      "summary_hu": "DNS-felderítés: NS, MX, zónaátvitel és al-domain-keresés egy lépésben.",
+      "summary_en": "DNS reconnaissance: NS, MX, zone transfer and subdomain search in one step.",
+      "categories": [
+        "kali-osint-dns"
+      ],
+      "variants": [
+        {
+          "id": "dnsenum@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "dnsenum",
+          "syntax": "dnsenum [kapcsolók] domain",
+          "syntax_en": "dnsenum [options] domain",
+          "key_options": [
+            {
+              "flag": "--dnsserver",
+              "hu": "Használt DNS-szerver",
+              "en": "DNS server to use"
+            },
+            {
+              "flag": "-f",
+              "hu": "Szótárfájl az al-domain-kereséshez",
+              "en": "Wordlist for subdomain enumeration"
+            },
+            {
+              "flag": "--noreverse",
+              "hu": "Fordított feloldás kihagyása (gyorsabb)",
+              "en": "Skip reverse lookups (faster)"
+            },
+            {
+              "flag": "-o",
+              "hu": "Eredmény XML-fájlba",
+              "en": "Save results to an XML file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "dnsenum --noreverse example.com",
+              "hu": "Alap felderítés fordított keresés nélkül",
+              "en": "Basic reconnaissance without reverse lookups",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "errors": "A --help 1-es kilépési kóddal tér vissza (Kali 2026.2-n mérve) – ez nem hiba."
+          }
+        }
+      ]
+    },
+    {
+      "id": "nslookup",
+      "name": "nslookup",
+      "aliases": [
+        "dns"
+      ],
+      "summary_hu": "DNS-lekérdezés; Windowson és Linuxon is elérhető.",
+      "summary_en": "DNS lookup; available on both Windows and Linux.",
+      "categories": [
+        "kali-osint-dns",
+        "windows-cmd-network"
+      ],
+      "variants": [
+        {
+          "id": "nslookup@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "bind9-dnsutils",
+          "syntax": "nslookup [-type=típus] név [szerver]",
+          "syntax_en": "nslookup [-type=type] name [server]",
+          "key_options": [
+            {
+              "flag": "-type=",
+              "hu": "Rekordtípus (A, MX, TXT, NS …)",
+              "en": "Record type (A, MX, TXT, NS …)"
+            },
+            {
+              "flag": "-debug",
+              "hu": "Részletes válasz",
+              "en": "Verbose answer"
+            }
+          ],
+          "examples": [
+            {
+              "command": "nslookup -type=txt example.com",
+              "hu": "TXT-rekordok (SPF, ellenőrző kódok)",
+              "en": "TXT records (SPF, verification codes)",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "overview": "Argumentum nélkül interaktív módba lép (saját prompt); a CMDDeck gyűjtője ezért csak a man-oldalát gyűjti."
+          }
+        },
+        {
+          "id": "nslookup@windows",
+          "os": "windows",
+          "shell": "cmd",
+          "syntax": "nslookup [-type=típus] név [szerver]",
+          "syntax_en": "nslookup [-type=type] name [server]",
+          "key_options": [
+            {
+              "flag": "-type=<típus>",
+              "hu": "Rekordtípus (A, MX, TXT…)",
+              "en": "Record type (A, MX, TXT…)"
+            },
+            {
+              "flag": "szerver",
+              "hu": "Lekérdezett DNS-szerver",
+              "en": "DNS server to ask"
+            }
+          ],
+          "examples": [
+            {
+              "command": "nslookup -type=mx example.com 1.1.1.1",
+              "hu": "Levelezőszerverek egy adott DNS-től",
+              "en": "Mail servers from a given DNS server",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theharvester",
+      "name": "theHarvester",
+      "aliases": [
+        "email",
+        "osint"
+      ],
+      "summary_hu": "E-mail-címek, al-domainek, nevek gyűjtése nyilvános forrásokból.",
+      "summary_en": "Gather e-mail addresses, subdomains and names from public sources.",
+      "categories": [
+        "kali-osint-frameworks"
+      ],
+      "variants": [
+        {
+          "id": "theharvester@kali",
+          "os": "linux",
+          "shell": "bash",
+          "package": "theharvester",
+          "syntax": "theHarvester -d domain -b forrás [kapcsolók]",
+          "syntax_en": "theHarvester -d domain -b source [options]",
+          "key_options": [
+            {
+              "flag": "-d, --domain",
+              "hu": "A vizsgált domain vagy cég",
+              "en": "Target domain or company"
+            },
+            {
+              "flag": "-b, --source",
+              "hu": "Forrás(ok): pl. crtsh, duckduckgo, all",
+              "en": "Source(s): e.g. crtsh, duckduckgo, all"
+            },
+            {
+              "flag": "-l, --limit",
+              "hu": "Találatok legnagyobb száma",
+              "en": "Maximum number of results"
+            },
+            {
+              "flag": "-f, --filename",
+              "hu": "Eredmény mentése (XML/JSON)",
+              "en": "Save results (XML/JSON)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "theHarvester -d example.com -b crtsh",
+              "hu": "Al-domainek a tanúsítvány-átláthatósági naplóból",
+              "en": "Subdomains from the certificate transparency log",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "distro": "kali",
+          "explanations": {
+            "overview": "Harmadik fél szolgáltatásait kérdezi; egyes források API-kulcsot kérnek (/etc/theHarvester/api-keys.yaml). Indításkor beolvassa a proxies.yaml-t."
+          }
+        }
+      ]
+    },
+    {
+      "id": "recon-ng",
+      "name": "recon-ng",
+      "aliases": [],
+      "summary_hu": "Moduláris OSINT-keretrendszer saját parancssorral (interaktív).",
+      "summary_en": "Modular OSINT framework with its own command line (interactive).",
+      "categories": [
+        "kali-osint-frameworks"
+      ],
+      "variants": [
+        {
+          "id": "recon-ng@kali",
+          "os": "linux",
+          "shell": "bash",
+          "package": "recon-ng",
+          "syntax": "recon-ng [-w munkaterület]",
+          "syntax_en": "recon-ng [-w workspace]",
+          "key_options": [
+            {
+              "flag": "-w",
+              "hu": "Munkaterület neve",
+              "en": "Workspace name"
+            },
+            {
+              "flag": "-r",
+              "hu": "Parancsfájl futtatása (nem interaktív)",
+              "en": "Run a resource file (non-interactive)"
+            },
+            {
+              "flag": "--no-check",
+              "hu": "Verzióellenőrzés kihagyása (nincs hálózati kérés indításkor)",
+              "en": "Skip the version check (no network request at startup)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "recon-ng -w ugyfel1",
+              "hu": "Munkaterület megnyitása a saját recon-ng promptban",
+              "en": "Open a workspace in the recon-ng prompt",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "distro": "kali",
+          "explanations": {
+            "overview": "Interaktív program: saját promptot nyit. A CMDDeck gyűjtője ezért nem futtatja (terv 6.2/2), csak a man-oldalát gyűjti."
+          }
+        }
+      ]
+    },
+    {
+      "id": "spiderfoot",
+      "name": "spiderfoot",
+      "aliases": [],
+      "summary_hu": "Automatizált OSINT-szkenner webes felülettel.",
+      "summary_en": "Automated OSINT scanner with a web interface.",
+      "categories": [
+        "kali-osint-frameworks"
+      ],
+      "variants": [
+        {
+          "id": "spiderfoot@kali",
+          "os": "linux",
+          "shell": "bash",
+          "package": "spiderfoot",
+          "syntax": "spiderfoot -l cím:port | -s célpont [kapcsolók]",
+          "syntax_en": "spiderfoot -l address:port | -s target [options]",
+          "key_options": [
+            {
+              "flag": "-l",
+              "hu": "Webes felület indítása (cím:port)",
+              "en": "Start the web interface (address:port)"
+            },
+            {
+              "flag": "-s",
+              "hu": "Célpont parancssori vizsgálathoz",
+              "en": "Target for a command-line scan"
+            },
+            {
+              "flag": "-m",
+              "hu": "Modulok listája",
+              "en": "List modules"
+            },
+            {
+              "flag": "-u",
+              "hu": "Felhasználási eset: all, footprint, investigate, passive",
+              "en": "Use case: all, footprint, investigate, passive"
+            }
+          ],
+          "examples": [
+            {
+              "command": "spiderfoot -l 127.0.0.1:5001",
+              "hu": "Webes felület csak a saját gépen",
+              "en": "Web interface on the local machine only",
+              "effects": [
+                "network_send",
+                "state_change"
+              ],
+              "forensic": "may_modify",
+              "expected_hu": "Szerver indul; böngészőben http://127.0.0.1:5001",
+              "expected_en": "The server starts; open http://127.0.0.1:5001 in a browser"
+            },
+            {
+              "command": "spiderfoot -s example.com -u passive",
+              "hu": "Csak passzív (célpontot közvetlenül nem érintő) modulok",
+              "en": "Passive modules only (never touch the target directly)",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "distro": "kali",
+          "explanations": {
+            "overview": "Szervert indít, ezért a CMDDeck gyűjtője nem futtatja (terv 6.2/2). A -l mindig 127.0.0.1-re kösse, ne 0.0.0.0-ra."
+          }
+        }
+      ]
+    },
+    {
+      "id": "amass",
+      "name": "amass",
+      "aliases": [],
+      "summary_hu": "Al-domain-felderítés sok forrásból, gráfadatbázissal.",
+      "summary_en": "Subdomain discovery from many sources, with a graph database.",
+      "categories": [
+        "kali-osint-frameworks"
+      ],
+      "variants": [
+        {
+          "id": "amass@kali",
+          "os": "linux",
+          "shell": "bash",
+          "package": "amass",
+          "syntax": "amass enum -d domain [kapcsolók]",
+          "syntax_en": "amass enum -d domain [options]",
+          "key_options": [
+            {
+              "flag": "enum",
+              "hu": "Al-domain-felderítés alparancs",
+              "en": "Subdomain enumeration subcommand"
+            },
+            {
+              "flag": "-d",
+              "hu": "A vizsgált domain",
+              "en": "Target domain"
+            },
+            {
+              "flag": "-passive",
+              "hu": "Csak passzív források",
+              "en": "Passive sources only"
+            },
+            {
+              "flag": "-o",
+              "hu": "Eredmény szövegfájlba",
+              "en": "Save results to a text file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "amass enum -passive -d example.com",
+              "hu": "Passzív al-domain-gyűjtés",
+              "en": "Passive subdomain collection",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "distro": "kali",
+          "explanations": {
+            "overview": "Kali 2026.2-n az amass indítója sudo-val indul, ezért már a súgókérés is jelszót kérhet. A CMDDeck gyűjtője emiatt csak a man-oldalát gyűjti (mérve)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "exiftool",
+      "name": "exiftool",
+      "aliases": [
+        "metaadat",
+        "exif"
+      ],
+      "summary_hu": "Fájlok metaadatainak olvasása és írása (EXIF, GPS, szerző, szoftver).",
+      "summary_en": "Read and write file metadata (EXIF, GPS, author, software).",
+      "categories": [
+        "kali-osint-metadata",
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "exiftool@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "libimage-exiftool-perl",
+          "syntax": "exiftool [kapcsolók] fájl…",
+          "syntax_en": "exiftool [options] file…",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Ismétlődő címkék is",
+              "en": "Include duplicate tags"
+            },
+            {
+              "flag": "-G",
+              "hu": "Címkecsoport kiírása (EXIF, XMP …)",
+              "en": "Print the tag group (EXIF, XMP …)"
+            },
+            {
+              "flag": "-gps:all",
+              "hu": "Csak a GPS-adatok",
+              "en": "GPS data only"
+            },
+            {
+              "flag": "-r",
+              "hu": "Könyvtár bejárása rekurzívan",
+              "en": "Walk directories recursively"
+            },
+            {
+              "flag": "-all=",
+              "hu": "MINDEN metaadat törlése (módosít!)",
+              "en": "Delete ALL metadata (modifies the file!)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "exiftool -a -G kep.jpg",
+              "hu": "Minden metaadat csoportokkal",
+              "en": "All metadata with groups",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "exiftool -gps:all -r ./kepek",
+              "hu": "GPS-koordináták egy mappa képeiből",
+              "en": "GPS coordinates of the images in a folder",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "overview": "Olvasáskor nem módosít. Az -all= vagy bármely -címke=érték írás a fájlt átírja (alapból _original másolatot hagy). Bizonyítékon csak másolaton dolgozz."
+          }
+        }
+      ]
+    },
+    {
+      "id": "metagoofil",
+      "name": "metagoofil",
+      "aliases": [],
+      "summary_hu": "Nyilvános dokumentumok keresése egy domainen és metaadataik kinyerése.",
+      "summary_en": "Find public documents on a domain and extract their metadata.",
+      "categories": [
+        "kali-osint-metadata"
+      ],
+      "variants": [
+        {
+          "id": "metagoofil@kali",
+          "os": "linux",
+          "shell": "bash",
+          "package": "metagoofil",
+          "syntax": "metagoofil -d domain -t típusok [-o mappa]",
+          "syntax_en": "metagoofil -d domain -t types [-o folder]",
+          "key_options": [
+            {
+              "flag": "-d",
+              "hu": "A vizsgált domain",
+              "en": "Target domain"
+            },
+            {
+              "flag": "-t",
+              "hu": "Fájltípusok: pdf,doc,xls …",
+              "en": "File types: pdf,doc,xls …"
+            },
+            {
+              "flag": "-l",
+              "hu": "Keresési találatok száma",
+              "en": "Number of search results"
+            },
+            {
+              "flag": "-o",
+              "hu": "Letöltési mappa",
+              "en": "Download folder"
+            },
+            {
+              "flag": "-w",
+              "hu": "Fájlok letöltése (különben csak lista)",
+              "en": "Download the files (otherwise list only)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "metagoofil -d example.com -t pdf -l 20",
+              "hu": "PDF-ek listája a domainről",
+              "en": "List of PDFs on the domain",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "distro": "kali"
+        }
+      ]
+    },
+    {
+      "id": "dd",
+      "name": "dd",
+      "aliases": [],
+      "summary_hu": "Bitpontos másolás és képalkotás eszközről vagy fájlról.",
+      "summary_en": "Bit-for-bit copying and imaging of a device or file.",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "dd@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "dd if=forrás of=cél [bs=méret] [conv=…] [status=progress]",
+          "syntax_en": "dd if=source of=target [bs=size] [conv=…] [status=progress]",
+          "key_options": [
+            {
+              "flag": "if=",
+              "hu": "Bemenet (forrás) – a bizonyíték",
+              "en": "Input (source) – the evidence"
+            },
+            {
+              "flag": "of=",
+              "hu": "Kimenet (cél) – ezt FELÜLÍRJA",
+              "en": "Output (target) – this gets OVERWRITTEN"
+            },
+            {
+              "flag": "bs=",
+              "hu": "Blokkméret (pl. 4M)",
+              "en": "Block size (e.g. 4M)"
+            },
+            {
+              "flag": "conv=noerror,sync",
+              "hu": "Olvasási hibánál folytatja, nullával tölt",
+              "en": "Continue on read errors, pad with zeros"
+            },
+            {
+              "flag": "status=progress",
+              "hu": "Előrehaladás kiírása",
+              "en": "Show progress"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo dd if=/dev/sdb of=/mnt/cel/kep.dd bs=4M conv=noerror,sync status=progress",
+              "hu": "Teljes lemez képfájlba",
+              "en": "Whole disk to an image file",
+              "effects": [
+                "data_loss",
+                "elevated",
+                "file_write"
+              ],
+              "forensic": "no_modify",
+              "expected_hu": "A forrás nem változik; az of= cél felülíródik",
+              "expected_en": "The source is not changed; the of= target is overwritten"
+            }
+          ],
+          "explanations": {
+            "overview": "Nyers másoló: nincs hash, nincs napló. Bizonyítékhoz inkább dc3dd vagy dcfldd. Az if= és of= felcserélése a bizonyítékot írja felül."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dc3dd",
+      "name": "dc3dd",
+      "aliases": [],
+      "summary_hu": "A dd forenzikus változata: hash, napló, hibakezelés.",
+      "summary_en": "Forensic variant of dd: hashing, logging, error handling.",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "dc3dd@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "dc3dd",
+          "syntax": "dc3dd if=forrás of=cél [hash=algoritmus] [log=napló]",
+          "syntax_en": "dc3dd if=source of=target [hash=algorithm] [log=log]",
+          "key_options": [
+            {
+              "flag": "if=",
+              "hu": "Bemenet (forrás)",
+              "en": "Input (source)"
+            },
+            {
+              "flag": "of=",
+              "hu": "Kimenet (cél) – felülírja",
+              "en": "Output (target) – overwritten"
+            },
+            {
+              "flag": "hash=",
+              "hu": "Hash képzés közben: md5, sha1, sha256 …",
+              "en": "Hash while imaging: md5, sha1, sha256 …"
+            },
+            {
+              "flag": "log=",
+              "hu": "Naplófájl",
+              "en": "Log file"
+            },
+            {
+              "flag": "ofsz=",
+              "hu": "Darabolás adott méretenként",
+              "en": "Split the output at the given size"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo dc3dd if=/dev/sdb of=kep.dd hash=sha256 log=kep.log",
+              "hu": "Kép, SHA-256 és napló egy lépésben",
+              "en": "Image, SHA-256 and log in one step",
+              "effects": [
+                "data_loss",
+                "elevated",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "errors": "A --help a hibakimenetre ír (Kali 2026.2-n mérve)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dcfldd",
+      "name": "dcfldd",
+      "aliases": [],
+      "summary_hu": "dd-alapú képalkotó hash-sel és többszörös kimenettel.",
+      "summary_en": "dd-based imager with hashing and multiple outputs.",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "dcfldd@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "dcfldd",
+          "syntax": "dcfldd if=forrás of=cél [hash=…] [hashlog=…]",
+          "syntax_en": "dcfldd if=source of=target [hash=…] [hashlog=…]",
+          "key_options": [
+            {
+              "flag": "if=",
+              "hu": "Bemenet (forrás)",
+              "en": "Input (source)"
+            },
+            {
+              "flag": "of=",
+              "hu": "Kimenet (cél) – felülírja; többször is megadható",
+              "en": "Output (target) – overwritten; may be given several times"
+            },
+            {
+              "flag": "hash=",
+              "hu": "Hash: md5, sha256 …",
+              "en": "Hash: md5, sha256 …"
+            },
+            {
+              "flag": "hashlog=",
+              "hu": "Hash naplófájlba",
+              "en": "Write the hash to a log file"
+            },
+            {
+              "flag": "hashwindow=",
+              "hu": "Hash szakaszonként is",
+              "en": "Hash per window as well"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo dcfldd if=/dev/sdb of=kep.dd hash=sha256 hashlog=kep.sha256",
+              "hu": "Kép SHA-256 naplóval",
+              "en": "Image with a SHA-256 log",
+              "effects": [
+                "data_loss",
+                "elevated",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ewfacquire",
+      "name": "ewfacquire",
+      "aliases": [],
+      "summary_hu": "E01 (EnCase) formátumú kép készítése; interaktívan kérdez.",
+      "summary_en": "Create an E01 (EnCase) image; asks questions interactively.",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "ewfacquire@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "ewf-tools",
+          "syntax": "ewfacquire [kapcsolók] forrás",
+          "syntax_en": "ewfacquire [options] source",
+          "key_options": [
+            {
+              "flag": "-t",
+              "hu": "Célfájl neve (kiterjesztés nélkül)",
+              "en": "Target file name (without extension)"
+            },
+            {
+              "flag": "-u",
+              "hu": "Kérdések nélkül, alapértékekkel",
+              "en": "No questions, use defaults"
+            },
+            {
+              "flag": "-c",
+              "hu": "Tömörítés",
+              "en": "Compression"
+            },
+            {
+              "flag": "-d",
+              "hu": "További hash: sha1, sha256",
+              "en": "Additional hash: sha1, sha256"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo ewfacquire -u -t ugy1 /dev/sdb",
+              "hu": "E01-kép kérdések nélkül",
+              "en": "E01 image without questions",
+              "effects": [
+                "elevated",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "overview": "Interaktív: alapból kérdéseket tesz fel (ügyszám, vizsgáló …). A CMDDeck gyűjtője ezért nem futtatja, csak a man-oldalát gyűjti."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ewfinfo",
+      "name": "ewfinfo",
+      "aliases": [],
+      "summary_hu": "E01-kép metaadatainak és hash-ének kiírása.",
+      "summary_en": "Print the metadata and hash of an E01 image.",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "ewfinfo@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "ewf-tools",
+          "syntax": "ewfinfo [kapcsolók] kep.E01",
+          "syntax_en": "ewfinfo [options] image.E01",
+          "key_options": [
+            {
+              "flag": "-d",
+              "hu": "Dátumformátum",
+              "en": "Date format"
+            },
+            {
+              "flag": "-f",
+              "hu": "Kimenet: text vagy dfxml",
+              "en": "Output: text or dfxml"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ewfinfo ugy1.E01",
+              "hu": "Ügyszám, vizsgáló, méret, tárolt MD5",
+              "en": "Case number, examiner, size, stored MD5",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sha256sum",
+      "name": "sha256sum",
+      "aliases": [
+        "hash"
+      ],
+      "summary_hu": "SHA-256 ellenőrzőösszeg számítása és ellenőrzése.",
+      "summary_en": "Compute and verify SHA-256 checksums.",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "sha256sum@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "sha256sum [kapcsolók] fájl…",
+          "syntax_en": "sha256sum [options] file…",
+          "key_options": [
+            {
+              "flag": "-c, --check",
+              "hu": "Ellenőrzés egy korábbi hash-listából",
+              "en": "Verify against an earlier hash list"
+            },
+            {
+              "flag": "-b, --binary",
+              "hu": "Bináris mód",
+              "en": "Binary mode"
+            },
+            {
+              "flag": "--quiet",
+              "hu": "Ellenőrzéskor csak a hibákat írja",
+              "en": "Print only failures when verifying"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sha256sum kep.dd > kep.dd.sha256",
+              "hu": "Hash mentése",
+              "en": "Save the hash",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sha256sum -c kep.dd.sha256",
+              "hu": "Későbbi ellenőrzés",
+              "en": "Verify later",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify",
+              "expected_hu": "kep.dd: OK",
+              "expected_en": "kep.dd: OK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "md5sum",
+      "name": "md5sum",
+      "aliases": [
+        "hash"
+      ],
+      "summary_hu": "MD5 ellenőrzőösszeg (csak kompatibilitásra; ütközés-érzékeny).",
+      "summary_en": "MD5 checksum (compatibility only; prone to collisions).",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "md5sum@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "coreutils",
+          "syntax": "md5sum [kapcsolók] fájl…",
+          "syntax_en": "md5sum [options] file…",
+          "key_options": [
+            {
+              "flag": "-c, --check",
+              "hu": "Ellenőrzés hash-listából",
+              "en": "Verify against a hash list"
+            },
+            {
+              "flag": "--quiet",
+              "hu": "Csak a hibák",
+              "en": "Failures only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "md5sum kep.dd",
+              "hu": "MD5 régi eszközökkel való összevetéshez",
+              "en": "MD5 for comparison with legacy tools",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mmls",
+      "name": "mmls",
+      "aliases": [],
+      "summary_hu": "Partíciós tábla kiírása képfájlból vagy eszközről.",
+      "summary_en": "Print the partition table of an image file or device.",
+      "categories": [
+        "kali-forensics-fs"
+      ],
+      "variants": [
+        {
+          "id": "mmls@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sleuthkit",
+          "syntax": "mmls [kapcsolók] kép",
+          "syntax_en": "mmls [options] image",
+          "key_options": [
+            {
+              "flag": "-t",
+              "hu": "Partíciós típus: dos, gpt …",
+              "en": "Partition type: dos, gpt …"
+            },
+            {
+              "flag": "-B",
+              "hu": "Méret bájtban is",
+              "en": "Size in bytes as well"
+            },
+            {
+              "flag": "-a",
+              "hu": "Csak a lefoglalt partíciók",
+              "en": "Allocated partitions only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "mmls kep.dd",
+              "hu": "Partíciók kezdőszektorral (ezt kéri az fls -o)",
+              "en": "Partitions with start sector (fls -o needs this)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fls",
+      "name": "fls",
+      "aliases": [],
+      "summary_hu": "Fájlok és törölt bejegyzések listája fájlrendszerből.",
+      "summary_en": "List files and deleted entries in a file system.",
+      "categories": [
+        "kali-forensics-fs"
+      ],
+      "variants": [
+        {
+          "id": "fls@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sleuthkit",
+          "syntax": "fls [kapcsolók] kép [inode]",
+          "syntax_en": "fls [options] image [inode]",
+          "key_options": [
+            {
+              "flag": "-o",
+              "hu": "Partíció kezdőszektora (az mmls-ből)",
+              "en": "Partition start sector (from mmls)"
+            },
+            {
+              "flag": "-r",
+              "hu": "Rekurzívan",
+              "en": "Recursively"
+            },
+            {
+              "flag": "-d",
+              "hu": "Csak a törölt bejegyzések",
+              "en": "Deleted entries only"
+            },
+            {
+              "flag": "-p",
+              "hu": "Teljes útvonal",
+              "en": "Full path"
+            },
+            {
+              "flag": "-m",
+              "hu": "Body-fájl kimenet idővonalhoz",
+              "en": "Body file output for a timeline"
+            }
+          ],
+          "examples": [
+            {
+              "command": "fls -o 2048 -r -d kep.dd",
+              "hu": "Törölt fájlok a 2048. szektortól kezdődő partíción",
+              "en": "Deleted files on the partition starting at sector 2048",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icat",
+      "name": "icat",
+      "aliases": [],
+      "summary_hu": "Fájl tartalmának kiírása inode-szám alapján (törölt is).",
+      "summary_en": "Output a file's content by inode number (deleted ones too).",
+      "categories": [
+        "kali-forensics-fs"
+      ],
+      "variants": [
+        {
+          "id": "icat@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sleuthkit",
+          "syntax": "icat [kapcsolók] kép inode",
+          "syntax_en": "icat [options] image inode",
+          "key_options": [
+            {
+              "flag": "-o",
+              "hu": "Partíció kezdőszektora",
+              "en": "Partition start sector"
+            },
+            {
+              "flag": "-r",
+              "hu": "Törölt fájl helyreállítási kísérlete",
+              "en": "Attempt to recover a deleted file"
+            },
+            {
+              "flag": "-s",
+              "hu": "Slack terület is",
+              "en": "Include slack space"
+            }
+          ],
+          "examples": [
+            {
+              "command": "icat -o 2048 kep.dd 1234 > fajl.bin",
+              "hu": "Az 1234-es inode tartalma fájlba",
+              "en": "Content of inode 1234 into a file",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "istat",
+      "name": "istat",
+      "aliases": [],
+      "summary_hu": "Egy inode részletes adatai: időbélyegek, méret, blokkok.",
+      "summary_en": "Details of one inode: timestamps, size, blocks.",
+      "categories": [
+        "kali-forensics-fs"
+      ],
+      "variants": [
+        {
+          "id": "istat@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sleuthkit",
+          "syntax": "istat [kapcsolók] kép inode",
+          "syntax_en": "istat [options] image inode",
+          "key_options": [
+            {
+              "flag": "-o",
+              "hu": "Partíció kezdőszektora",
+              "en": "Partition start sector"
+            },
+            {
+              "flag": "-z",
+              "hu": "Időzóna",
+              "en": "Time zone"
+            }
+          ],
+          "examples": [
+            {
+              "command": "istat -o 2048 kep.dd 1234",
+              "hu": "MAC-idők és blokklista",
+              "en": "MAC times and block list",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foremost",
+      "name": "foremost",
+      "aliases": [],
+      "summary_hu": "Fájlok kivágása (carving) fejléc/lábléc alapján.",
+      "summary_en": "Carve files by header/footer.",
+      "categories": [
+        "kali-forensics-recovery"
+      ],
+      "variants": [
+        {
+          "id": "foremost@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "foremost",
+          "syntax": "foremost [-t típusok] -i kép -o mappa",
+          "syntax_en": "foremost [-t types] -i image -o folder",
+          "key_options": [
+            {
+              "flag": "-t",
+              "hu": "Fájltípusok: jpg,pdf,doc,all …",
+              "en": "File types: jpg,pdf,doc,all …"
+            },
+            {
+              "flag": "-i",
+              "hu": "Bemeneti kép",
+              "en": "Input image"
+            },
+            {
+              "flag": "-o",
+              "hu": "Kimeneti mappa (üres legyen)",
+              "en": "Output folder (must be empty)"
+            },
+            {
+              "flag": "-T",
+              "hu": "Időbélyeges kimeneti mappa",
+              "en": "Timestamped output folder"
+            }
+          ],
+          "examples": [
+            {
+              "command": "foremost -t jpg,pdf -i kep.dd -o kivagott",
+              "hu": "JPG és PDF fájlok kivágása",
+              "en": "Carve JPG and PDF files",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "errors": "A -h a hibakimenetre ír (Kali 2026.2-n mérve)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "photorec",
+      "name": "photorec",
+      "aliases": [],
+      "summary_hu": "Fájlhelyreállítás fájlrendszertől függetlenül (szöveges menü).",
+      "summary_en": "File recovery independent of the file system (text menu).",
+      "categories": [
+        "kali-forensics-recovery"
+      ],
+      "variants": [
+        {
+          "id": "photorec@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "testdisk",
+          "syntax": "photorec [/log] [/d mappa] [eszköz|kép]",
+          "syntax_en": "photorec [/log] [/d folder] [device|image]",
+          "key_options": [
+            {
+              "flag": "/log",
+              "hu": "Naplófájl készítése",
+              "en": "Create a log file"
+            },
+            {
+              "flag": "/d",
+              "hu": "Helyreállított fájlok mappája",
+              "en": "Folder for recovered files"
+            },
+            {
+              "flag": "/cmd",
+              "hu": "Nem interaktív parancssor",
+              "en": "Non-interactive command line"
+            }
+          ],
+          "examples": [
+            {
+              "command": "photorec /log /d visszaallitott kep.dd",
+              "hu": "Helyreállítás képfájlból (menüvezérelt)",
+              "en": "Recovery from an image file (menu-driven)",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "overview": "Interaktív szöveges menü: a CMDDeck gyűjtője nem futtatja, csak a man-oldalát gyűjti."
+          }
+        }
+      ]
+    },
+    {
+      "id": "testdisk",
+      "name": "testdisk",
+      "aliases": [],
+      "summary_hu": "Partíciós tábla és boot szektor helyreállítása (szöveges menü).",
+      "summary_en": "Repair partition tables and boot sectors (text menu).",
+      "categories": [
+        "kali-forensics-recovery"
+      ],
+      "variants": [
+        {
+          "id": "testdisk@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "testdisk",
+          "syntax": "testdisk [/log] [eszköz|kép]",
+          "syntax_en": "testdisk [/log] [device|image]",
+          "key_options": [
+            {
+              "flag": "/log",
+              "hu": "Naplófájl",
+              "en": "Log file"
+            },
+            {
+              "flag": "/list",
+              "hu": "Partíciók listázása, módosítás nélkül",
+              "en": "List partitions without changing anything"
+            }
+          ],
+          "examples": [
+            {
+              "command": "testdisk /list kep.dd",
+              "hu": "Partíciók listája a képből",
+              "en": "Partitions in the image",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "overview": "Interaktív; az írási műveletek (Write) a lemezt módosítják. A CMDDeck gyűjtője nem futtatja."
+          }
+        }
+      ]
+    },
+    {
+      "id": "binwalk",
+      "name": "binwalk",
+      "aliases": [],
+      "summary_hu": "Beágyazott fájlok és firmware-részek keresése, kibontása.",
+      "summary_en": "Find and extract embedded files and firmware parts.",
+      "categories": [
+        "kali-forensics-recovery"
+      ],
+      "variants": [
+        {
+          "id": "binwalk@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "binwalk",
+          "syntax": "binwalk [kapcsolók] fájl",
+          "syntax_en": "binwalk [options] file",
+          "key_options": [
+            {
+              "flag": "-e, --extract",
+              "hu": "Felismert részek kibontása",
+              "en": "Extract recognised parts"
+            },
+            {
+              "flag": "-M, --matryoshka",
+              "hu": "Rekurzív kibontás",
+              "en": "Recursive extraction"
+            },
+            {
+              "flag": "-E, --entropy",
+              "hu": "Entrópiaelemzés",
+              "en": "Entropy analysis"
+            },
+            {
+              "flag": "-y, --include",
+              "hu": "Csak az illeszkedő aláírások",
+              "en": "Matching signatures only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "binwalk firmware.bin",
+              "hu": "Beágyazott részek listája eltolással",
+              "en": "Embedded parts with offsets",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "binwalk -e firmware.bin",
+              "hu": "Kibontás _firmware.bin.extracted mappába",
+              "en": "Extract into the _firmware.bin.extracted folder",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bulk_extractor",
+      "name": "bulk_extractor",
+      "aliases": [],
+      "summary_hu": "Képfájl átfésülése e-mailekre, URL-ekre, kártyaszámokra fájlrendszer nélkül.",
+      "summary_en": "Scan an image for e-mails, URLs and card numbers without a file system.",
+      "categories": [
+        "kali-forensics-recovery"
+      ],
+      "variants": [
+        {
+          "id": "bulk_extractor@kali",
+          "os": "linux",
+          "shell": "bash",
+          "package": "bulk-extractor",
+          "syntax": "bulk_extractor -o mappa [kapcsolók] kép",
+          "syntax_en": "bulk_extractor -o folder [options] image",
+          "key_options": [
+            {
+              "flag": "-o",
+              "hu": "Kimeneti mappa (nem létezhet)",
+              "en": "Output folder (must not exist)"
+            },
+            {
+              "flag": "-e",
+              "hu": "Szkenner bekapcsolása",
+              "en": "Enable a scanner"
+            },
+            {
+              "flag": "-x",
+              "hu": "Szkenner kikapcsolása",
+              "en": "Disable a scanner"
+            },
+            {
+              "flag": "-j",
+              "hu": "Szálak száma",
+              "en": "Number of threads"
+            }
+          ],
+          "examples": [
+            {
+              "command": "bulk_extractor -o be_eredmeny kep.dd",
+              "hu": "Teljes átfésülés, eredmények feature-fájlokban",
+              "en": "Full scan, results in feature files",
+              "effects": [
+                "file_write",
+                "sensitive"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "distro": "kali",
+          "explanations": {
+            "errors": "A -h 1-es kilépési kóddal tér vissza (Kali 2026.2-n mérve)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "file",
+      "name": "file",
+      "aliases": [],
+      "summary_hu": "Fájltípus felismerése tartalom (magic) alapján.",
+      "summary_en": "Identify a file type by its content (magic).",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "file@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "file",
+          "syntax": "file [kapcsolók] fájl…",
+          "syntax_en": "file [options] file…",
+          "key_options": [
+            {
+              "flag": "-b",
+              "hu": "Fájlnév nélkül",
+              "en": "Without the file name"
+            },
+            {
+              "flag": "-i, --mime",
+              "hu": "MIME-típus",
+              "en": "MIME type"
+            },
+            {
+              "flag": "-s",
+              "hu": "Speciális (eszköz) fájl olvasása",
+              "en": "Read special (device) files"
+            },
+            {
+              "flag": "-z",
+              "hu": "Tömörített tartalom vizsgálata",
+              "en": "Look inside compressed content"
+            }
+          ],
+          "examples": [
+            {
+              "command": "file -i gyanus.bin",
+              "hu": "MIME-típus a kiterjesztéstől függetlenül",
+              "en": "MIME type regardless of the extension",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "name": "strings",
+      "aliases": [],
+      "summary_hu": "Olvasható karakterláncok kinyerése bináris fájlból.",
+      "summary_en": "Extract printable strings from a binary file.",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "strings@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "binutils",
+          "syntax": "strings [kapcsolók] fájl",
+          "syntax_en": "strings [options] file",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Az egész fájl (nem csak az adatszakaszok)",
+              "en": "The whole file (not only the data sections)"
+            },
+            {
+              "flag": "-n",
+              "hu": "Legkisebb hossz",
+              "en": "Minimum length"
+            },
+            {
+              "flag": "-e l",
+              "hu": "16 bites little-endian (Windows-szöveg)",
+              "en": "16-bit little-endian (Windows text)"
+            },
+            {
+              "flag": "-t x",
+              "hu": "Eltolás hexában",
+              "en": "Offset in hex"
+            }
+          ],
+          "examples": [
+            {
+              "command": "strings -a -n 8 -t x minta.exe",
+              "hu": "Legalább 8 karakteres szövegek eltolással",
+              "en": "Strings of at least 8 characters with offsets",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "strings -a -e l minta.exe",
+              "hu": "UTF-16 (Windows) karakterláncok",
+              "en": "UTF-16 (Windows) strings",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xxd",
+      "name": "xxd",
+      "aliases": [],
+      "summary_hu": "Hexadecimális kiírás és visszaalakítás.",
+      "summary_en": "Hex dump and reverse conversion.",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "xxd@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "xxd",
+          "syntax": "xxd [kapcsolók] fájl",
+          "syntax_en": "xxd [options] file",
+          "key_options": [
+            {
+              "flag": "-l",
+              "hu": "Csak ennyi bájt",
+              "en": "Only this many bytes"
+            },
+            {
+              "flag": "-s",
+              "hu": "Kezdő eltolás",
+              "en": "Start offset"
+            },
+            {
+              "flag": "-r",
+              "hu": "Hexdumpból vissza binárisba",
+              "en": "From a hex dump back to binary"
+            },
+            {
+              "flag": "-p",
+              "hu": "Csak hex, tagolás nélkül",
+              "en": "Plain hex, no formatting"
+            }
+          ],
+          "examples": [
+            {
+              "command": "xxd -l 64 kep.dd",
+              "hu": "Az első 64 bájt (pl. MBR-aláírás)",
+              "en": "The first 64 bytes (e.g. the MBR signature)",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "explanations": {
+            "errors": "A -h 1-es kóddal, a hibakimenetre írja a súgót (Kali 2026.2-n mérve)."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hexdump",
+      "name": "hexdump",
+      "aliases": [],
+      "summary_hu": "Bájtok kiírása hex/ASCII formában.",
+      "summary_en": "Print bytes in hex/ASCII form.",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "hexdump@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "bsdextrautils",
+          "syntax": "hexdump [kapcsolók] fájl",
+          "syntax_en": "hexdump [options] file",
+          "key_options": [
+            {
+              "flag": "-C",
+              "hu": "Kanonikus hex+ASCII nézet",
+              "en": "Canonical hex+ASCII view"
+            },
+            {
+              "flag": "-n",
+              "hu": "Csak ennyi bájt",
+              "en": "Only this many bytes"
+            },
+            {
+              "flag": "-s",
+              "hu": "Kezdő eltolás",
+              "en": "Start offset"
+            }
+          ],
+          "examples": [
+            {
+              "command": "hexdump -C -n 512 kep.dd",
+              "hu": "Az első szektor hex+ASCII nézetben",
+              "en": "The first sector in hex+ASCII",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yara",
+      "name": "yara",
+      "aliases": [],
+      "summary_hu": "Fájlok illesztése YARA-szabályokra (kártevő-azonosítás).",
+      "summary_en": "Match files against YARA rules (malware identification).",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "yara@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "yara",
+          "syntax": "yara [kapcsolók] szabaly.yar cél",
+          "syntax_en": "yara [options] rules.yar target",
+          "key_options": [
+            {
+              "flag": "-r",
+              "hu": "Könyvtár rekurzívan",
+              "en": "Directory, recursively"
+            },
+            {
+              "flag": "-s",
+              "hu": "Illeszkedő karakterláncok kiírása",
+              "en": "Print matching strings"
+            },
+            {
+              "flag": "-m",
+              "hu": "Szabály-metaadatok",
+              "en": "Rule metadata"
+            },
+            {
+              "flag": "-w",
+              "hu": "Figyelmeztetések elrejtése",
+              "en": "Suppress warnings"
+            }
+          ],
+          "examples": [
+            {
+              "command": "yara -r -s szabalyok.yar ./minta",
+              "hu": "Rekurzív illesztés találati részletekkel",
+              "en": "Recursive matching with match details",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vol",
+      "name": "vol",
+      "aliases": [
+        "volatility"
+      ],
+      "summary_hu": "Volatility 3: memóriakép-elemzés (folyamatok, hálózat, registry).",
+      "summary_en": "Volatility 3: memory image analysis (processes, network, registry).",
+      "categories": [
+        "kali-forensics-memory"
+      ],
+      "variants": [
+        {
+          "id": "vol@kali",
+          "os": "linux",
+          "shell": "bash",
+          "package": "volatility3",
+          "syntax": "vol -f memoria.raw plugin [kapcsolók]",
+          "syntax_en": "vol -f memory.raw plugin [options]",
+          "key_options": [
+            {
+              "flag": "-f",
+              "hu": "Memóriakép fájl",
+              "en": "Memory image file"
+            },
+            {
+              "flag": "windows.pslist",
+              "hu": "Folyamatlista (Windows)",
+              "en": "Process list (Windows)"
+            },
+            {
+              "flag": "windows.netscan",
+              "hu": "Hálózati kapcsolatok",
+              "en": "Network connections"
+            },
+            {
+              "flag": "linux.pslist",
+              "hu": "Folyamatlista (Linux)",
+              "en": "Process list (Linux)"
+            },
+            {
+              "flag": "-o",
+              "hu": "Kimeneti mappa a kiírt fájloknak",
+              "en": "Output folder for dumped files"
+            }
+          ],
+          "examples": [
+            {
+              "command": "vol -f memoria.raw windows.pslist",
+              "hu": "Futó folyamatok a memóriaképből",
+              "en": "Running processes from the memory image",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "distro": "kali",
+          "explanations": {
+            "overview": "Első futáskor szimbólumtáblát próbálhat letölteni; offline környezetben előre telepített szimbólumcsomag kell."
+          }
+        }
+      ]
+    },
+    {
+      "id": "log2timeline",
+      "name": "log2timeline.py",
+      "aliases": [
+        "plaso",
+        "idővonal"
+      ],
+      "summary_hu": "Plaso: idővonal-adatbázis készítése képből vagy mappából.",
+      "summary_en": "Plaso: build a timeline database from an image or folder.",
+      "categories": [
+        "kali-forensics-timeline"
+      ],
+      "variants": [
+        {
+          "id": "log2timeline@kali",
+          "os": "linux",
+          "shell": "bash",
+          "package": "plaso",
+          "syntax": "log2timeline.py [kapcsolók] --storage-file kimenet.plaso forrás",
+          "syntax_en": "log2timeline.py [options] --storage-file output.plaso source",
+          "key_options": [
+            {
+              "flag": "--storage-file",
+              "hu": "Kimeneti .plaso adatbázis",
+              "en": "Output .plaso database"
+            },
+            {
+              "flag": "--parsers",
+              "hu": "Elemzők szűkítése",
+              "en": "Restrict the parsers"
+            },
+            {
+              "flag": "-z, --timezone",
+              "hu": "Forrás időzónája",
+              "en": "Source time zone"
+            }
+          ],
+          "examples": [
+            {
+              "command": "log2timeline.py --storage-file ido.plaso kep.dd",
+              "hu": "Teljes idővonal-gyűjtés a képből",
+              "en": "Full timeline extraction from the image",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "distro": "kali"
+        }
+      ]
+    },
+    {
+      "id": "psort",
+      "name": "psort.py",
+      "aliases": [
+        "plaso",
+        "idővonal"
+      ],
+      "summary_hu": "Plaso: idővonal szűrése és exportja (CSV, JSON …).",
+      "summary_en": "Plaso: filter and export a timeline (CSV, JSON …).",
+      "categories": [
+        "kali-forensics-timeline"
+      ],
+      "variants": [
+        {
+          "id": "psort@kali",
+          "os": "linux",
+          "shell": "bash",
+          "package": "plaso",
+          "syntax": "psort.py [-o formátum] [-w kimenet] tár.plaso [szűrő]",
+          "syntax_en": "psort.py [-o format] [-w output] store.plaso [filter]",
+          "key_options": [
+            {
+              "flag": "-o",
+              "hu": "Kimeneti formátum: dynamic, l2tcsv, json_line …",
+              "en": "Output format: dynamic, l2tcsv, json_line …"
+            },
+            {
+              "flag": "-w",
+              "hu": "Kimeneti fájl",
+              "en": "Output file"
+            },
+            {
+              "flag": "-z",
+              "hu": "Kimeneti időzóna",
+              "en": "Output time zone"
+            }
+          ],
+          "examples": [
+            {
+              "command": "psort.py -o l2tcsv -w ido.csv ido.plaso",
+              "hu": "Idővonal CSV-be",
+              "en": "Timeline to CSV",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ],
+          "distro": "kali"
+        }
+      ]
+    },
+    {
+      "id": "nmap",
+      "name": "nmap",
+      "aliases": [
+        "portscan"
+      ],
+      "summary_hu": "Hálózati felderítés: élő gépek, nyitott portok, szolgáltatásverziók.",
+      "summary_en": "Network discovery: live hosts, open ports, service versions.",
+      "categories": [
+        "kali-recon-net"
+      ],
+      "variants": [
+        {
+          "id": "nmap@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "nmap",
+          "syntax": "nmap [kapcsolók] cél…",
+          "syntax_en": "nmap [options] target…",
+          "key_options": [
+            {
+              "flag": "-sn",
+              "hu": "Csak gépfelderítés, portvizsgálat nélkül",
+              "en": "Host discovery only, no port scan"
+            },
+            {
+              "flag": "-sV",
+              "hu": "Szolgáltatásverzió felismerése",
+              "en": "Service version detection"
+            },
+            {
+              "flag": "-p <portok>",
+              "hu": "Vizsgált portok",
+              "en": "Ports to scan"
+            },
+            {
+              "flag": "-oA <név>",
+              "hu": "Kimenet mindhárom formátumban",
+              "en": "Output in all three formats"
+            },
+            {
+              "flag": "-T<0-5>",
+              "hu": "Időzítés (alacsony = kíméletesebb)",
+              "en": "Timing (lower = gentler)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "nmap -sn 192.168.1.0/24",
+              "hu": "Élő gépek a saját alhálózaton",
+              "en": "Live hosts on your own subnet",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "nmap -sV -p 22,80,443 192.168.1.10 -oA vizsgalat",
+              "hu": "Verziófelismerés három porton, mentéssel",
+              "en": "Version detection on three ports, saved",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netdiscover",
+      "name": "netdiscover",
+      "aliases": [],
+      "summary_hu": "Élő gépek felderítése ARP-kérésekkel a helyi hálózaton.",
+      "summary_en": "Discover live hosts on the local network using ARP.",
+      "categories": [
+        "kali-recon-net"
+      ],
+      "variants": [
+        {
+          "id": "netdiscover@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "netdiscover",
+          "syntax": "netdiscover [kapcsolók]",
+          "syntax_en": "netdiscover [options]",
+          "key_options": [
+            {
+              "flag": "-r <tartomány>",
+              "hu": "Vizsgált tartomány",
+              "en": "Range to scan"
+            },
+            {
+              "flag": "-i <eszköz>",
+              "hu": "Hálózati csatoló",
+              "en": "Network interface"
+            },
+            {
+              "flag": "-p",
+              "hu": "Passzív mód: csak figyel",
+              "en": "Passive mode: listen only"
+            },
+            {
+              "flag": "-P",
+              "hu": "Nem interaktív kimenet",
+              "en": "Non-interactive output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo netdiscover -p -P -i eth0",
+              "hu": "Passzív figyelés, csak hallgat",
+              "en": "Passive listening only",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo netdiscover -r 192.168.1.0/24 -P",
+              "hu": "Aktív ARP-felderítés a saját tartományon",
+              "en": "Active ARP discovery of your own range",
+              "effects": [
+                "network_send",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arp-scan",
+      "name": "arp-scan",
+      "aliases": [],
+      "summary_hu": "ARP-alapú gépfelderítés a helyi alhálózaton, gyártóval.",
+      "summary_en": "ARP-based host discovery on the local subnet, with vendor.",
+      "categories": [
+        "kali-recon-net"
+      ],
+      "variants": [
+        {
+          "id": "arp-scan@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "arp-scan",
+          "syntax": "arp-scan [kapcsolók] cél…",
+          "syntax_en": "arp-scan [options] target…",
+          "key_options": [
+            {
+              "flag": "-l, --localnet",
+              "hu": "A csatoló teljes alhálózata",
+              "en": "The interface's whole subnet"
+            },
+            {
+              "flag": "-I <eszköz>",
+              "hu": "Hálózati csatoló",
+              "en": "Network interface"
+            },
+            {
+              "flag": "-x, --plain",
+              "hu": "Egyszerű kimenet fejléc nélkül",
+              "en": "Plain output without header"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo arp-scan -l",
+              "hu": "A helyi alhálózat gépei",
+              "en": "Hosts on the local subnet",
+              "effects": [
+                "network_send",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo arp-scan -I eth0 -x 192.168.1.0/24",
+              "hu": "Megadott tartomány, egyszerű kimenet",
+              "en": "Given range, plain output",
+              "effects": [
+                "network_send",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "masscan",
+      "name": "masscan",
+      "aliases": [],
+      "summary_hu": "Nagyon gyors portvizsgáló; a sebességet mindig korlátozd.",
+      "summary_en": "Very fast port scanner; always limit the rate.",
+      "categories": [
+        "kali-recon-net"
+      ],
+      "variants": [
+        {
+          "id": "masscan@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "masscan",
+          "syntax": "masscan cél -p portok [kapcsolók]",
+          "syntax_en": "masscan target -p ports [options]",
+          "key_options": [
+            {
+              "flag": "-p <portok>",
+              "hu": "Vizsgált portok",
+              "en": "Ports to scan"
+            },
+            {
+              "flag": "--rate <csomag/s>",
+              "hu": "Küldési sebesség korlátja",
+              "en": "Send-rate limit"
+            },
+            {
+              "flag": "-oL <fájl>",
+              "hu": "Lista formátumú kimenet",
+              "en": "List-format output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo masscan 192.168.1.0/24 -p 80,443 --rate 100",
+              "hu": "Két port a saját hálózaton, 100 csomag/s-mal",
+              "en": "Two ports on your own network at 100 packets/s",
+              "effects": [
+                "network_send",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tcpdump",
+      "name": "tcpdump",
+      "aliases": [],
+      "summary_hu": "Hálózati forgalom rögzítése és szűrése.",
+      "summary_en": "Capture and filter network traffic.",
+      "categories": [
+        "kali-recon-net"
+      ],
+      "variants": [
+        {
+          "id": "tcpdump@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "tcpdump",
+          "syntax": "tcpdump [kapcsolók] [szűrő]",
+          "syntax_en": "tcpdump [options] [filter]",
+          "key_options": [
+            {
+              "flag": "-i <eszköz>",
+              "hu": "Csatoló (any = mind)",
+              "en": "Interface (any = all)"
+            },
+            {
+              "flag": "-w <fájl>",
+              "hu": "Mentés pcap fájlba",
+              "en": "Write to a pcap file"
+            },
+            {
+              "flag": "-r <fájl>",
+              "hu": "Pcap fájl olvasása",
+              "en": "Read a pcap file"
+            },
+            {
+              "flag": "-n",
+              "hu": "Nincs névfeloldás",
+              "en": "No name resolution"
+            },
+            {
+              "flag": "-c <db>",
+              "hu": "Ennyi csomag után kilép",
+              "en": "Exit after this many packets"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo tcpdump -i eth0 -n -c 50 port 53",
+              "hu": "50 DNS-csomag megjelenítése",
+              "en": "Show 50 DNS packets",
+              "effects": [
+                "read",
+                "elevated",
+                "sensitive"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo tcpdump -i eth0 -w rogzites.pcap",
+              "hu": "Forgalom mentése fájlba",
+              "en": "Save traffic to a file",
+              "effects": [
+                "file_write",
+                "elevated",
+                "sensitive"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "tcpdump -n -r rogzites.pcap",
+              "hu": "Mentett rögzítés visszaolvasása",
+              "en": "Read back a saved capture",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tshark",
+      "name": "tshark",
+      "aliases": [
+        "wireshark"
+      ],
+      "summary_hu": "A Wireshark parancssoros változata: rögzítés és protokollelemzés.",
+      "summary_en": "Wireshark's command-line version: capture and protocol analysis.",
+      "categories": [
+        "kali-recon-net"
+      ],
+      "variants": [
+        {
+          "id": "tshark@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "tshark",
+          "syntax": "tshark [kapcsolók]",
+          "syntax_en": "tshark [options]",
+          "key_options": [
+            {
+              "flag": "-i <eszköz>",
+              "hu": "Csatoló",
+              "en": "Interface"
+            },
+            {
+              "flag": "-r <fájl>",
+              "hu": "Pcap olvasása",
+              "en": "Read a pcap"
+            },
+            {
+              "flag": "-Y <szűrő>",
+              "hu": "Megjelenítési szűrő",
+              "en": "Display filter"
+            },
+            {
+              "flag": "-T fields -e <mező>",
+              "hu": "Csak a megadott mezők",
+              "en": "Only the given fields"
+            },
+            {
+              "flag": "-z <stat>",
+              "hu": "Statisztika",
+              "en": "Statistics"
+            }
+          ],
+          "examples": [
+            {
+              "command": "tshark -r rogzites.pcap -Y http.request -T fields -e http.host",
+              "hu": "HTTP-kérések célgépei a rögzítésből",
+              "en": "HTTP request hosts from the capture",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "tshark -r rogzites.pcap -q -z conv,ip",
+              "hu": "IP-beszélgetések összesítése",
+              "en": "IP conversation summary",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traceroute",
+      "name": "traceroute",
+      "aliases": [],
+      "summary_hu": "Az útvonal ugrásainak listája a célig.",
+      "summary_en": "List the hops along the route to a target.",
+      "categories": [
+        "kali-recon-net"
+      ],
+      "variants": [
+        {
+          "id": "traceroute@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "traceroute",
+          "syntax": "traceroute [kapcsolók] cél",
+          "syntax_en": "traceroute [options] target",
+          "key_options": [
+            {
+              "flag": "-n",
+              "hu": "Nincs névfeloldás",
+              "en": "No name resolution"
+            },
+            {
+              "flag": "-I",
+              "hu": "ICMP echo próbák",
+              "en": "ICMP echo probes"
+            },
+            {
+              "flag": "-T",
+              "hu": "TCP SYN próbák (root)",
+              "en": "TCP SYN probes (root)"
+            },
+            {
+              "flag": "-m <ugrás>",
+              "hu": "Legnagyobb ugrásszám",
+              "en": "Maximum hops"
+            }
+          ],
+          "examples": [
+            {
+              "command": "traceroute -n example.com",
+              "hu": "Útvonal névfeloldás nélkül",
+              "en": "Route without name resolution",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sslscan",
+      "name": "sslscan",
+      "aliases": [],
+      "summary_hu": "Egy szerver TLS-protokolljainak, titkosítóinak és tanúsítványának vizsgálata.",
+      "summary_en": "Check a server's TLS protocols, ciphers and certificate.",
+      "categories": [
+        "kali-recon-web"
+      ],
+      "variants": [
+        {
+          "id": "sslscan@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sslscan",
+          "syntax": "sslscan [kapcsolók] gép[:port]",
+          "syntax_en": "sslscan [options] host[:port]",
+          "key_options": [
+            {
+              "flag": "--no-colour",
+              "hu": "Színek nélkül",
+              "en": "Without colours"
+            },
+            {
+              "flag": "--show-certificate",
+              "hu": "Tanúsítvány részletei",
+              "en": "Certificate details"
+            },
+            {
+              "flag": "--xml=<fájl>",
+              "hu": "XML kimenet",
+              "en": "XML output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sslscan example.com:443",
+              "hu": "TLS-beállítások áttekintése",
+              "en": "Overview of TLS settings",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sslyze",
+      "name": "sslyze",
+      "aliases": [],
+      "summary_hu": "TLS-konfiguráció részletes elemzése, JSON kimenettel.",
+      "summary_en": "Detailed TLS configuration analysis with JSON output.",
+      "categories": [
+        "kali-recon-web"
+      ],
+      "variants": [
+        {
+          "id": "sslyze@linux",
+          "os": "linux",
+          "shell": "bash",
+          "distro": "kali",
+          "package": "sslyze",
+          "syntax": "sslyze [kapcsolók] gép[:port]",
+          "syntax_en": "sslyze [options] host[:port]",
+          "key_options": [
+            {
+              "flag": "--json_out=<fájl>",
+              "hu": "JSON kimenet",
+              "en": "JSON output"
+            },
+            {
+              "flag": "--certinfo",
+              "hu": "Tanúsítványadatok",
+              "en": "Certificate info"
+            },
+            {
+              "flag": "--mozilla_config=<szint>",
+              "hu": "Összevetés a Mozilla ajánlással",
+              "en": "Compare with Mozilla's recommendation"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sslyze --mozilla_config=intermediate example.com",
+              "hu": "Megfelel-e a Mozilla ajánlásnak",
+              "en": "Does it meet Mozilla's recommendation",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whatweb",
+      "name": "whatweb",
+      "aliases": [],
+      "summary_hu": "Webhely technológiáinak felismerése (szerver, CMS, keretrendszer).",
+      "summary_en": "Identify a website's technologies (server, CMS, framework).",
+      "categories": [
+        "kali-recon-web"
+      ],
+      "variants": [
+        {
+          "id": "whatweb@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "whatweb",
+          "syntax": "whatweb [kapcsolók] URL…",
+          "syntax_en": "whatweb [options] URL…",
+          "key_options": [
+            {
+              "flag": "-a <1-4>",
+              "hu": "Agresszivitás (1 = egy kérés)",
+              "en": "Aggression (1 = one request)"
+            },
+            {
+              "flag": "-v",
+              "hu": "Részletes kimenet",
+              "en": "Verbose output"
+            },
+            {
+              "flag": "--log-json=<fájl>",
+              "hu": "JSON napló",
+              "en": "JSON log"
+            }
+          ],
+          "examples": [
+            {
+              "command": "whatweb -a 1 https://example.com",
+              "hu": "Technológiák egyetlen kéréssel",
+              "en": "Technologies with a single request",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wafw00f",
+      "name": "wafw00f",
+      "aliases": [],
+      "summary_hu": "Webalkalmazás-tűzfal (WAF) felismerése.",
+      "summary_en": "Detect a web application firewall (WAF).",
+      "categories": [
+        "kali-recon-web"
+      ],
+      "variants": [
+        {
+          "id": "wafw00f@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "wafw00f",
+          "syntax": "wafw00f [kapcsolók] URL",
+          "syntax_en": "wafw00f [options] URL",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Minden WAF-ot keres, nem áll meg az elsőnél",
+              "en": "Find all WAFs, don't stop at the first"
+            },
+            {
+              "flag": "-l",
+              "hu": "Felismerhető WAF-ok listája",
+              "en": "List detectable WAFs"
+            },
+            {
+              "flag": "-o <fájl>",
+              "hu": "Kimenet fájlba",
+              "en": "Output to a file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "wafw00f https://example.com",
+              "hu": "Van-e WAF a webhely előtt",
+              "en": "Is there a WAF in front of the site",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nikto",
+      "name": "nikto",
+      "aliases": [],
+      "summary_hu": "Webszerver ismert hibáinak és hibás beállításainak vizsgálata.",
+      "summary_en": "Scan a web server for known issues and misconfigurations.",
+      "categories": [
+        "kali-recon-web"
+      ],
+      "variants": [
+        {
+          "id": "nikto@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "nikto",
+          "syntax": "nikto -h cél [kapcsolók]",
+          "syntax_en": "nikto -h target [options]",
+          "key_options": [
+            {
+              "flag": "-h <cél>",
+              "hu": "Vizsgált gép vagy URL",
+              "en": "Host or URL to scan"
+            },
+            {
+              "flag": "-p <port>",
+              "hu": "Port",
+              "en": "Port"
+            },
+            {
+              "flag": "-o <fájl> -Format <f>",
+              "hu": "Jelentés fájlba (htm, csv, json)",
+              "en": "Report to a file (htm, csv, json)"
+            },
+            {
+              "flag": "-Tuning <x>",
+              "hu": "Vizsgálati csoportok",
+              "en": "Test groups"
+            }
+          ],
+          "examples": [
+            {
+              "command": "nikto -h https://teszt.sajat.hu -o jelentes.html -Format htm",
+              "hu": "Saját webszerver vizsgálata, HTML jelentés",
+              "en": "Scan your own web server, HTML report",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gobuster",
+      "name": "gobuster",
+      "aliases": [],
+      "summary_hu": "Könyvtárak, aldomainek, virtuális gépek keresése szólistával.",
+      "summary_en": "Find directories, subdomains, virtual hosts with a wordlist.",
+      "categories": [
+        "kali-recon-web"
+      ],
+      "variants": [
+        {
+          "id": "gobuster@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "gobuster",
+          "syntax": "gobuster mód [kapcsolók]",
+          "syntax_en": "gobuster mode [options]",
+          "key_options": [
+            {
+              "flag": "dir -u <URL>",
+              "hu": "Könyvtárkeresés",
+              "en": "Directory search"
+            },
+            {
+              "flag": "dns -d <domain>",
+              "hu": "Aldomain-keresés",
+              "en": "Subdomain search"
+            },
+            {
+              "flag": "-w <szólista>",
+              "hu": "Szólista",
+              "en": "Wordlist"
+            },
+            {
+              "flag": "-t <szál>",
+              "hu": "Párhuzamos szálak",
+              "en": "Parallel threads"
+            },
+            {
+              "flag": "--delay <idő>",
+              "hu": "Várakozás a kérések között",
+              "en": "Delay between requests"
+            }
+          ],
+          "examples": [
+            {
+              "command": "gobuster dir -u https://teszt.sajat.hu -w /usr/share/wordlists/dirb/common.txt -t 5",
+              "hu": "Könyvtárak a saját webhelyen, 5 szállal",
+              "en": "Directories on your own site, 5 threads",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "gobuster dns -d sajat.hu -w /usr/share/wordlists/dirb/small.txt",
+              "hu": "Aldomainek a saját domainben",
+              "en": "Subdomains in your own domain",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ffuf",
+      "name": "ffuf",
+      "aliases": [],
+      "summary_hu": "Gyors webes tartalomkereső: a FUZZ szót a szólista elemeire cseréli.",
+      "summary_en": "Fast web content discovery: replaces the word FUZZ with wordlist entries.",
+      "categories": [
+        "kali-recon-web"
+      ],
+      "variants": [
+        {
+          "id": "ffuf@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "ffuf",
+          "syntax": "ffuf -u URL/FUZZ -w szólista [kapcsolók]",
+          "syntax_en": "ffuf -u URL/FUZZ -w wordlist [options]",
+          "key_options": [
+            {
+              "flag": "-u <URL>",
+              "hu": "Cél, FUZZ helyőrzővel",
+              "en": "Target with FUZZ placeholder"
+            },
+            {
+              "flag": "-w <szólista>",
+              "hu": "Szólista",
+              "en": "Wordlist"
+            },
+            {
+              "flag": "-mc <kódok>",
+              "hu": "Csak ezek a válaszkódok",
+              "en": "Only these status codes"
+            },
+            {
+              "flag": "-rate <db/s>",
+              "hu": "Kérések másodpercenként",
+              "en": "Requests per second"
+            },
+            {
+              "flag": "-o <fájl>",
+              "hu": "Kimenet fájlba",
+              "en": "Output to a file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ffuf -u https://teszt.sajat.hu/FUZZ -w /usr/share/wordlists/dirb/common.txt -mc 200,301 -rate 10",
+              "hu": "Létező útvonalak, 10 kérés/s",
+              "en": "Existing paths at 10 requests/s",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dirb",
+      "name": "dirb",
+      "aliases": [],
+      "summary_hu": "Webes könyvtárkereső beépített szólistákkal.",
+      "summary_en": "Web directory scanner with built-in wordlists.",
+      "categories": [
+        "kali-recon-web"
+      ],
+      "variants": [
+        {
+          "id": "dirb@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "dirb",
+          "syntax": "dirb URL [szólista] [kapcsolók]",
+          "syntax_en": "dirb URL [wordlist] [options]",
+          "key_options": [
+            {
+              "flag": "-o <fájl>",
+              "hu": "Kimenet fájlba",
+              "en": "Output to a file"
+            },
+            {
+              "flag": "-z <ms>",
+              "hu": "Késleltetés kérések között",
+              "en": "Delay between requests"
+            },
+            {
+              "flag": "-r",
+              "hu": "Nem rekurzív",
+              "en": "Not recursive"
+            }
+          ],
+          "examples": [
+            {
+              "command": "dirb https://teszt.sajat.hu -r -z 100",
+              "hu": "Nem rekurzív keresés, 100 ms szünettel",
+              "en": "Non-recursive scan, 100 ms delay",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fierce",
+      "name": "fierce",
+      "aliases": [],
+      "summary_hu": "DNS-felderítés: aldomainek és közeli címtartományok.",
+      "summary_en": "DNS reconnaissance: subdomains and nearby address ranges.",
+      "categories": [
+        "kali-osint-dns"
+      ],
+      "variants": [
+        {
+          "id": "fierce@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "fierce",
+          "syntax": "fierce --domain domain [kapcsolók]",
+          "syntax_en": "fierce --domain domain [options]",
+          "key_options": [
+            {
+              "flag": "--domain <d>",
+              "hu": "Vizsgált domain",
+              "en": "Domain to check"
+            },
+            {
+              "flag": "--subdomain-file <f>",
+              "hu": "Aldomain-szólista",
+              "en": "Subdomain wordlist"
+            },
+            {
+              "flag": "--dns-servers <ip>",
+              "hu": "Használt DNS-szerver",
+              "en": "DNS server to use"
+            }
+          ],
+          "examples": [
+            {
+              "command": "fierce --domain sajat.hu",
+              "hu": "Aldomainek és zónaátadás próbája",
+              "en": "Subdomains and zone transfer attempt",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sublist3r",
+      "name": "sublist3r",
+      "aliases": [],
+      "summary_hu": "Aldomainek gyűjtése keresőkből és nyilvános forrásokból.",
+      "summary_en": "Collect subdomains from search engines and public sources.",
+      "categories": [
+        "kali-osint-dns"
+      ],
+      "variants": [
+        {
+          "id": "sublist3r@linux",
+          "os": "linux",
+          "shell": "bash",
+          "distro": "kali",
+          "package": "sublist3r",
+          "syntax": "sublist3r -d domain [kapcsolók]",
+          "syntax_en": "sublist3r -d domain [options]",
+          "key_options": [
+            {
+              "flag": "-d <domain>",
+              "hu": "Domain",
+              "en": "Domain"
+            },
+            {
+              "flag": "-o <fájl>",
+              "hu": "Kimenet fájlba",
+              "en": "Output to a file"
+            },
+            {
+              "flag": "-e <források>",
+              "hu": "Csak ezek a források",
+              "en": "Only these sources"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sublist3r -d sajat.hu -o aldomainek.txt",
+              "hu": "Aldomainek nyilvános forrásokból",
+              "en": "Subdomains from public sources",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dnstwist",
+      "name": "dnstwist",
+      "aliases": [],
+      "summary_hu": "Elgépelt, megtévesztő domainváltozatok keresése (adathalászat elleni védelem).",
+      "summary_en": "Find typo and lookalike domain variants (anti-phishing).",
+      "categories": [
+        "kali-osint-dns"
+      ],
+      "variants": [
+        {
+          "id": "dnstwist@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "dnstwist",
+          "syntax": "dnstwist [kapcsolók] domain",
+          "syntax_en": "dnstwist [options] domain",
+          "key_options": [
+            {
+              "flag": "-r, --registered",
+              "hu": "Csak a regisztrált változatok",
+              "en": "Registered variants only"
+            },
+            {
+              "flag": "-f <formátum>",
+              "hu": "Kimenet: cli, csv, json",
+              "en": "Output: cli, csv, json"
+            },
+            {
+              "flag": "-w, --whois",
+              "hu": "Whois-adatok is",
+              "en": "Whois data too"
+            }
+          ],
+          "examples": [
+            {
+              "command": "dnstwist -r sajat.hu",
+              "hu": "A domain regisztrált hasonmásai",
+              "en": "Registered lookalikes of the domain",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exiv2",
+      "name": "exiv2",
+      "aliases": [],
+      "summary_hu": "Kép-metaadatok (EXIF, IPTC, XMP) olvasása.",
+      "summary_en": "Read image metadata (EXIF, IPTC, XMP).",
+      "categories": [
+        "kali-osint-metadata"
+      ],
+      "variants": [
+        {
+          "id": "exiv2@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "exiv2",
+          "syntax": "exiv2 [kapcsolók] [művelet] fájl…",
+          "syntax_en": "exiv2 [options] [action] file…",
+          "key_options": [
+            {
+              "flag": "-pa",
+              "hu": "Minden metaadat",
+              "en": "All metadata"
+            },
+            {
+              "flag": "-pt",
+              "hu": "EXIF-címkék",
+              "en": "EXIF tags"
+            },
+            {
+              "flag": "rm",
+              "hu": "Metaadat törlése (módosít!)",
+              "en": "Delete metadata (modifies!)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "exiv2 -pa kep.jpg",
+              "hu": "Minden metaadat kiírása",
+              "en": "Print all metadata",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mat2",
+      "name": "mat2",
+      "aliases": [],
+      "summary_hu": "Metaadatok eltávolítása megosztás előtt (tisztított másolatot készít).",
+      "summary_en": "Remove metadata before sharing (writes a cleaned copy).",
+      "categories": [
+        "kali-osint-metadata"
+      ],
+      "variants": [
+        {
+          "id": "mat2@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "mat2",
+          "syntax": "mat2 [kapcsolók] fájl…",
+          "syntax_en": "mat2 [options] file…",
+          "key_options": [
+            {
+              "flag": "-s, --show",
+              "hu": "Csak megmutatja a metaadatokat",
+              "en": "Only show the metadata"
+            },
+            {
+              "flag": "--inplace",
+              "hu": "Az eredetit írja felül",
+              "en": "Overwrite the original"
+            },
+            {
+              "flag": "-L, --lightweight",
+              "hu": "Kíméletes tisztítás",
+              "en": "Lightweight cleaning"
+            }
+          ],
+          "examples": [
+            {
+              "command": "mat2 -s dokumentum.pdf",
+              "hu": "Mit tartalmaz a fájl metaadatként",
+              "en": "What metadata the file contains",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "mat2 dokumentum.pdf",
+              "hu": "Tisztított másolat: dokumentum.cleaned.pdf",
+              "en": "Cleaned copy: dokumentum.cleaned.pdf",
+              "effects": [
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ewfverify",
+      "name": "ewfverify",
+      "aliases": [],
+      "summary_hu": "EWF (E01) kép belső hash-ének ellenőrzése.",
+      "summary_en": "Verify the internal hash of an EWF (E01) image.",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "ewfverify@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "ewf-tools",
+          "syntax": "ewfverify [kapcsolók] kép.E01",
+          "syntax_en": "ewfverify [options] image.E01",
+          "key_options": [
+            {
+              "flag": "-d <alg>",
+              "hu": "További hash (sha1, sha256)",
+              "en": "Extra hash (sha1, sha256)"
+            },
+            {
+              "flag": "-q",
+              "hu": "Csendes mód",
+              "en": "Quiet mode"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ewfverify -d sha256 bizonyitek.E01",
+              "hu": "Kép épségének ellenőrzése",
+              "en": "Check the image's integrity",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guymager",
+      "name": "guymager",
+      "aliases": [],
+      "summary_hu": "Grafikus képalkotó program (dd, E01, AFF) hash-ellenőrzéssel.",
+      "summary_en": "Graphical imaging program (dd, E01, AFF) with hash verification.",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "guymager@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "guymager",
+          "syntax": "guymager [kapcsolók]",
+          "syntax_en": "guymager [options]",
+          "key_options": [
+            {
+              "flag": "log=<fájl>",
+              "hu": "Naplófájl",
+              "en": "Log file"
+            },
+            {
+              "flag": "cfg=<fájl>",
+              "hu": "Beállításfájl",
+              "en": "Config file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo guymager",
+              "hu": "A grafikus felület indítása",
+              "en": "Start the graphical interface",
+              "effects": [
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hashdeep",
+      "name": "hashdeep",
+      "aliases": [],
+      "summary_hu": "Rekurzív hash-lista készítése és ellenőrzése (audit).",
+      "summary_en": "Create and audit recursive hash lists.",
+      "categories": [
+        "kali-forensics-imaging"
+      ],
+      "variants": [
+        {
+          "id": "hashdeep@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "hashdeep",
+          "syntax": "hashdeep [kapcsolók] fájl…",
+          "syntax_en": "hashdeep [options] file…",
+          "key_options": [
+            {
+              "flag": "-r",
+              "hu": "Rekurzív",
+              "en": "Recursive"
+            },
+            {
+              "flag": "-c <alg>",
+              "hu": "Algoritmusok (md5,sha256)",
+              "en": "Algorithms (md5,sha256)"
+            },
+            {
+              "flag": "-a -k <lista>",
+              "hu": "Audit a lista alapján",
+              "en": "Audit against the list"
+            },
+            {
+              "flag": "-l",
+              "hu": "Relatív útvonalak",
+              "en": "Relative paths"
+            }
+          ],
+          "examples": [
+            {
+              "command": "hashdeep -c sha256 -r -l bizonyitek/ > hashek.txt",
+              "hu": "Hash-lista a mappáról",
+              "en": "Hash list of the folder",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "hashdeep -c sha256 -r -l -a -k hashek.txt bizonyitek/",
+              "hu": "Változott-e valami",
+              "en": "Has anything changed",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ssdeep",
+      "name": "ssdeep",
+      "aliases": [],
+      "summary_hu": "Fuzzy hash: hasonló, de nem azonos fájlok megtalálása.",
+      "summary_en": "Fuzzy hashing: find similar but not identical files.",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "ssdeep@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "ssdeep",
+          "syntax": "ssdeep [kapcsolók] fájl…",
+          "syntax_en": "ssdeep [options] file…",
+          "key_options": [
+            {
+              "flag": "-r",
+              "hu": "Rekurzív",
+              "en": "Recursive"
+            },
+            {
+              "flag": "-m <fájl>",
+              "hu": "Összevetés ismert hashekkel",
+              "en": "Match against known hashes"
+            },
+            {
+              "flag": "-d",
+              "hu": "Hasonló fájlok a bemenetben",
+              "en": "Similar files within the input"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ssdeep -r -d minta/",
+              "hu": "Egymáshoz hasonló fájlok",
+              "en": "Files similar to each other",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fsstat",
+      "name": "fsstat",
+      "aliases": [],
+      "summary_hu": "Fájlrendszer adatai (típus, méret, blokkok) egy képben.",
+      "summary_en": "File system details (type, size, blocks) in an image.",
+      "categories": [
+        "kali-forensics-fs"
+      ],
+      "variants": [
+        {
+          "id": "fsstat@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sleuthkit",
+          "syntax": "fsstat [kapcsolók] kép",
+          "syntax_en": "fsstat [options] image",
+          "key_options": [
+            {
+              "flag": "-o <szektor>",
+              "hu": "Partíció kezdete",
+              "en": "Partition offset"
+            },
+            {
+              "flag": "-f <típus>",
+              "hu": "Fájlrendszer típusa",
+              "en": "File system type"
+            }
+          ],
+          "examples": [
+            {
+              "command": "fsstat -o 2048 kep.dd",
+              "hu": "A partíció fájlrendszerének adatai",
+              "en": "The partition's file system details",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tsk_recover",
+      "name": "tsk_recover",
+      "aliases": [],
+      "summary_hu": "Fájlok kimentése képből (alapból a törölteket).",
+      "summary_en": "Export files from an image (deleted ones by default).",
+      "categories": [
+        "kali-forensics-fs"
+      ],
+      "variants": [
+        {
+          "id": "tsk_recover@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sleuthkit",
+          "syntax": "tsk_recover [kapcsolók] kép célmappa",
+          "syntax_en": "tsk_recover [options] image outdir",
+          "key_options": [
+            {
+              "flag": "-e",
+              "hu": "Minden fájl, nem csak a törölt",
+              "en": "All files, not only deleted"
+            },
+            {
+              "flag": "-o <szektor>",
+              "hu": "Partíció kezdete",
+              "en": "Partition offset"
+            }
+          ],
+          "examples": [
+            {
+              "command": "tsk_recover -o 2048 kep.dd visszaallitott/",
+              "hu": "Törölt fájlok kimentése",
+              "en": "Export deleted files",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mactime",
+      "name": "mactime",
+      "aliases": [],
+      "summary_hu": "Idővonal készítése fls -m (body) kimenetből.",
+      "summary_en": "Build a timeline from fls -m (body) output.",
+      "categories": [
+        "kali-forensics-timeline"
+      ],
+      "variants": [
+        {
+          "id": "mactime@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "sleuthkit",
+          "syntax": "mactime -b body [kapcsolók] [idő]",
+          "syntax_en": "mactime -b body [options] [time]",
+          "key_options": [
+            {
+              "flag": "-b <fájl>",
+              "hu": "Body fájl",
+              "en": "Body file"
+            },
+            {
+              "flag": "-d",
+              "hu": "CSV kimenet",
+              "en": "CSV output"
+            },
+            {
+              "flag": "-z <zóna>",
+              "hu": "Időzóna",
+              "en": "Time zone"
+            }
+          ],
+          "examples": [
+            {
+              "command": "fls -r -m / kep.dd > body.txt && mactime -b body.txt -d -z UTC > idovonal.csv",
+              "hu": "Fájlrendszer-idővonal CSV-ben",
+              "en": "File system timeline as CSV",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scalpel",
+      "name": "scalpel",
+      "aliases": [],
+      "summary_hu": "Fájlkivágás (carving) fejléc/lábléc minták alapján.",
+      "summary_en": "File carving based on header/footer patterns.",
+      "categories": [
+        "kali-forensics-recovery"
+      ],
+      "variants": [
+        {
+          "id": "scalpel@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "scalpel",
+          "syntax": "scalpel [kapcsolók] kép",
+          "syntax_en": "scalpel [options] image",
+          "key_options": [
+            {
+              "flag": "-c <conf>",
+              "hu": "Mintafájl",
+              "en": "Pattern file"
+            },
+            {
+              "flag": "-o <mappa>",
+              "hu": "Kimeneti mappa (üres legyen)",
+              "en": "Output folder (must be empty)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "scalpel -c /etc/scalpel/scalpel.conf -o kivagott/ kep.dd",
+              "hu": "Fájlok kivágása a képből",
+              "en": "Carve files from the image",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extundelete",
+      "name": "extundelete",
+      "aliases": [],
+      "summary_hu": "Törölt fájlok visszaállítása ext3/ext4 fájlrendszerről.",
+      "summary_en": "Recover deleted files from ext3/ext4.",
+      "categories": [
+        "kali-forensics-recovery"
+      ],
+      "variants": [
+        {
+          "id": "extundelete@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "extundelete",
+          "syntax": "extundelete [kapcsolók] eszköz|kép",
+          "syntax_en": "extundelete [options] device|image",
+          "key_options": [
+            {
+              "flag": "--restore-all",
+              "hu": "Minden törölt fájl",
+              "en": "All deleted files"
+            },
+            {
+              "flag": "--restore-file <út>",
+              "hu": "Egy fájl",
+              "en": "One file"
+            },
+            {
+              "flag": "-o <mappa>",
+              "hu": "Kimeneti mappa",
+              "en": "Output folder"
+            }
+          ],
+          "examples": [
+            {
+              "command": "extundelete kep.dd --restore-all -o visszaallitott/",
+              "hu": "Törölt fájlok a képből",
+              "en": "Deleted files from the image",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ext4magic",
+      "name": "ext4magic",
+      "aliases": [],
+      "summary_hu": "Ext3/ext4 visszaállítás a napló (journal) alapján.",
+      "summary_en": "Ext3/ext4 recovery using the journal.",
+      "categories": [
+        "kali-forensics-recovery"
+      ],
+      "variants": [
+        {
+          "id": "ext4magic@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "ext4magic",
+          "syntax": "ext4magic eszköz|kép [kapcsolók]",
+          "syntax_en": "ext4magic device|image [options]",
+          "key_options": [
+            {
+              "flag": "-r",
+              "hu": "Visszaállítás",
+              "en": "Recover"
+            },
+            {
+              "flag": "-a / -b <idő>",
+              "hu": "Időablak",
+              "en": "Time window"
+            },
+            {
+              "flag": "-d <mappa>",
+              "hu": "Kimeneti mappa",
+              "en": "Output folder"
+            }
+          ],
+          "examples": [
+            {
+              "command": "ext4magic kep.dd -r -d visszaallitott/",
+              "hu": "Visszaállítás a napló alapján",
+              "en": "Recover using the journal",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdfid",
+      "name": "pdfid",
+      "aliases": [],
+      "summary_hu": "PDF gyorsvizsgálat: JavaScript, automatikus műveletek, beágyazott fájlok.",
+      "summary_en": "Quick PDF triage: JavaScript, auto actions, embedded files.",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "pdfid@linux",
+          "os": "linux",
+          "shell": "bash",
+          "distro": "kali",
+          "package": "pdfid",
+          "syntax": "pdfid [kapcsolók] fájl.pdf",
+          "syntax_en": "pdfid [options] file.pdf",
+          "key_options": [
+            {
+              "flag": "-e",
+              "hu": "Bővített statisztika",
+              "en": "Extended statistics"
+            },
+            {
+              "flag": "-a",
+              "hu": "Minden kulcsszó",
+              "en": "All keywords"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pdfid gyanus.pdf",
+              "hu": "Kockázatos elemek száma",
+              "en": "Count of risky elements",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdf-parser",
+      "name": "pdf-parser",
+      "aliases": [],
+      "summary_hu": "PDF objektumok elemzése és kibontása.",
+      "summary_en": "Parse and extract PDF objects.",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "pdf-parser@linux",
+          "os": "linux",
+          "shell": "bash",
+          "distro": "kali",
+          "package": "pdf-parser",
+          "syntax": "pdf-parser [kapcsolók] fájl.pdf",
+          "syntax_en": "pdf-parser [options] file.pdf",
+          "key_options": [
+            {
+              "flag": "-s <szó>",
+              "hu": "Keresés objektumokban",
+              "en": "Search objects"
+            },
+            {
+              "flag": "-o <id>",
+              "hu": "Adott objektum",
+              "en": "Specific object"
+            },
+            {
+              "flag": "-f",
+              "hu": "Szűrők dekódolása",
+              "en": "Decode filters"
+            },
+            {
+              "flag": "-a",
+              "hu": "Statisztika",
+              "en": "Statistics"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pdf-parser -s /JavaScript gyanus.pdf",
+              "hu": "JavaScriptet tartalmazó objektumok",
+              "en": "Objects containing JavaScript",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "olevba",
+      "name": "olevba",
+      "aliases": [
+        "oletools"
+      ],
+      "summary_hu": "Office-makrók (VBA) kinyerése és gyanús elemeik jelzése.",
+      "summary_en": "Extract Office macros (VBA) and flag suspicious parts.",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "olevba@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "python3-oletools",
+          "syntax": "olevba [kapcsolók] fájl",
+          "syntax_en": "olevba [options] file",
+          "key_options": [
+            {
+              "flag": "-a",
+              "hu": "Csak elemzés, kód nélkül",
+              "en": "Analysis only, without code"
+            },
+            {
+              "flag": "-c",
+              "hu": "Csak a kód",
+              "en": "Code only"
+            },
+            {
+              "flag": "--decode",
+              "hu": "Kódolt karakterláncok",
+              "en": "Decoded strings"
+            },
+            {
+              "flag": "-j",
+              "hu": "JSON kimenet",
+              "en": "JSON output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "olevba -a gyanus.docm",
+              "hu": "Makrók gyanús elemei",
+              "en": "Suspicious macro elements",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steghide",
+      "name": "steghide",
+      "aliases": [],
+      "summary_hu": "Kép/hangfájlba rejtett adat ellenőrzése.",
+      "summary_en": "Check for data hidden in image/audio files.",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "steghide@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "steghide",
+          "syntax": "steghide parancs [kapcsolók]",
+          "syntax_en": "steghide command [options]",
+          "key_options": [
+            {
+              "flag": "info <fájl>",
+              "hu": "Hordozó adatai, van-e beágyazás",
+              "en": "Cover details, any embedding"
+            },
+            {
+              "flag": "extract -sf <fájl>",
+              "hu": "Kibontás (ismert jelszóval)",
+              "en": "Extract (with a known passphrase)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "steghide info kep.jpg",
+              "hu": "Hordozó adatai",
+              "en": "Cover file details",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regripper",
+      "name": "regripper",
+      "aliases": [
+        "rip.pl"
+      ],
+      "summary_hu": "Windows rendszerleíró-fájlok (hive) elemzése bővítményekkel.",
+      "summary_en": "Analyse Windows registry hive files with plugins.",
+      "categories": [
+        "kali-forensics-files"
+      ],
+      "variants": [
+        {
+          "id": "regripper@linux",
+          "os": "linux",
+          "shell": "bash",
+          "distro": "kali",
+          "package": "regripper",
+          "syntax": "regripper -r hive [-p bővítmény | -f profil]",
+          "syntax_en": "regripper -r hive [-p plugin | -f profile]",
+          "key_options": [
+            {
+              "flag": "-r <hive>",
+              "hu": "Hive fájl",
+              "en": "Hive file"
+            },
+            {
+              "flag": "-p <bővítmény>",
+              "hu": "Egy bővítmény",
+              "en": "One plugin"
+            },
+            {
+              "flag": "-f <profil>",
+              "hu": "Profil (system, software, ntuser)",
+              "en": "Profile (system, software, ntuser)"
+            },
+            {
+              "flag": "-l",
+              "hu": "Bővítmények listája",
+              "en": "List plugins"
+            }
+          ],
+          "examples": [
+            {
+              "command": "regripper -r SYSTEM -f system > system.txt",
+              "hu": "SYSTEM hive teljes elemzése",
+              "en": "Full analysis of the SYSTEM hive",
+              "effects": [
+                "read",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chkrootkit",
+      "name": "chkrootkit",
+      "aliases": [],
+      "summary_hu": "Ismert rootkitek nyomainak keresése.",
+      "summary_en": "Look for signs of known rootkits.",
+      "categories": [
+        "kali-forensics-malware"
+      ],
+      "variants": [
+        {
+          "id": "chkrootkit@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "chkrootkit",
+          "syntax": "chkrootkit [kapcsolók] [teszt…]",
+          "syntax_en": "chkrootkit [options] [test…]",
+          "key_options": [
+            {
+              "flag": "-q",
+              "hu": "Csak a gyanús találatok",
+              "en": "Only suspicious findings"
+            },
+            {
+              "flag": "-r <gyökér>",
+              "hu": "Csatolt rendszer vizsgálata",
+              "en": "Check a mounted system"
+            },
+            {
+              "flag": "-l",
+              "hu": "Tesztek listája",
+              "en": "List tests"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo chkrootkit -q",
+              "hu": "Élő rendszer gyorsvizsgálata",
+              "en": "Quick check of the live system",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "sudo chkrootkit -r /mnt/bizonyitek",
+              "hu": "Csak olvashatóan csatolt kép vizsgálata",
+              "en": "Check a read-only mounted image",
+              "effects": [
+                "read",
+                "elevated"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rkhunter",
+      "name": "rkhunter",
+      "aliases": [],
+      "summary_hu": "Rootkit- és rendszerintegritás-ellenőrzés.",
+      "summary_en": "Rootkit and system integrity checks.",
+      "categories": [
+        "kali-forensics-malware"
+      ],
+      "variants": [
+        {
+          "id": "rkhunter@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "rkhunter",
+          "syntax": "rkhunter [kapcsolók]",
+          "syntax_en": "rkhunter [options]",
+          "key_options": [
+            {
+              "flag": "--check",
+              "hu": "Ellenőrzés",
+              "en": "Run checks"
+            },
+            {
+              "flag": "--sk",
+              "hu": "Nem vár billentyűre",
+              "en": "Don't wait for keypress"
+            },
+            {
+              "flag": "--rwo",
+              "hu": "Csak a figyelmeztetések",
+              "en": "Warnings only"
+            },
+            {
+              "flag": "--propupd",
+              "hu": "Alapállapot frissítése (módosít)",
+              "en": "Update baseline (modifies)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "sudo rkhunter --check --sk --rwo",
+              "hu": "Ellenőrzés, csak figyelmeztetések",
+              "en": "Check, warnings only",
+              "effects": [
+                "read",
+                "file_write",
+                "elevated"
+              ],
+              "forensic": "may_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clamscan",
+      "name": "clamscan",
+      "aliases": [
+        "clamav"
+      ],
+      "summary_hu": "Kártevő-keresés ClamAV aláírásokkal.",
+      "summary_en": "Malware scan with ClamAV signatures.",
+      "categories": [
+        "kali-forensics-malware"
+      ],
+      "variants": [
+        {
+          "id": "clamscan@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "clamav",
+          "syntax": "clamscan [kapcsolók] fájl|mappa",
+          "syntax_en": "clamscan [options] file|folder",
+          "key_options": [
+            {
+              "flag": "-r",
+              "hu": "Rekurzív",
+              "en": "Recursive"
+            },
+            {
+              "flag": "-i",
+              "hu": "Csak a fertőzött fájlok",
+              "en": "Only infected files"
+            },
+            {
+              "flag": "-l <fájl>",
+              "hu": "Napló",
+              "en": "Log file"
+            },
+            {
+              "flag": "--remove",
+              "hu": "Törli a találatot (bizonyítékon tilos)",
+              "en": "Deletes hits (never on evidence)"
+            }
+          ],
+          "examples": [
+            {
+              "command": "clamscan -r -i /mnt/bizonyitek",
+              "hu": "Csatolt kép vizsgálata, csak találatok",
+              "en": "Scan mounted image, hits only",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radare2",
+      "name": "radare2",
+      "aliases": [
+        "r2",
+        "rabin2"
+      ],
+      "summary_hu": "Visszafejtő keretrendszer: bináris fájlok szétszedése, elemzése.",
+      "summary_en": "Reverse engineering framework: disassemble and analyse binaries.",
+      "categories": [
+        "kali-forensics-malware"
+      ],
+      "variants": [
+        {
+          "id": "radare2@linux",
+          "os": "linux",
+          "shell": "bash",
+          "package": "radare2",
+          "syntax": "r2 [kapcsolók] fájl",
+          "syntax_en": "r2 [options] file",
+          "key_options": [
+            {
+              "flag": "-A",
+              "hu": "Automatikus elemzés",
+              "en": "Auto analysis"
+            },
+            {
+              "flag": "-q -c <parancs>",
+              "hu": "Parancs futtatása és kilépés",
+              "en": "Run a command and exit"
+            },
+            {
+              "flag": "rabin2 -I",
+              "hu": "Fájlfejléc adatai",
+              "en": "Header info"
+            }
+          ],
+          "examples": [
+            {
+              "command": "rabin2 -I minta.bin",
+              "hu": "Bináris fejléc adatai",
+              "en": "Binary header details",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "r2 -A -q -c afl minta.bin",
+              "hu": "Függvények listája",
+              "en": "List of functions",
+              "effects": [
+                "read"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subfinder",
+      "name": "subfinder",
+      "aliases": [],
+      "summary_hu": "Passzív aldomain-gyűjtő (ProjectDiscovery, GitHub).",
+      "summary_en": "Passive subdomain finder (ProjectDiscovery, GitHub).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "subfinder@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "subfinder -d domain [kapcsolók]",
+          "syntax_en": "subfinder -d domain [options]",
+          "key_options": [
+            {
+              "flag": "-d <domain>",
+              "hu": "Domain",
+              "en": "Domain"
+            },
+            {
+              "flag": "-o <fájl>",
+              "hu": "Kimenet",
+              "en": "Output"
+            },
+            {
+              "flag": "-silent",
+              "hu": "Csak a találatok",
+              "en": "Results only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest",
+              "hu": "Telepítés Go-val",
+              "en": "Install with Go",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "subfinder -d sajat.hu -silent",
+              "hu": "Aldomainek listája",
+              "en": "List of subdomains",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "httpx",
+      "name": "httpx",
+      "aliases": [],
+      "summary_hu": "Élő webszerverek, címek, technológiák gyors ellenőrzése (ProjectDiscovery).",
+      "summary_en": "Quickly probe live web servers, titles, technologies (ProjectDiscovery).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "httpx@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "httpx -l lista [kapcsolók]",
+          "syntax_en": "httpx -l list [options]",
+          "key_options": [
+            {
+              "flag": "-l <fájl>",
+              "hu": "Gépek listája",
+              "en": "Host list"
+            },
+            {
+              "flag": "-title",
+              "hu": "Oldalcím",
+              "en": "Page title"
+            },
+            {
+              "flag": "-status-code",
+              "hu": "Válaszkód",
+              "en": "Status code"
+            },
+            {
+              "flag": "-tech-detect",
+              "hu": "Technológiák",
+              "en": "Technologies"
+            },
+            {
+              "flag": "-rl <db/s>",
+              "hu": "Kéréskorlát",
+              "en": "Rate limit"
+            }
+          ],
+          "examples": [
+            {
+              "command": "go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest",
+              "hu": "Telepítés Go-val",
+              "en": "Install with Go",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "httpx -l aldomainek.txt -title -status-code -rl 10",
+              "hu": "Mely aldomaineken fut web",
+              "en": "Which subdomains serve web",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dnsx",
+      "name": "dnsx",
+      "aliases": [],
+      "summary_hu": "Tömeges DNS-lekérdező (ProjectDiscovery).",
+      "summary_en": "Bulk DNS resolver (ProjectDiscovery).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "dnsx@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "dnsx -l lista [kapcsolók]",
+          "syntax_en": "dnsx -l list [options]",
+          "key_options": [
+            {
+              "flag": "-l <fájl>",
+              "hu": "Nevek listája",
+              "en": "Name list"
+            },
+            {
+              "flag": "-a, -aaaa, -cname",
+              "hu": "Rekordtípusok",
+              "en": "Record types"
+            },
+            {
+              "flag": "-resp",
+              "hu": "Válasz kiírása",
+              "en": "Show response"
+            }
+          ],
+          "examples": [
+            {
+              "command": "go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest",
+              "hu": "Telepítés Go-val",
+              "en": "Install with Go",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "dnsx -l aldomainek.txt -a -resp",
+              "hu": "A-rekordok feloldása",
+              "en": "Resolve A records",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "katana",
+      "name": "katana",
+      "aliases": [],
+      "summary_hu": "Webhely-bejáró (crawler) végpontok gyűjtésére (ProjectDiscovery).",
+      "summary_en": "Web crawler for collecting endpoints (ProjectDiscovery).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "katana@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "katana -u URL [kapcsolók]",
+          "syntax_en": "katana -u URL [options]",
+          "key_options": [
+            {
+              "flag": "-u <URL>",
+              "hu": "Kezdő URL",
+              "en": "Start URL"
+            },
+            {
+              "flag": "-d <mélység>",
+              "hu": "Bejárási mélység",
+              "en": "Crawl depth"
+            },
+            {
+              "flag": "-rl <db/s>",
+              "hu": "Kéréskorlát",
+              "en": "Rate limit"
+            }
+          ],
+          "examples": [
+            {
+              "command": "go install github.com/projectdiscovery/katana/cmd/katana@latest",
+              "hu": "Telepítés Go-val",
+              "en": "Install with Go",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "katana -u https://teszt.sajat.hu -d 2 -rl 5",
+              "hu": "Saját webhely végpontjai",
+              "en": "Endpoints of your own site",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "assetfinder",
+      "name": "assetfinder",
+      "aliases": [],
+      "summary_hu": "Domainhez kapcsolódó domainek és aldomainek (tomnomnom).",
+      "summary_en": "Domains and subdomains related to a domain (tomnomnom).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "assetfinder@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "assetfinder [--subs-only] domain",
+          "syntax_en": "assetfinder [--subs-only] domain",
+          "key_options": [
+            {
+              "flag": "--subs-only",
+              "hu": "Csak aldomainek",
+              "en": "Subdomains only"
+            }
+          ],
+          "examples": [
+            {
+              "command": "go install github.com/tomnomnom/assetfinder@latest",
+              "hu": "Telepítés Go-val",
+              "en": "Install with Go",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "assetfinder --subs-only sajat.hu",
+              "hu": "Aldomainek nyilvános forrásokból",
+              "en": "Subdomains from public sources",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waybackurls",
+      "name": "waybackurls",
+      "aliases": [],
+      "summary_hu": "A Wayback Machine-ben archivált URL-ek egy domainről (tomnomnom).",
+      "summary_en": "URLs archived in the Wayback Machine for a domain (tomnomnom).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "waybackurls@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "waybackurls domain",
+          "syntax_en": "waybackurls domain",
+          "key_options": [
+            {
+              "flag": "-no-subs",
+              "hu": "Aldomainek nélkül",
+              "en": "Without subdomains"
+            },
+            {
+              "flag": "-dates",
+              "hu": "Archiválás dátuma",
+              "en": "Archive dates"
+            }
+          ],
+          "examples": [
+            {
+              "command": "go install github.com/tomnomnom/waybackurls@latest",
+              "hu": "Telepítés Go-val",
+              "en": "Install with Go",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "waybackurls sajat.hu > archiv.txt",
+              "hu": "Archivált URL-ek mentése",
+              "en": "Save archived URLs",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gau",
+      "name": "gau",
+      "aliases": [],
+      "summary_hu": "Ismert URL-ek gyűjtése archívumokból (Wayback, Common Crawl, OTX).",
+      "summary_en": "Fetch known URLs from archives (Wayback, Common Crawl, OTX).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "gau@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "gau [kapcsolók] domain",
+          "syntax_en": "gau [options] domain",
+          "key_options": [
+            {
+              "flag": "--subs",
+              "hu": "Aldomainekkel",
+              "en": "Include subdomains"
+            },
+            {
+              "flag": "--o <fájl>",
+              "hu": "Kimenet",
+              "en": "Output"
+            },
+            {
+              "flag": "--blacklist <kit>",
+              "hu": "Kihagyott kiterjesztések",
+              "en": "Skipped extensions"
+            }
+          ],
+          "examples": [
+            {
+              "command": "go install github.com/lc/gau/v2/cmd/gau@latest",
+              "hu": "Telepítés Go-val",
+              "en": "Install with Go",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "gau --blacklist png,jpg,css sajat.hu",
+              "hu": "Archivált URL-ek képek nélkül",
+              "en": "Archived URLs without images",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "photon",
+      "name": "photon",
+      "aliases": [],
+      "summary_hu": "Webhely-bejáró OSINT-adatokhoz (URL-ek, fájlok, JS-végpontok).",
+      "summary_en": "Crawler for OSINT data (URLs, files, JS endpoints).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "photon@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "python3 photon.py -u URL [kapcsolók]",
+          "syntax_en": "python3 photon.py -u URL [options]",
+          "key_options": [
+            {
+              "flag": "-u <URL>",
+              "hu": "Kezdő URL",
+              "en": "Start URL"
+            },
+            {
+              "flag": "-l <szint>",
+              "hu": "Mélység",
+              "en": "Depth"
+            },
+            {
+              "flag": "-o <mappa>",
+              "hu": "Kimeneti mappa",
+              "en": "Output folder"
+            },
+            {
+              "flag": "-d <mp>",
+              "hu": "Késleltetés",
+              "en": "Delay"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git clone https://github.com/s0md3v/Photon.git && pip install -r Photon/requirements.txt",
+              "hu": "Letöltés GitHubról és függőségek",
+              "en": "Clone from GitHub and install dependencies",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "python3 Photon/photon.py -u https://teszt.sajat.hu -l 2 -d 1",
+              "hu": "Saját webhely bejárása",
+              "en": "Crawl your own site",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shodan",
+      "name": "shodan",
+      "aliases": [],
+      "summary_hu": "A Shodan keresőmotor parancssori kliense (API-kulcs kell).",
+      "summary_en": "Shodan search engine CLI (API key required).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "shodan@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "shodan parancs [kapcsolók]",
+          "syntax_en": "shodan command [options]",
+          "key_options": [
+            {
+              "flag": "init <kulcs>",
+              "hu": "API-kulcs beállítása",
+              "en": "Set API key"
+            },
+            {
+              "flag": "host <ip>",
+              "hu": "Egy cím adatai",
+              "en": "Details of an address"
+            },
+            {
+              "flag": "search <lekérdezés>",
+              "hu": "Keresés",
+              "en": "Search"
+            },
+            {
+              "flag": "myip",
+              "hu": "Saját nyilvános cím",
+              "en": "Own public address"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pip install shodan",
+              "hu": "Telepítés pip-pel (github.com/achillean/shodan-python)",
+              "en": "Install with pip (github.com/achillean/shodan-python)",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "shodan host 203.0.113.10",
+              "hu": "Mit lát a Shodan a saját címedről",
+              "en": "What Shodan sees about your own address",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "waymore",
+      "name": "waymore",
+      "aliases": [],
+      "summary_hu": "Archivált URL-ek és válaszok bővebb gyűjtése (xnl-h4ck3r).",
+      "summary_en": "Broader collection of archived URLs and responses (xnl-h4ck3r).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "waymore@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "waymore -i domain [kapcsolók]",
+          "syntax_en": "waymore -i domain [options]",
+          "key_options": [
+            {
+              "flag": "-i <domain>",
+              "hu": "Bemenet",
+              "en": "Input"
+            },
+            {
+              "flag": "-mode U",
+              "hu": "Csak URL-ek",
+              "en": "URLs only"
+            },
+            {
+              "flag": "-oU <fájl>",
+              "hu": "URL-kimenet",
+              "en": "URL output"
+            }
+          ],
+          "examples": [
+            {
+              "command": "pip install git+https://github.com/xnl-h4ck3r/waymore.git",
+              "hu": "Telepítés GitHubról pip-pel",
+              "en": "Install from GitHub with pip",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "waymore -i sajat.hu -mode U -oU urlek.txt",
+              "hu": "Archivált URL-ek",
+              "en": "Archived URLs",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud_enum",
+      "name": "cloud_enum",
+      "aliases": [],
+      "summary_hu": "Nyilvános felhőtárolók keresése egy cégnévhez (AWS, Azure, GCP).",
+      "summary_en": "Find public cloud storage for a company name (AWS, Azure, GCP).",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "cloud_enum@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "python3 cloud_enum.py -k kulcsszó [kapcsolók]",
+          "syntax_en": "python3 cloud_enum.py -k keyword [options]",
+          "key_options": [
+            {
+              "flag": "-k <szó>",
+              "hu": "Kulcsszó (cégnév)",
+              "en": "Keyword (company name)"
+            },
+            {
+              "flag": "--disable-gcp",
+              "hu": "GCP kihagyása",
+              "en": "Skip GCP"
+            },
+            {
+              "flag": "-l <fájl>",
+              "hu": "Napló",
+              "en": "Log file"
+            }
+          ],
+          "examples": [
+            {
+              "command": "git clone https://github.com/initstring/cloud_enum.git && pip install -r cloud_enum/requirements.txt",
+              "hu": "Letöltés GitHubról és függőségek",
+              "en": "Clone from GitHub and install dependencies",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "python3 cloud_enum/cloud_enum.py -k sajatceg",
+              "hu": "Saját cég nyilvános tárolói",
+              "en": "Your own company's public buckets",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "osmedeus",
+      "name": "osmedeus",
+      "aliases": [],
+      "summary_hu": "Felderítési munkafolyamat-motor több OSINT-eszköz összefűzésére.",
+      "summary_en": "Recon workflow engine chaining several OSINT tools.",
+      "categories": [
+        "kali-osint-github"
+      ],
+      "variants": [
+        {
+          "id": "osmedeus@linux",
+          "os": "linux",
+          "shell": "bash",
+          "syntax": "osmedeus scan -t cél [kapcsolók]",
+          "syntax_en": "osmedeus scan -t target [options]",
+          "key_options": [
+            {
+              "flag": "scan -t <cél>",
+              "hu": "Vizsgálat indítása",
+              "en": "Start a scan"
+            },
+            {
+              "flag": "-f <folyamat>",
+              "hu": "Munkafolyamat",
+              "en": "Workflow"
+            }
+          ],
+          "examples": [
+            {
+              "command": "go install -v github.com/j3ssie/osmedeus@latest",
+              "hu": "Telepítés Go-val",
+              "en": "Install with Go",
+              "effects": [
+                "network_send",
+                "file_write"
+              ],
+              "forensic": "no_modify"
+            },
+            {
+              "command": "osmedeus scan -f general -t sajat.hu",
+              "hu": "Általános felderítés a saját domainre",
+              "en": "General recon on your own domain",
+              "effects": [
+                "network_send"
+              ],
+              "forensic": "no_modify"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+LSBLK(8)                     System Administration                    LSBLK(8)
+
+NAME
+       lsblk - show block devices
+
+SYNOPSIS
+       lsblk [options] [device...]
+
+DESCRIPTION
+       [MINTA] CMDDeck sample text, abbreviated. Not the original manual page.
+       Shows disks, partitions and other block devices as a tree, using
+       information from sysfs and udev. Wording is CMDDeck's own.
+
+OPTIONS
+       -a, --all
+           Include devices that report zero size.
+
+       -d, --nodeps
+           Show whole disks only, without partitions.
+
+       -f, --fs
+           Add filesystem type, label, UUID and mount point.
+
+       -J, --json
+           Print the result as JSON.
+
+       -o, --output list
+           Choose the columns to show.
+
+       -p, --paths
+           Show complete /dev paths.
+
+EXIT STATUS
+       0      success
+       1      failure
+       32     none of the named devices exist
+       64     only some of the named devices exist

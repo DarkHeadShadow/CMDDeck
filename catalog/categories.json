@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "note": "Kategóriafa: rendszer → szakasz. A gyökér azonosítója határozza meg a rendszert ('windows' = Windows, minden más Linux). 'warning_hu': a sheet tetején megjelenő figyelmeztetés.",
+  "categories": [
+    {
+      "id": "linux",
+      "name_hu": "Linux",
+      "name_en": "Linux",
+      "color": "green",
+      "icon": "🐧"
+    },
+    {
+      "id": "linux-files",
+      "parent": "linux",
+      "name_hu": "Fájlok, könyvtárak",
+      "name_en": "Files, directories",
+      "color": "green",
+      "icon": "📁"
+    },
+    {
+      "id": "linux-text",
+      "parent": "linux",
+      "name_hu": "Szöveg",
+      "name_en": "Text",
+      "color": "green",
+      "icon": "📝"
+    },
+    {
+      "id": "linux-disks",
+      "parent": "linux",
+      "name_hu": "Lemezek",
+      "name_en": "Disks",
+      "color": "green",
+      "icon": "💽"
+    },
+    {
+      "id": "linux-processes",
+      "parent": "linux",
+      "name_hu": "Folyamatok, szolgáltatások",
+      "name_en": "Processes, services",
+      "color": "green",
+      "icon": "⚙️"
+    },
+    {
+      "id": "linux-users",
+      "parent": "linux",
+      "name_hu": "Felhasználók, jogok",
+      "name_en": "Users, permissions",
+      "color": "green",
+      "icon": "👤"
+    },
+    {
+      "id": "linux-packages",
+      "parent": "linux",
+      "name_hu": "Csomagok",
+      "name_en": "Packages",
+      "color": "green",
+      "icon": "📦"
+    },
+    {
+      "id": "linux-network",
+      "parent": "linux",
+      "name_hu": "Hálózat",
+      "name_en": "Network",
+      "color": "green",
+      "icon": "📡"
+    },
+    {
+      "id": "linux-remote",
+      "parent": "linux",
+      "name_hu": "Távoli munka",
+      "name_en": "Remote work",
+      "color": "green",
+      "icon": "🔐"
+    },
+    {
+      "id": "windows",
+      "name_hu": "Windows",
+      "name_en": "Windows",
+      "color": "blue",
+      "icon": "🪟"
+    },
+    {
+      "id": "windows-files",
+      "parent": "windows",
+      "name_hu": "Fájlok",
+      "name_en": "Files",
+      "color": "blue",
+      "icon": "📁"
+    },
+    {
+      "id": "windows-disks",
+      "parent": "windows",
+      "name_hu": "Lemezek",
+      "name_en": "Disks",
+      "color": "blue",
+      "icon": "💽"
+    },
+    {
+      "id": "windows-system",
+      "parent": "windows",
+      "name_hu": "Rendszer, szolgáltatások",
+      "name_en": "System, services",
+      "color": "blue",
+      "icon": "⚙️"
+    },
+    {
+      "id": "windows-logs",
+      "parent": "windows",
+      "name_hu": "Napló",
+      "name_en": "Event logs",
+      "color": "blue",
+      "icon": "📜"
+    },
+    {
+      "id": "windows-network",
+      "parent": "windows",
+      "name_hu": "Hálózat",
+      "name_en": "Network",
+      "color": "blue",
+      "icon": "📡"
+    },
+    {
+      "id": "windows-wifi",
+      "parent": "windows",
+      "name_hu": "Wi-Fi-előzmények, mentett jelszavak",
+      "name_en": "Wi-Fi history, saved passwords",
+      "color": "blue",
+      "icon": "📶",
+      "warning_hu": "Érzékeny adat: a parancsok mentett Wi-Fi-jelszót és kapcsolódási előzményt mutatnak. Csak a saját gépen használd; a kimenetet ne oszd meg.",
+      "warning_en": "Sensitive data: these commands show saved Wi-Fi passwords and connection history. Use them only on your own machine; do not share the output."
+    },
+    {
+      "id": "windows-accounts",
+      "parent": "windows",
+      "name_hu": "Felhasználók és jelszavak",
+      "name_en": "Users and passwords",
+      "color": "blue",
+      "icon": "👤",
+      "warning_hu": "Más fiókok jelszavának vagy hash-ének kinyerése nem része a CMDDecknek; itt csak a helyi fiókok és a jelszóházirend kezelése szerepel.",
+      "warning_en": "Extracting other accounts' passwords or hashes is not part of CMDDeck; this section only covers local accounts and the password policy."
+    },
+    {
+      "id": "windows-usb",
+      "parent": "windows",
+      "name_hu": "USB-előzmények",
+      "name_en": "USB history",
+      "color": "blue",
+      "icon": "🔌"
+    },
+    {
+      "id": "kali-osint",
+      "name_hu": "Kali – OSINT",
+      "name_en": "Kali – OSINT",
+      "color": "purple",
+      "icon": "🛰️",
+      "warning_hu": "Minden OSINT-parancs hálózati adatküldés: a célpont (és a lekérdezett szolgáltatások) látják a kérést. Csak engedéllyel, a saját vagy megbízásban szereplő célpontokra.",
+      "warning_en": "Every OSINT command sends data over the network: the target (and the services queried) see the request. Only with permission, against your own or contracted targets."
+    },
+    {
+      "id": "kali-osint-dns",
+      "parent": "kali-osint",
+      "name_hu": "Domain, DNS",
+      "name_en": "Domain, DNS",
+      "color": "purple",
+      "icon": "🌐"
+    },
+    {
+      "id": "kali-osint-frameworks",
+      "parent": "kali-osint",
+      "name_hu": "Gyűjtő keretrendszerek",
+      "name_en": "Collection frameworks",
+      "color": "purple",
+      "icon": "🧰"
+    },
+    {
+      "id": "kali-osint-metadata",
+      "parent": "kali-osint",
+      "name_hu": "Metaadat",
+      "name_en": "Metadata",
+      "color": "purple",
+      "icon": "🏷️"
+    },
+    {
+      "id": "kali-forensics",
+      "name_hu": "Kali – forenzikus",
+      "name_en": "Kali – forensics",
+      "color": "yellow",
+      "icon": "🔬",
+      "warning_hu": "Képalkotás előtt: a bizonyítékot csak írásvédetten csatold (vagy hardveres írásvédővel), és két szer ellenőrizd az if= (forrás) és of= (cél) értékét – a felcserélés a bizonyítékot felülírja.",
+      "warning_en": "Before imaging: attach the evidence read-only (or behind a hardware write blocker), and double-check the if= (source) and of= (target) values – swapping them overwrites the evidence."
+    },
+    {
+      "id": "kali-forensics-imaging",
+      "parent": "kali-forensics",
+      "name_hu": "Képalkotás, hash",
+      "name_en": "Imaging, hashing",
+      "color": "yellow",
+      "icon": "💿"
+    },
+    {
+      "id": "kali-forensics-fs",
+      "parent": "kali-forensics",
+      "name_hu": "Fájlrendszer (Sleuth Kit)",
+      "name_en": "File system (Sleuth Kit)",
+      "color": "yellow",
+      "icon": "🗂️"
+    },
+    {
+      "id": "kali-forensics-recovery",
+      "parent": "kali-forensics",
+      "name_hu": "Visszaállítás, carving",
+      "name_en": "Recovery, carving",
+      "color": "yellow",
+      "icon": "♻️"
+    },
+    {
+      "id": "kali-forensics-files",
+      "parent": "kali-forensics",
+      "name_hu": "Fájlvizsgálat",
+      "name_en": "File analysis",
+      "color": "yellow",
+      "icon": "🔎"
+    },
+    {
+      "id": "kali-forensics-memory",
+      "parent": "kali-forensics",
+      "name_hu": "Memória",
+      "name_en": "Memory",
+      "color": "yellow",
+      "icon": "🧠"
+    },
+    {
+      "id": "kali-forensics-timeline",
+      "parent": "kali-forensics",
+      "name_hu": "Idővonal",
+      "name_en": "Timeline",
+      "color": "yellow",
+      "icon": "🕒"
+    },
+    {
+      "id": "kali-recon",
+      "name_hu": "Kali – hálózati felderítés",
+      "name_en": "Kali – network recon",
+      "color": "red",
+      "icon": "📡",
+      "warning_hu": "Csak saját vagy írásban engedélyezett hálózatot, gépet, webhelyet vizsgálj: a portvizsgálat és a webes tartalomkeresés engedély nélkül jogsértő lehet, és a célpont naplózza. Korlátozd a sebességet.",
+      "warning_en": "Only scan networks, hosts and sites you own or have written permission for: port scanning and web content discovery without permission may be illegal, and the target logs it. Limit the rate."
+    },
+    {
+      "id": "kali-recon-net",
+      "parent": "kali-recon",
+      "name_hu": "Hálózat, forgalom",
+      "name_en": "Network, traffic",
+      "color": "red",
+      "icon": "🔌"
+    },
+    {
+      "id": "kali-recon-web",
+      "parent": "kali-recon",
+      "name_hu": "Web, TLS",
+      "name_en": "Web, TLS",
+      "color": "red",
+      "icon": "🕸️"
+    },
+    {
+      "id": "kali-osint-github",
+      "parent": "kali-osint",
+      "name_hu": "GitHubról telepíthető",
+      "name_en": "Installable from GitHub",
+      "color": "purple",
+      "icon": "🐙"
+    },
+    {
+      "id": "kali-forensics-malware",
+      "parent": "kali-forensics",
+      "name_hu": "Kártevő, rootkit, bináris",
+      "name_en": "Malware, rootkit, binary",
+      "color": "yellow",
+      "icon": "🦠"
+    },
+    {
+      "id": "windows-cmd",
+      "name_hu": "Windows CMD",
+      "name_en": "Windows CMD",
+      "color": "blue",
+      "icon": "⌨️"
+    },
+    {
+      "id": "windows-cmd-files",
+      "parent": "windows-cmd",
+      "name_hu": "Fájlok, mappák",
+      "name_en": "Files, folders",
+      "color": "blue",
+      "icon": "📁"
+    },
+    {
+      "id": "windows-cmd-text",
+      "parent": "windows-cmd",
+      "name_hu": "Szöveg, keresés",
+      "name_en": "Text, search",
+      "color": "blue",
+      "icon": "🔤"
+    },
+    {
+      "id": "windows-cmd-system",
+      "parent": "windows-cmd",
+      "name_hu": "Rendszer, folyamatok",
+      "name_en": "System, processes",
+      "color": "blue",
+      "icon": "⚙️"
+    },
+    {
+      "id": "windows-cmd-disks",
+      "parent": "windows-cmd",
+      "name_hu": "Lemezek, kötetek",
+      "name_en": "Disks, volumes",
+      "color": "blue",
+      "icon": "💽"
+    },
+    {
+      "id": "windows-cmd-network",
+      "parent": "windows-cmd",
+      "name_hu": "Hálózat",
+      "name_en": "Network",
+      "color": "blue",
+      "icon": "🌐"
+    },
+    {
+      "id": "windows-cmd-security",
+      "parent": "windows-cmd",
+      "name_hu": "Jogok, fiókok",
+      "name_en": "Permissions, accounts",
+      "color": "blue",
+      "icon": "🔐"
+    },
+    {
+      "id": "windows-cmd-shell",
+      "parent": "windows-cmd",
+      "name_hu": "Parancssor, változók",
+      "name_en": "Shell, variables",
+      "color": "blue",
+      "icon": "🖥️"
+    },
+    {
+      "id": "debian",
+      "name_hu": "Debian",
+      "name_en": "Debian",
+      "color": "red",
+      "icon": "🌀",
+      "warning_hu": "A csomag- és rendszerkarbantartó parancsok többsége root jogot kér és módosítja a rendszert. Frissítés előtt ments, szervereken előbb próbáld a szimulációt (-s).",
+      "warning_en": "Most package and maintenance commands need root and change the system. Back up before upgrading, and on servers try the simulation (-s) first."
+    },
+    {
+      "id": "debian-apt",
+      "parent": "debian",
+      "name_hu": "APT, frissítés",
+      "name_en": "APT, upgrades",
+      "color": "red",
+      "icon": "📦"
+    },
+    {
+      "id": "debian-dpkg",
+      "parent": "debian",
+      "name_hu": "dpkg, csomagadatok",
+      "name_en": "dpkg, package data",
+      "color": "red",
+      "icon": "🗃️"
+    },
+    {
+      "id": "debian-maint",
+      "parent": "debian",
+      "name_hu": "Rendszerkarbantartás",
+      "name_en": "System maintenance",
+      "color": "red",
+      "icon": "🛠️"
+    },
+    {
+      "id": "proxmox",
+      "name_hu": "Proxmox VE",
+      "name_en": "Proxmox VE",
+      "color": "yellow",
+      "icon": "🖧",
+      "warning_hu": "A parancsok a Proxmox gazdagépen (root shell) futnak; a leállítás, törlés és visszaállítás azonnal hat a futó gépekre. A man-oldalak csak Proxmox gépen gyűjthetők.",
+      "warning_en": "These commands run on the Proxmox host (root shell); stop, destroy and restore affect running guests immediately. Man pages can only be collected on a Proxmox host."
+    },
+    {
+      "id": "proxmox-vm",
+      "parent": "proxmox",
+      "name_hu": "Virtuális gépek (qm)",
+      "name_en": "Virtual machines (qm)",
+      "color": "yellow",
+      "icon": "🖥️"
+    },
+    {
+      "id": "proxmox-ct",
+      "parent": "proxmox",
+      "name_hu": "Konténerek (pct)",
+      "name_en": "Containers (pct)",
+      "color": "yellow",
+      "icon": "📦"
+    },
+    {
+      "id": "proxmox-storage",
+      "parent": "proxmox",
+      "name_hu": "Tárolók, mentés",
+      "name_en": "Storage, backup",
+      "color": "yellow",
+      "icon": "💾"
+    },
+    {
+      "id": "proxmox-cluster",
+      "parent": "proxmox",
+      "name_hu": "Fürt, API, csomópont",
+      "name_en": "Cluster, API, node",
+      "color": "yellow",
+      "icon": "🔗"
+    },
+    {
+      "id": "docker",
+      "name_hu": "Docker",
+      "name_en": "Docker",
+      "color": "blue",
+      "icon": "🐳",
+      "warning_hu": "A docker parancs a démonnal beszél: a docker csoport tagsága root-egyenértékű jog. A prune és rm -v törli az adatokat.",
+      "warning_en": "The docker command talks to the daemon: membership in the docker group is root-equivalent. prune and rm -v delete data."
+    },
+    {
+      "id": "docker-containers",
+      "parent": "docker",
+      "name_hu": "Konténerek",
+      "name_en": "Containers",
+      "color": "blue",
+      "icon": "📦"
+    },
+    {
+      "id": "docker-images",
+      "parent": "docker",
+      "name_hu": "Képek, építés",
+      "name_en": "Images, builds",
+      "color": "blue",
+      "icon": "🧱"
+    },
+    {
+      "id": "docker-compose",
+      "parent": "docker",
+      "name_hu": "Compose",
+      "name_en": "Compose",
+      "color": "blue",
+      "icon": "🧩"
+    },
+    {
+      "id": "docker-system",
+      "parent": "docker",
+      "name_hu": "Kötetek, hálózat, rendszer",
+      "name_en": "Volumes, networks, system",
+      "color": "blue",
+      "icon": "🔧"
+    },
+    {
+      "id": "git",
+      "name_hu": "Git",
+      "name_en": "Git",
+      "color": "purple",
+      "icon": "🌿"
+    },
+    {
+      "id": "git-basics",
+      "parent": "git",
+      "name_hu": "Alapok, állapot",
+      "name_en": "Basics, status",
+      "color": "purple",
+      "icon": "📋"
+    },
+    {
+      "id": "git-branches",
+      "parent": "git",
+      "name_hu": "Ágak, egyesítés",
+      "name_en": "Branches, merging",
+      "color": "purple",
+      "icon": "🔀"
+    },
+    {
+      "id": "git-remote",
+      "parent": "git",
+      "name_hu": "Távoli tárolók",
+      "name_en": "Remotes",
+      "color": "purple",
+      "icon": "☁️"
+    },
+    {
+      "id": "git-history",
+      "parent": "git",
+      "name_hu": "Előzmények, visszaállítás",
+      "name_en": "History, undo",
+      "color": "purple",
+      "icon": "🕓"
+    }
+  ]
+}

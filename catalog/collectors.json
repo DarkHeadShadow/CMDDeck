@@ -1,0 +1,7641 @@
+{
+  "schema_version": 1,
+  "_comment": "Gyűjtőjegyzék (terv 6.2). Csak ezek a rögzített parancsok futhatnak; reviewed_side_effects=true: a mellékhatásokat átnéztük (csak súgót írnak). Interaktív (diskpart) és szervert indító programok nem szerepelhetnek. Linux: a bejegyzések Kali 2026.2-n és Ubuntu 24.04-en (WSL) a hordozható gyűjtővel lefutottak, 2026-12-12; az eredmény bejegyzésenként a note_hu-ban.",
+  "collectors": [
+    {
+      "id": "ls-man",
+      "variant_id": "ls@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ls"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "cp-man",
+      "variant_id": "cp@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "cp"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "mv-man",
+      "variant_id": "mv@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "mv"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "rm-man",
+      "variant_id": "rm@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "rm"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "mkdir-man",
+      "variant_id": "mkdir@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "mkdir"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "find-man",
+      "variant_id": "find@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "find"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "tar-man",
+      "variant_id": "tar@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "tar"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "chmod-man",
+      "variant_id": "chmod@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "chmod"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "cat-man",
+      "variant_id": "cat@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "cat"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "grep-man",
+      "variant_id": "grep@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "grep"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "sed-man",
+      "variant_id": "sed@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "sed"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "head-man",
+      "variant_id": "head@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "head"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "tail-man",
+      "variant_id": "tail@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "tail"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "lsblk-man",
+      "variant_id": "lsblk@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "lsblk"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "df-man",
+      "variant_id": "df@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "df"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "du-man",
+      "variant_id": "du@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "du"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "mount-man",
+      "variant_id": "mount@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "mount"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "blkid-man",
+      "variant_id": "blkid@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "blkid"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "ps-man",
+      "variant_id": "ps@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ps"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "top-man",
+      "variant_id": "top@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "top"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "kill-man",
+      "variant_id": "kill@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "kill"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "systemctl-man",
+      "variant_id": "systemctl@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "systemctl"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "journalctl-man",
+      "variant_id": "journalctl@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "journalctl"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "sudo-man",
+      "variant_id": "sudo@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "sudo"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "id-man",
+      "variant_id": "id@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "id"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "passwd-man",
+      "variant_id": "passwd@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "passwd"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "apt-man",
+      "variant_id": "apt@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "apt"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "ip-man",
+      "variant_id": "ip@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ip"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "ss-man",
+      "variant_id": "ss@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ss"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "ping-man",
+      "variant_id": "ping@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ping"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "dig-man",
+      "variant_id": "dig@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dig"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal."
+    },
+    {
+      "id": "ssh-man",
+      "variant_id": "ssh@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ssh"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "ls-help",
+      "variant_id": "ls@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "ls",
+      "argv": [
+        "ls",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "ls",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "cp-help",
+      "variant_id": "cp@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "cp",
+      "argv": [
+        "cp",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "cp",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "mv-help",
+      "variant_id": "mv@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "mv",
+      "argv": [
+        "mv",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "mv",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "rm-help",
+      "variant_id": "rm@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "rm",
+      "argv": [
+        "rm",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "rm",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "mkdir-help",
+      "variant_id": "mkdir@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "mkdir",
+      "argv": [
+        "mkdir",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "mkdir",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "find-help",
+      "variant_id": "find@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "find",
+      "argv": [
+        "find",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "find",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "tar-help",
+      "variant_id": "tar@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "tar",
+      "argv": [
+        "tar",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "tar",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "chmod-help",
+      "variant_id": "chmod@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "chmod",
+      "argv": [
+        "chmod",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "chmod",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "cat-help",
+      "variant_id": "cat@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "cat",
+      "argv": [
+        "cat",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "cat",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "grep-help",
+      "variant_id": "grep@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "grep",
+      "argv": [
+        "grep",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "grep",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "sed-help",
+      "variant_id": "sed@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "sed",
+      "argv": [
+        "sed",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "sed",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "head-help",
+      "variant_id": "head@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "head",
+      "argv": [
+        "head",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "head",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "tail-help",
+      "variant_id": "tail@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "tail",
+      "argv": [
+        "tail",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "tail",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "lsblk-help",
+      "variant_id": "lsblk@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "lsblk",
+      "argv": [
+        "lsblk",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "lsblk",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "df-help",
+      "variant_id": "df@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "df",
+      "argv": [
+        "df",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "df",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "du-help",
+      "variant_id": "du@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "du",
+      "argv": [
+        "du",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "du",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "mount-help",
+      "variant_id": "mount@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "mount",
+      "argv": [
+        "mount",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "blkid-help",
+      "variant_id": "blkid@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "blkid",
+      "argv": [
+        "blkid",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "ps-help",
+      "variant_id": "ps@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "ps",
+      "argv": [
+        "ps",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "ps",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "systemctl-help",
+      "variant_id": "systemctl@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "systemctl",
+      "argv": [
+        "systemctl",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {
+        "SYSTEMD_PAGER": "cat"
+      },
+      "version_argv": [
+        "systemctl",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "journalctl-help",
+      "variant_id": "journalctl@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "journalctl",
+      "argv": [
+        "journalctl",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {
+        "SYSTEMD_PAGER": "cat"
+      },
+      "version_argv": [
+        "journalctl",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "id-help",
+      "variant_id": "id@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "id",
+      "argv": [
+        "id",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "id",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "passwd-help",
+      "variant_id": "passwd@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "passwd",
+      "argv": [
+        "passwd",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "apt-help",
+      "variant_id": "apt@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "apt",
+      "argv": [
+        "apt",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "ss-help",
+      "variant_id": "ss@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "ss",
+      "argv": [
+        "ss",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "env": {},
+      "version_argv": [
+        "ss",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "dig-help",
+      "variant_id": "dig@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "dig",
+      "argv": [
+        "dig",
+        "-h"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "both",
+      "env": {},
+      "version_argv": [],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "ip-help",
+      "variant_id": "ip@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "ip",
+      "argv": [
+        "ip",
+        "help"
+      ],
+      "channel": "both",
+      "accept_exit": [
+        0,
+        255
+      ],
+      "note_hu": "Az iproute2 a súgót a hibakimenetre írja. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "sudo-help",
+      "variant_id": "sudo@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "sudo",
+      "argv": [
+        "sudo",
+        "-h"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "note_hu": "A -h csak súgót ír, jogosultságot nem kér. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "ping-help",
+      "variant_id": "ping@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "ping",
+      "argv": [
+        "ping",
+        "-h"
+      ],
+      "channel": "both",
+      "accept_exit": [
+        0,
+        2
+      ],
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "top-help",
+      "variant_id": "top@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "top",
+      "argv": [
+        "top",
+        "-h"
+      ],
+      "channel": "both",
+      "accept_exit": [
+        0
+      ],
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "kill-bash-help",
+      "variant_id": "kill@linux",
+      "os": "linux",
+      "kind": "bash_help",
+      "requires": "bash",
+      "argv": [
+        "bash",
+        "--norc",
+        "--noprofile",
+        "-c",
+        "help kill"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "note_hu": "A kill a bash beépített parancsa; rögzített 'help kill', felhasználói bemenet nélkül. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "grep-info",
+      "variant_id": "grep@linux",
+      "os": "linux",
+      "kind": "info",
+      "requires": "info",
+      "argv": [
+        "info",
+        "-o",
+        "-",
+        "grep"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-info",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Az info 1-es kóddal lép ki, ha nincs ilyen kézikönyv (Ubuntu 24.04-en mérve). Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "missing_help_exit": [
+        1
+      ]
+    },
+    {
+      "id": "sed-info",
+      "variant_id": "sed@linux",
+      "os": "linux",
+      "kind": "info",
+      "requires": "info",
+      "argv": [
+        "info",
+        "-o",
+        "-",
+        "sed"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-info",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Az info 1-es kóddal lép ki, ha nincs ilyen kézikönyv (Ubuntu 24.04-en mérve). Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "missing_help_exit": [
+        1
+      ]
+    },
+    {
+      "id": "tar-info",
+      "variant_id": "tar@linux",
+      "os": "linux",
+      "kind": "info",
+      "requires": "info",
+      "argv": [
+        "info",
+        "-o",
+        "-",
+        "tar"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-info",
+      "reviewed_side_effects": true,
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Az info 1-es kóddal lép ki, ha nincs ilyen kézikönyv (Ubuntu 24.04-en mérve). Ubuntu 24.04 (WSL), 2026-12-12: nincs info-kézikönyv.",
+      "missing_help_exit": [
+        1
+      ]
+    },
+    {
+      "id": "dir-help",
+      "variant_id": "dir@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "dir /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "A dir a CMD beépített parancsa; rögzített 'dir /?' sablon.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "robocopy-help",
+      "variant_id": "robocopy@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "robocopy",
+      "argv": [
+        "robocopy",
+        "/?"
+      ],
+      "accept_exit": [
+        16
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "volatile_line_patterns": [
+        "^\\s*Started\\s*:"
+      ]
+    },
+    {
+      "id": "findstr-help",
+      "variant_id": "findstr@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "findstr",
+      "argv": [
+        "findstr",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "systeminfo-help",
+      "variant_id": "systeminfo@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "systeminfo",
+      "argv": [
+        "systeminfo",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "tasklist-help",
+      "variant_id": "tasklist@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "tasklist",
+      "argv": [
+        "tasklist",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "taskkill-help",
+      "variant_id": "taskkill@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "taskkill",
+      "argv": [
+        "taskkill",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "wevtutil-help",
+      "variant_id": "wevtutil@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "wevtutil",
+      "argv": [
+        "wevtutil",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "ipconfig-help",
+      "variant_id": "ipconfig@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "ipconfig",
+      "argv": [
+        "ipconfig",
+        "/?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "tracert-help",
+      "variant_id": "tracert@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "tracert",
+      "argv": [
+        "tracert",
+        "/?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "ping-cmd-help",
+      "variant_id": "ping@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "ping",
+      "argv": [
+        "ping",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "netstat-help",
+      "variant_id": "netstat@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "netstat",
+      "argv": [
+        "netstat",
+        "/?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stderr",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "A netstat /? a hibakimenetre ír, 1-es kóddal.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "where-help",
+      "variant_id": "where@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "where.exe",
+      "argv": [
+        "where.exe",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "sc-help",
+      "variant_id": "sc@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "sc.exe",
+      "argv": [
+        "sc.exe"
+      ],
+      "accept_exit": [
+        1639
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "Az 'sc.exe /?' hibát ad; argumentum nélkül írja ki a súgót (kód: 1639).",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "chkdsk-help",
+      "variant_id": "chkdsk@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "chkdsk",
+      "argv": [
+        "chkdsk",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "Rendszergazdai jog nélkül el sem indul: várt állapot 'nem gyűjthető'.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "sfc-help",
+      "variant_id": "sfc@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "sfc",
+      "argv": [
+        "sfc",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "not_collectable_patterns": [
+        "(?i)administrator|rendszergazda"
+      ],
+      "note_hu": "Rendszergazdai jog nélkül csak figyelmeztetést ír: várt állapot 'nem gyűjthető'.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "curl-help",
+      "variant_id": "curl@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "curl.exe",
+      "argv": [
+        "curl.exe",
+        "--help",
+        "all"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "version_argv": [
+        "curl.exe",
+        "--version"
+      ],
+      "version_pattern": "^curl (\\S+)",
+      "license": "curl",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-childitem-ps",
+      "variant_id": "get-childitem@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-ChildItem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "copy-item-ps",
+      "variant_id": "copy-item@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Copy-Item",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "remove-item-ps",
+      "variant_id": "remove-item@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Remove-Item",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-content-ps",
+      "variant_id": "get-content@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-Content",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "select-string-ps",
+      "variant_id": "select-string@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Select-String",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-disk-ps",
+      "variant_id": "get-disk@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-Disk",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-volume-ps",
+      "variant_id": "get-volume@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-Volume",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-partition-ps",
+      "variant_id": "get-partition@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-Partition",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-process-ps",
+      "variant_id": "get-process@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-Process",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "stop-process-ps",
+      "variant_id": "stop-process@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Stop-Process",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-service-ps",
+      "variant_id": "get-service@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-Service",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-winevent-ps",
+      "variant_id": "get-winevent@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-WinEvent",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "test-netconnection-ps",
+      "variant_id": "test-netconnection@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Test-NetConnection",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-netipaddress-ps",
+      "variant_id": "get-netipaddress@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-NetIPAddress",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "resolve-dnsname-ps",
+      "variant_id": "resolve-dnsname@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Resolve-DnsName",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "whois-man",
+      "variant_id": "whois@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "whois"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "whois-help",
+      "variant_id": "whois@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "whois",
+      "argv": [
+        "whois",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "version_argv": [
+        "whois",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "host-man",
+      "variant_id": "host@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "host"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Argumentum nélkül a hibakimenetre írja a használatot. Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "host-help",
+      "variant_id": "host@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "host",
+      "argv": [
+        "host"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stderr",
+      "note_hu": "Argumentum nélkül a hibakimenetre írja a használatot. Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "dnsrecon-man",
+      "variant_id": "dnsrecon@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dnsrecon"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "dnsrecon-help",
+      "variant_id": "dnsrecon@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "dnsrecon",
+      "argv": [
+        "dnsrecon",
+        "-h"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "dnsenum-man",
+      "variant_id": "dnsenum@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dnsenum"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "dnsenum-help",
+      "variant_id": "dnsenum@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "dnsenum",
+      "argv": [
+        "dnsenum",
+        "--help"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "nslookup-man",
+      "variant_id": "nslookup@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "nslookup"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Argumentum nélkül interaktív: csak man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "theharvester-man",
+      "variant_id": "theharvester@kali",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "theHarvester"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: nincs man-oldal (16). Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "theharvester-help",
+      "variant_id": "theharvester@kali",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "theHarvester",
+      "argv": [
+        "theHarvester",
+        "-h"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "recon-ng-man",
+      "variant_id": "recon-ng@kali",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "recon-ng"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Interaktív (saját prompt): csak man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "spiderfoot-man",
+      "variant_id": "spiderfoot@kali",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "spiderfoot"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Szervert indít: csak man. Kali 2026.2 (WSL), 2026-12-12: nincs man-oldal (16). Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "amass-man",
+      "variant_id": "amass@kali",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "amass"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kalin az indító sudo-t hív, a -h is jelszót kér (mérve): csak man. Kali 2026.2 (WSL), 2026-12-12: nincs man-oldal (16). Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "exiftool-man",
+      "variant_id": "exiftool@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "exiftool"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Argumentum nélkül perldoc-lapozót indít: csak man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "version_argv": [
+        "exiftool",
+        "-ver"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "metagoofil-man",
+      "variant_id": "metagoofil@kali",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "metagoofil"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs man-oldal (16). Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "metagoofil-help",
+      "variant_id": "metagoofil@kali",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "metagoofil",
+      "argv": [
+        "metagoofil",
+        "-h"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "both",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "dd-man",
+      "variant_id": "dd@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dd"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "dd-help",
+      "variant_id": "dd@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "dd",
+      "argv": [
+        "dd",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "version_argv": [
+        "dd",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "dc3dd-man",
+      "variant_id": "dc3dd@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dc3dd"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "A súgó a hibakimeneten. Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "dc3dd-help",
+      "variant_id": "dc3dd@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "dc3dd",
+      "argv": [
+        "dc3dd",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "both",
+      "note_hu": "A súgó a hibakimeneten. Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "dcfldd-man",
+      "variant_id": "dcfldd@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dcfldd"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "dcfldd-help",
+      "variant_id": "dcfldd@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "dcfldd",
+      "argv": [
+        "dcfldd",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "version_argv": [
+        "dcfldd",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "ewfacquire-man",
+      "variant_id": "ewfacquire@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ewfacquire"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Interaktív (kérdéseket tesz fel): csak man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "ewfinfo-man",
+      "variant_id": "ewfinfo@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ewfinfo"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "ewfinfo-help",
+      "variant_id": "ewfinfo@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "ewfinfo",
+      "argv": [
+        "ewfinfo",
+        "-h"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "sha256sum-man",
+      "variant_id": "sha256sum@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "sha256sum"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "sha256sum-help",
+      "variant_id": "sha256sum@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "sha256sum",
+      "argv": [
+        "sha256sum",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "version_argv": [
+        "sha256sum",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "md5sum-man",
+      "variant_id": "md5sum@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "md5sum"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "md5sum-help",
+      "variant_id": "md5sum@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "md5sum",
+      "argv": [
+        "md5sum",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "version_argv": [
+        "md5sum",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "mmls-man",
+      "variant_id": "mmls@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "mmls"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Argumentum nélkül csak rövid használatot ír: man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "version_argv": [
+        "mmls",
+        "-V"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "fls-man",
+      "variant_id": "fls@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "fls"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "version_argv": [
+        "fls",
+        "-V"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "icat-man",
+      "variant_id": "icat@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "icat"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "version_argv": [
+        "icat",
+        "-V"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "istat-man",
+      "variant_id": "istat@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "istat"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "version_argv": [
+        "istat",
+        "-V"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "foremost-man",
+      "variant_id": "foremost@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "foremost"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "A súgó a hibakimeneten. Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "foremost-help",
+      "variant_id": "foremost@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "foremost",
+      "argv": [
+        "foremost",
+        "-h"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stderr",
+      "note_hu": "A súgó a hibakimeneten. Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "photorec-man",
+      "variant_id": "photorec@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "photorec"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Interaktív szöveges menü: csak man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "testdisk-man",
+      "variant_id": "testdisk@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "testdisk"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Interaktív szöveges menü: csak man. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "binwalk-man",
+      "variant_id": "binwalk@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "binwalk"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "binwalk-help",
+      "variant_id": "binwalk@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "binwalk",
+      "argv": [
+        "binwalk",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "bulk_extractor-man",
+      "variant_id": "bulk_extractor@kali",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "bulk_extractor"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "bulk_extractor-help",
+      "variant_id": "bulk_extractor@kali",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "bulk_extractor",
+      "argv": [
+        "bulk_extractor",
+        "-h"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "file-man",
+      "variant_id": "file@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "file"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "file-help",
+      "variant_id": "file@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "file",
+      "argv": [
+        "file",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "version_argv": [
+        "file",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "strings-man",
+      "variant_id": "strings@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "strings"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "strings-help",
+      "variant_id": "strings@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "strings",
+      "argv": [
+        "strings",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "version_argv": [
+        "strings",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "xxd-man",
+      "variant_id": "xxd@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "xxd"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "A súgó a hibakimeneten, 1-es kóddal. Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "xxd-help",
+      "variant_id": "xxd@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "xxd",
+      "argv": [
+        "xxd",
+        "-h"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stderr",
+      "note_hu": "A súgó a hibakimeneten, 1-es kóddal. Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "hexdump-man",
+      "variant_id": "hexdump@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "hexdump"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "hexdump-help",
+      "variant_id": "hexdump@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "hexdump",
+      "argv": [
+        "hexdump",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n mérve (WSL), 2026-12-12. Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "yara-man",
+      "variant_id": "yara@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "yara"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs man-oldal (16). Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "yara-help",
+      "variant_id": "yara@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "yara",
+      "argv": [
+        "yara",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "vol-man",
+      "variant_id": "vol@kali",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "vol"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs man-oldal (16). Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "vol-help",
+      "variant_id": "vol@kali",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "vol",
+      "argv": [
+        "vol",
+        "-h"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "log2timeline-man",
+      "variant_id": "log2timeline@kali",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "log2timeline.py"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs man-oldal (16). Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "log2timeline-help",
+      "variant_id": "log2timeline@kali",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "log2timeline.py",
+      "argv": [
+        "log2timeline.py",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "psort-man",
+      "variant_id": "psort@kali",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "psort.py"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs man-oldal (16). Ubuntu 24.04 (WSL), 2026-12-12: nincs súgó/man-oldal.",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ]
+    },
+    {
+      "id": "psort-help",
+      "variant_id": "psort@kali",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "psort.py",
+      "argv": [
+        "psort.py",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "note_hu": "Kali 2026.2-n nincs telepítve; a kilépési kód nem mért. Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "netsh-wlan-help",
+      "variant_id": "netsh-wlan@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "netsh",
+      "argv": [
+        "netsh",
+        "wlan",
+        "show",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "Windows 11 (10.0.26300)-en mérve, 2026-12-12.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "net-user-help",
+      "variant_id": "net-user@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "net",
+      "argv": [
+        "net",
+        "help",
+        "user"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "A súgó a rendszer nyelvén (részben magyarul) jelenik meg. Windows 11 (10.0.26300)-en mérve, 2026-12-12.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "net-accounts-help",
+      "variant_id": "net-accounts@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "net",
+      "argv": [
+        "net",
+        "help",
+        "accounts"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "Windows 11 (10.0.26300)-en mérve, 2026-12-12.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "cmdkey-help",
+      "variant_id": "cmdkey@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmdkey",
+      "argv": [
+        "cmdkey",
+        "/?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "Windows 11 (10.0.26300)-en mérve, 2026-12-12.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "reg-help",
+      "variant_id": "reg@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "reg",
+      "argv": [
+        "reg",
+        "query",
+        "/?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "Windows 11 (10.0.26300)-en mérve, 2026-12-12.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "certutil-help",
+      "variant_id": "certutil@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "certutil",
+      "argv": [
+        "certutil",
+        "-hashfile",
+        "/?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "note_hu": "Windows 11 (10.0.26300)-en mérve, 2026-12-12.",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-localuser-ps",
+      "variant_id": "get-localuser@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-LocalUser",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-pnpdevice-ps",
+      "variant_id": "get-pnpdevice@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-PnpDevice",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-itemproperty-ps",
+      "variant_id": "get-itemproperty@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-ItemProperty",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-filehash-ps",
+      "variant_id": "get-filehash@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-FileHash",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "nmap-man",
+      "variant_id": "nmap@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "nmap"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "netdiscover-man",
+      "variant_id": "netdiscover@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "netdiscover"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "arp-scan-man",
+      "variant_id": "arp-scan@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "arp-scan"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "masscan-man",
+      "variant_id": "masscan@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "masscan"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "tcpdump-man",
+      "variant_id": "tcpdump@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "tcpdump"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "tshark-man",
+      "variant_id": "tshark@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "tshark"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "traceroute-man",
+      "variant_id": "traceroute@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "traceroute"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "sslscan-man",
+      "variant_id": "sslscan@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "sslscan"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "sslyze-man",
+      "variant_id": "sslyze@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "sslyze"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "whatweb-man",
+      "variant_id": "whatweb@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "whatweb"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "wafw00f-man",
+      "variant_id": "wafw00f@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "wafw00f"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "nikto-man",
+      "variant_id": "nikto@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "nikto"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "gobuster-man",
+      "variant_id": "gobuster@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "gobuster"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "ffuf-man",
+      "variant_id": "ffuf@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ffuf"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "dirb-man",
+      "variant_id": "dirb@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dirb"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "fierce-man",
+      "variant_id": "fierce@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "fierce"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "sublist3r-man",
+      "variant_id": "sublist3r@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "sublist3r"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "dnstwist-man",
+      "variant_id": "dnstwist@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dnstwist"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "exiv2-man",
+      "variant_id": "exiv2@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "exiv2"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "mat2-man",
+      "variant_id": "mat2@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "mat2"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "ewfverify-man",
+      "variant_id": "ewfverify@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ewfverify"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "guymager-man",
+      "variant_id": "guymager@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "guymager"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "hashdeep-man",
+      "variant_id": "hashdeep@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "hashdeep"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "ssdeep-man",
+      "variant_id": "ssdeep@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ssdeep"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "fsstat-man",
+      "variant_id": "fsstat@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "fsstat"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "tsk_recover-man",
+      "variant_id": "tsk_recover@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "tsk_recover"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "mactime-man",
+      "variant_id": "mactime@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "mactime"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "scalpel-man",
+      "variant_id": "scalpel@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "scalpel"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "extundelete-man",
+      "variant_id": "extundelete@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "extundelete"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "ext4magic-man",
+      "variant_id": "ext4magic@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ext4magic"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "pdfid-man",
+      "variant_id": "pdfid@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pdfid"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "pdf-parser-man",
+      "variant_id": "pdf-parser@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pdf-parser"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "olevba-man",
+      "variant_id": "olevba@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "olevba"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "steghide-man",
+      "variant_id": "steghide@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "steghide"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "regripper-man",
+      "variant_id": "regripper@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "regripper"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "chkrootkit-man",
+      "variant_id": "chkrootkit@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "chkrootkit"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "rkhunter-man",
+      "variant_id": "rkhunter@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "rkhunter"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "clamscan-man",
+      "variant_id": "clamscan@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "clamscan"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "radare2-man",
+      "variant_id": "radare2@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "r2"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: nincs telepítve."
+    },
+    {
+      "id": "apt-get-man",
+      "variant_id": "apt-get@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "apt-get"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: ok. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "do-release-upgrade-man",
+      "variant_id": "do-release-upgrade@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "do-release-upgrade"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "unattended-upgrade-man",
+      "variant_id": "unattended-upgrade@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "unattended-upgrade"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Kali 2026.2 (WSL), 2026-12-12: nincs telepítve. Ubuntu 24.04 (WSL), 2026-12-12: ok."
+    },
+    {
+      "id": "cd-help",
+      "variant_id": "cd@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "cd /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'cd /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "md-help",
+      "variant_id": "md@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "md /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'md /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "rd-help",
+      "variant_id": "rd@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "rd /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'rd /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "copy-help",
+      "variant_id": "copy@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "copy /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'copy /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "xcopy-help",
+      "variant_id": "xcopy@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "xcopy /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'xcopy /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "move-help",
+      "variant_id": "move@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "move /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'move /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "del-help",
+      "variant_id": "del@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "del /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'del /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "ren-help",
+      "variant_id": "ren@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "ren /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'ren /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "type-help",
+      "variant_id": "type@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "type /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'type /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "more-help",
+      "variant_id": "more@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "more /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'more /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "sort-help",
+      "variant_id": "sort@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "sort /?"
+      ],
+      "accept_exit": [
+        2
+      ],
+      "channel": "both",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'sort /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "comp-help",
+      "variant_id": "comp@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "comp /?"
+      ],
+      "accept_exit": [
+        2
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'comp /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "attrib-help",
+      "variant_id": "attrib@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "attrib /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'attrib /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "tree-help",
+      "variant_id": "tree@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "tree /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'tree /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "icacls-help",
+      "variant_id": "icacls@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "icacls /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'icacls /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "takeown-help",
+      "variant_id": "takeown@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "takeown /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'takeown /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "whoami-help",
+      "variant_id": "whoami@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "whoami /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "both",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'whoami /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "hostname-help",
+      "variant_id": "hostname@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "hostname /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "both",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'hostname /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "ver-help",
+      "variant_id": "ver@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "ver /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'ver /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "set-help",
+      "variant_id": "set@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "set /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'set /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "echo-help",
+      "variant_id": "echo@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "echo /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'echo /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "path-help",
+      "variant_id": "path@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "path /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'path /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "chcp-help",
+      "variant_id": "chcp@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "chcp /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'chcp /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "start-help",
+      "variant_id": "start@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "start /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'start /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "shutdown-help",
+      "variant_id": "shutdown@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "shutdown /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'shutdown /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "schtasks-help",
+      "variant_id": "schtasks@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "schtasks /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'schtasks /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "driverquery-help",
+      "variant_id": "driverquery@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "driverquery /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'driverquery /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "gpresult-help",
+      "variant_id": "gpresult@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "gpresult /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'gpresult /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "powercfg-help",
+      "variant_id": "powercfg@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "powercfg /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'powercfg /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "bcdedit-help",
+      "variant_id": "bcdedit@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "bcdedit /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'bcdedit /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "vol-cmd-help",
+      "variant_id": "vol-cmd@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "vol /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'vol /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "label-help",
+      "variant_id": "label@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "label /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'label /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "format-help",
+      "variant_id": "format@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "format /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'format /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "cipher-help",
+      "variant_id": "cipher@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "cipher /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'cipher /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "compact-help",
+      "variant_id": "compact@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "compact /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'compact /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "expand-help",
+      "variant_id": "expand@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "expand /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "both",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'expand /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "mklink-help",
+      "variant_id": "mklink@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "mklink /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'mklink /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "assoc-help",
+      "variant_id": "assoc@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "assoc /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'assoc /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "arp-help",
+      "variant_id": "arp@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "arp /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'arp /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "route-help",
+      "variant_id": "route@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "route /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "both",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'route /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "pathping-help",
+      "variant_id": "pathping@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "pathping /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'pathping /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "getmac-help",
+      "variant_id": "getmac@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "getmac /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'getmac /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "find-cmd-help",
+      "variant_id": "find@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "%SystemRoot%\\System32\\find.exe /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Teljes úttal: a PATH-on lehet más find (pl. Git for Windows), az nem a Windows-parancs."
+    },
+    {
+      "id": "nslookup-cmd-help",
+      "variant_id": "nslookup@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "nslookup /?"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "both",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'nslookup /?' sablon, csak súgót ír."
+    },
+    {
+      "id": "dpkg-man",
+      "variant_id": "dpkg@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dpkg"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "dpkg-query-man",
+      "variant_id": "dpkg-query@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dpkg-query"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "apt-cache-man",
+      "variant_id": "apt-cache@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "apt-cache"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "apt-mark-man",
+      "variant_id": "apt-mark@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "apt-mark"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "apt-file-man",
+      "variant_id": "apt-file@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "apt-file"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "lsb_release-man",
+      "variant_id": "lsb_release@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "lsb_release"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "dpkg-reconfigure-man",
+      "variant_id": "dpkg-reconfigure@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "dpkg-reconfigure"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "update-alternatives-man",
+      "variant_id": "update-alternatives@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "update-alternatives"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "debsums-man",
+      "variant_id": "debsums@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "debsums"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "needrestart-man",
+      "variant_id": "needrestart@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "needrestart"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "aptitude-man",
+      "variant_id": "aptitude@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "aptitude"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "qm-man",
+      "variant_id": "qm@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "qm"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "pct-man",
+      "variant_id": "pct@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pct"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "pvesm-man",
+      "variant_id": "pvesm@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pvesm"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "vzdump-man",
+      "variant_id": "vzdump@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "vzdump"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "qmrestore-man",
+      "variant_id": "qmrestore@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "qmrestore"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "pveam-man",
+      "variant_id": "pveam@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pveam"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "pvesh-man",
+      "variant_id": "pvesh@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pvesh"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "pvecm-man",
+      "variant_id": "pvecm@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pvecm"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "ha-manager-man",
+      "variant_id": "ha-manager@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "ha-manager"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "pveversion-man",
+      "variant_id": "pveversion@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pveversion"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "pveperf-man",
+      "variant_id": "pveperf@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pveperf"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "pvesubscription-man",
+      "variant_id": "pvesubscription@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "pvesubscription"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Proxmox VE (Debian 13), 2026-12-12: ok. Csak Proxmox gazdagépen érhető el."
+    },
+    {
+      "id": "git-config-man",
+      "variant_id": "git-config@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-config"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-config-help",
+      "variant_id": "git-config@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "config",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-init-man",
+      "variant_id": "git-init@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-init"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-init-help",
+      "variant_id": "git-init@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "init",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-clone-man",
+      "variant_id": "git-clone@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-clone"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-clone-help",
+      "variant_id": "git-clone@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "clone",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-status-man",
+      "variant_id": "git-status@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-status"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-status-help",
+      "variant_id": "git-status@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "status",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-add-man",
+      "variant_id": "git-add@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-add"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-add-help",
+      "variant_id": "git-add@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "add",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-commit-man",
+      "variant_id": "git-commit@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-commit"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-commit-help",
+      "variant_id": "git-commit@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "commit",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-diff-man",
+      "variant_id": "git-diff@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-diff"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-diff-help",
+      "variant_id": "git-diff@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "diff",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-log-man",
+      "variant_id": "git-log@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-log"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-log-help",
+      "variant_id": "git-log@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "log",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-show-man",
+      "variant_id": "git-show@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-show"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-show-help",
+      "variant_id": "git-show@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "show",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-blame-man",
+      "variant_id": "git-blame@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-blame"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-blame-help",
+      "variant_id": "git-blame@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "blame",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-branch-man",
+      "variant_id": "git-branch@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-branch"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-branch-help",
+      "variant_id": "git-branch@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "branch",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-switch-man",
+      "variant_id": "git-switch@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-switch"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-switch-help",
+      "variant_id": "git-switch@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "switch",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-merge-man",
+      "variant_id": "git-merge@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-merge"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-merge-help",
+      "variant_id": "git-merge@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "merge",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-rebase-man",
+      "variant_id": "git-rebase@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-rebase"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-rebase-help",
+      "variant_id": "git-rebase@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "rebase",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-cherry-pick-man",
+      "variant_id": "git-cherry-pick@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-cherry-pick"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-cherry-pick-help",
+      "variant_id": "git-cherry-pick@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "cherry-pick",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-tag-man",
+      "variant_id": "git-tag@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-tag"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-tag-help",
+      "variant_id": "git-tag@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "tag",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-stash-man",
+      "variant_id": "git-stash@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-stash"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-stash-help",
+      "variant_id": "git-stash@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "stash",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-remote-man",
+      "variant_id": "git-remote@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-remote"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-remote-help",
+      "variant_id": "git-remote@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "remote",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-fetch-man",
+      "variant_id": "git-fetch@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-fetch"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-fetch-help",
+      "variant_id": "git-fetch@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "fetch",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-pull-man",
+      "variant_id": "git-pull@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-pull"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-pull-help",
+      "variant_id": "git-pull@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "pull",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-push-man",
+      "variant_id": "git-push@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-push"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-push-help",
+      "variant_id": "git-push@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "push",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-restore-man",
+      "variant_id": "git-restore@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-restore"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-restore-help",
+      "variant_id": "git-restore@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "restore",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-reset-man",
+      "variant_id": "git-reset@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-reset"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-reset-help",
+      "variant_id": "git-reset@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "reset",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-revert-man",
+      "variant_id": "git-revert@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-revert"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-revert-help",
+      "variant_id": "git-revert@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "revert",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-reflog-man",
+      "variant_id": "git-reflog@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-reflog"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-reflog-help",
+      "variant_id": "git-reflog@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "reflog",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-bisect-man",
+      "variant_id": "git-bisect@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-bisect"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-bisect-help",
+      "variant_id": "git-bisect@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "bisect",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-clean-man",
+      "variant_id": "git-clean@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-clean"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-clean-help",
+      "variant_id": "git-clean@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "clean",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-grep-man",
+      "variant_id": "git-grep@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-grep"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-grep-help",
+      "variant_id": "git-grep@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "grep",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "git-worktree-man",
+      "variant_id": "git-worktree@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "git-worktree"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "git-worktree-help",
+      "variant_id": "git-worktree@windows",
+      "os": "windows",
+      "kind": "program_help",
+      "requires": "git.exe",
+      "argv": [
+        "git.exe",
+        "worktree",
+        "-h"
+      ],
+      "accept_exit": [
+        0,
+        129
+      ],
+      "channel": "both",
+      "version_argv": [
+        "git.exe",
+        "--version"
+      ],
+      "version_pattern": "(\\d+(?:\\.\\d+)+)",
+      "license": "git-gpl2",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített 'git <alparancs> -h': rövid súgó, nem nyit böngészőt (a 'git help' Windowson igen)."
+    },
+    {
+      "id": "docker-ps-help-linux",
+      "variant_id": "docker-ps@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "ps",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-ps-help-windows",
+      "variant_id": "docker-ps@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "ps",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-run-help-linux",
+      "variant_id": "docker-run@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "run",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-run-help-windows",
+      "variant_id": "docker-run@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "run",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-exec-help-linux",
+      "variant_id": "docker-exec@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "exec",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-exec-help-windows",
+      "variant_id": "docker-exec@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "exec",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-logs-help-linux",
+      "variant_id": "docker-logs@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "logs",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-logs-help-windows",
+      "variant_id": "docker-logs@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "logs",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-inspect-help-linux",
+      "variant_id": "docker-inspect@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "inspect",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-inspect-help-windows",
+      "variant_id": "docker-inspect@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "inspect",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-stop-help-linux",
+      "variant_id": "docker-stop@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "stop",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-stop-help-windows",
+      "variant_id": "docker-stop@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "stop",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-stats-help-linux",
+      "variant_id": "docker-stats@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "stats",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-stats-help-windows",
+      "variant_id": "docker-stats@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "stats",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-cp-help-linux",
+      "variant_id": "docker-cp@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "cp",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-cp-help-windows",
+      "variant_id": "docker-cp@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "cp",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-images-help-linux",
+      "variant_id": "docker-images@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "images",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-images-help-windows",
+      "variant_id": "docker-images@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "images",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-build-help-linux",
+      "variant_id": "docker-build@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "build",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-build-help-windows",
+      "variant_id": "docker-build@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "build",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-history-help-linux",
+      "variant_id": "docker-history@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "history",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-history-help-windows",
+      "variant_id": "docker-history@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "history",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-compose-help-linux",
+      "variant_id": "docker-compose@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "compose",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-compose-help-windows",
+      "variant_id": "docker-compose@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "compose",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-volume-help-linux",
+      "variant_id": "docker-volume@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "volume",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-volume-help-windows",
+      "variant_id": "docker-volume@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "volume",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-network-help-linux",
+      "variant_id": "docker-network@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "network",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-network-help-windows",
+      "variant_id": "docker-network@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "network",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-system-help-linux",
+      "variant_id": "docker-system@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "system",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-system-help-windows",
+      "variant_id": "docker-system@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "system",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-context-help-linux",
+      "variant_id": "docker-context@linux",
+      "os": "linux",
+      "kind": "docker_help",
+      "requires": "docker",
+      "argv": [
+        "docker",
+        "context",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "docker-context-help-windows",
+      "variant_id": "docker-context@windows",
+      "os": "windows",
+      "kind": "docker_help",
+      "requires": "docker.exe",
+      "argv": [
+        "docker.exe",
+        "context",
+        "--help"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "license": "apache-2.0",
+      "reviewed_side_effects": true,
+      "note_hu": "NEM FUTOTT: nincs Docker a tesztgépeken. Csak a CLI kell, a démon nem."
+    },
+    {
+      "id": "net-use-help",
+      "variant_id": "net-use@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "net",
+      "argv": [
+        "net",
+        "help",
+        "use"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített súgósablon, csak súgót ír."
+    },
+    {
+      "id": "net-share-help",
+      "variant_id": "net-share@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "net",
+      "argv": [
+        "net",
+        "help",
+        "share"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített súgósablon, csak súgót ír."
+    },
+    {
+      "id": "net-view-help",
+      "variant_id": "net-view@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "net",
+      "argv": [
+        "net",
+        "help",
+        "view"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített súgósablon, csak súgót ír."
+    },
+    {
+      "id": "net-session-help",
+      "variant_id": "net-session@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "net",
+      "argv": [
+        "net",
+        "help",
+        "session"
+      ],
+      "accept_exit": [
+        1
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített súgósablon, csak súgót ír."
+    },
+    {
+      "id": "nbtstat-help",
+      "variant_id": "nbtstat@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "nbtstat /?"
+      ],
+      "accept_exit": [
+        2
+      ],
+      "channel": "both",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített súgósablon, csak súgót ír."
+    },
+    {
+      "id": "netsh-interface-help",
+      "variant_id": "netsh-interface@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "netsh interface /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített súgósablon, csak súgót ír."
+    },
+    {
+      "id": "netsh-advfirewall-help",
+      "variant_id": "netsh-advfirewall@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "netsh advfirewall /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített súgósablon, csak súgót ír."
+    },
+    {
+      "id": "netsh-winhttp-help",
+      "variant_id": "netsh-winhttp@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "netsh winhttp /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített súgósablon, csak súgót ír."
+    },
+    {
+      "id": "w32tm-help",
+      "variant_id": "w32tm@windows",
+      "os": "windows",
+      "kind": "cmd_help",
+      "requires": "cmd.exe",
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "w32tm /?"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "encoding": "oem",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true,
+      "note_hu": "Rögzített súgósablon, csak súgót ír."
+    },
+    {
+      "id": "get-netadapter-ps",
+      "variant_id": "get-netadapter@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-NetAdapter",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-nettcpconnection-ps",
+      "variant_id": "get-nettcpconnection@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-NetTCPConnection",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-netudpendpoint-ps",
+      "variant_id": "get-netudpendpoint@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-NetUDPEndpoint",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-netroute-ps",
+      "variant_id": "get-netroute@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-NetRoute",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-netneighbor-ps",
+      "variant_id": "get-netneighbor@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-NetNeighbor",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-dnsclientcache-ps",
+      "variant_id": "get-dnsclientcache@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-DnsClientCache",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-dnsclientserveraddress-ps",
+      "variant_id": "get-dnsclientserveraddress@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-DnsClientServerAddress",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "test-connection-ps",
+      "variant_id": "test-connection@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Test-Connection",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-netfirewallrule-ps",
+      "variant_id": "get-netfirewallrule@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-NetFirewallRule",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-netfirewallprofile-ps",
+      "variant_id": "get-netfirewallprofile@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-NetFirewallProfile",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-netconnectionprofile-ps",
+      "variant_id": "get-netconnectionprofile@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-NetConnectionProfile",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "get-smbshare-ps",
+      "variant_id": "get-smbshare@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Get-SmbShare",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "invoke-webrequest-ps",
+      "variant_id": "invoke-webrequest@windows",
+      "os": "windows",
+      "kind": "ps_get_help",
+      "requires": "powershell",
+      "cmdlet": "Invoke-WebRequest",
+      "license": "microsoft-local-only",
+      "reviewed_side_effects": true
+    },
+    {
+      "id": "snap-man",
+      "variant_id": "snap@linux",
+      "os": "linux",
+      "kind": "man",
+      "requires": "man",
+      "argv": [
+        "man",
+        "snap"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "license": "distro-man",
+      "reviewed_side_effects": true,
+      "missing_help_exit": [
+        16
+      ],
+      "note_hu": "Man-oldal olvasása, mellékhatás nélkül."
+    },
+    {
+      "id": "snap-help",
+      "variant_id": "snap@linux",
+      "os": "linux",
+      "kind": "program_help",
+      "requires": "snap",
+      "argv": [
+        "snap",
+        "help",
+        "--all"
+      ],
+      "accept_exit": [
+        0
+      ],
+      "channel": "stdout",
+      "reviewed_side_effects": true,
+      "note_hu": "Az összes alparancs rövid leírása; csak súgót ír."
+    }
+  ]
+}

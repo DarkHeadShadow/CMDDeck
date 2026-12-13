@@ -1,0 +1,4 @@
+# A Linuxon futó szkriptek mindig LF sorvéggel kerüljenek ki
+*.sh text eol=lf
+*.desktop text eol=lf
+control.in text eol=lf

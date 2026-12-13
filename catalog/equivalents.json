@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "equivalents": [
+    {
+      "linux": "ls@linux",
+      "windows": "get-childitem@windows",
+      "note_hu": "CMD-ben: dir",
+      "note_en": "In CMD: dir"
+    },
+    {
+      "linux": "ls@linux",
+      "windows": "dir@windows",
+      "note_hu": "",
+      "note_en": ""
+    },
+    {
+      "linux": "cp@linux",
+      "windows": "copy-item@windows",
+      "note_hu": "Nagy mennyiséghez: robocopy",
+      "note_en": "For large amounts: robocopy"
+    },
+    {
+      "linux": "cp@linux",
+      "windows": "robocopy@windows",
+      "note_hu": "A robocopy /mir töröl is – mint az rsync --delete",
+      "note_en": "robocopy /mir also deletes – like rsync --delete"
+    },
+    {
+      "linux": "rm@linux",
+      "windows": "remove-item@windows",
+      "note_hu": "",
+      "note_en": ""
+    },
+    {
+      "linux": "cat@linux",
+      "windows": "get-content@windows",
+      "note_hu": "",
+      "note_en": ""
+    },
+    {
+      "linux": "tail@linux",
+      "windows": "get-content@windows",
+      "note_hu": "tail -f ≈ Get-Content -Wait -Tail 10",
+      "note_en": "tail -f ≈ Get-Content -Wait -Tail 10"
+    },
+    {
+      "linux": "grep@linux",
+      "windows": "select-string@windows",
+      "note_hu": "A Select-String alapból NEM kis-/nagybetű-érzékeny",
+      "note_en": "Select-String is NOT case-sensitive by default"
+    },
+    {
+      "linux": "grep@linux",
+      "windows": "findstr@windows",
+      "note_hu": "A findstr regex-támogatása korlátozott",
+      "note_en": "findstr has limited regex support"
+    },
+    {
+      "linux": "lsblk@linux",
+      "windows": "get-disk@windows",
+      "note_hu": "Kötetek: Get-Volume, partíciók: Get-Partition",
+      "note_en": "Volumes: Get-Volume, partitions: Get-Partition"
+    },
+    {
+      "linux": "df@linux",
+      "windows": "get-volume@windows",
+      "note_hu": "",
+      "note_en": ""
+    },
+    {
+      "linux": "ps@linux",
+      "windows": "get-process@windows",
+      "note_hu": "CMD-ben: tasklist",
+      "note_en": "In CMD: tasklist"
+    },
+    {
+      "linux": "ps@linux",
+      "windows": "tasklist@windows",
+      "note_hu": "",
+      "note_en": ""
+    },
+    {
+      "linux": "kill@linux",
+      "windows": "stop-process@windows",
+      "note_hu": "CMD-ben: taskkill",
+      "note_en": "In CMD: taskkill"
+    },
+    {
+      "linux": "kill@linux",
+      "windows": "taskkill@windows",
+      "note_hu": "kill -9 ≈ taskkill /f",
+      "note_en": "kill -9 ≈ taskkill /f"
+    },
+    {
+      "linux": "systemctl@linux",
+      "windows": "get-service@windows",
+      "note_hu": "Vezérlés: sc.exe vagy Start-/Stop-Service",
+      "note_en": "Control: sc.exe or Start-/Stop-Service"
+    },
+    {
+      "linux": "systemctl@linux",
+      "windows": "sc@windows",
+      "note_hu": "",
+      "note_en": ""
+    },
+    {
+      "linux": "journalctl@linux",
+      "windows": "get-winevent@windows",
+      "note_hu": "CMD-ben: wevtutil",
+      "note_en": "In CMD: wevtutil"
+    },
+    {
+      "linux": "ip@linux",
+      "windows": "get-netipaddress@windows",
+      "note_hu": "CMD-ben: ipconfig",
+      "note_en": "In CMD: ipconfig"
+    },
+    {
+      "linux": "ip@linux",
+      "windows": "ipconfig@windows",
+      "note_hu": "",
+      "note_en": ""
+    },
+    {
+      "linux": "ss@linux",
+      "windows": "netstat@windows",
+      "note_hu": "ss -tulpn ≈ netstat -ano",
+      "note_en": "ss -tulpn ≈ netstat -ano"
+    },
+    {
+      "linux": "dig@linux",
+      "windows": "resolve-dnsname@windows",
+      "note_hu": "",
+      "note_en": ""
+    },
+    {
+      "linux": "ping@linux",
+      "windows": "ping@windows",
+      "note_hu": "Linuxon -c, Windowson -n adja a darabszámot",
+      "note_en": "The count is -c on Linux and -n on Windows"
+    },
+    {
+      "linux": "sha256sum@linux",
+      "windows": "get-filehash@windows",
+      "note_hu": "Get-FileHash alapból SHA-256",
+      "note_en": "Get-FileHash uses SHA-256 by default"
+    },
+    {
+      "linux": "md5sum@linux",
+      "windows": "certutil@windows",
+      "note_hu": "certutil -hashfile fájl MD5",
+      "note_en": "certutil -hashfile file MD5"
+    },
+    {
+      "linux": "nslookup@linux",
+      "windows": "resolve-dnsname@windows",
+      "note_hu": "Windowson az nslookup is elérhető",
+      "note_en": "nslookup is also available on Windows"
+    }
+  ]
+}
