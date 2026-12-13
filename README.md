@@ -3,7 +3,7 @@
 ![CMDDeck 2.0](docs/assets/github-banner.png)
 
 Offline Linux- és Windows-parancsreferencia, magyar nyelvű rendszergazdai tudástár.
-Terv: [CMDDeck-plan-v2.0.md](CMDDeck-plan-v2.0.md). Állapot: **2.0.0b7** (előzetes kiadás, M0–M10 és közös katalógus).
+Terv: [CMDDeck-plan-v2.0.md](CMDDeck-plan-v2.0.md). Állapot: **2.0.0b10** (előzetes kiadás, M0–M10 és közös katalógus).
 
 A program **nem futtat parancsot**: megmutatja, összeállítja és másolhatóvá teszi.
 
